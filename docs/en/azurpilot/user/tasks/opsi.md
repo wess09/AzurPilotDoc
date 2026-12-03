@@ -1,7 +1,7 @@
 ---
 title: Operation Siren
 description: Complete guide to 16 schedulable tasks, resources, intelligent scheduling, monthly cycles and task-specific unlock requirements.
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # Operation Siren
@@ -131,3 +131,7 @@ Do not enable everything at once. Test tasks individually, inspect logs and sect
 | Instance stops after a sensitive-task error | Review logs and screenshots, verify state and recover manually |
 
 See [Environment and compatibility](/en/guide/requirements) and [Scheduler and task orchestration](/en/azurpilot/user/scheduler).
+
+## Time zone changes, restarts and monthly progress
+
+Finish the Operation Siren main story, then unlock Simulation Battle, Siren Trial Grounds or monthly exploration as required by the specific task. Returning players should verify the current month in game. The current desktop core identifies monthly progress by the game server's reset time; changing the operating system time zone should not reset exploration, end-of-month cleanup or port action-point purchases. Local scheduling time is separate. If a zone repeats indefinitely, pause, verify server and zone, and collect the log and failure screenshot rather than wiping saved data.

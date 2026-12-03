@@ -1,7 +1,7 @@
 ---
 title: インストール
-description: デスクトップランチャー、Android APK、Docker、またはソースコード経由での AzurPilot の導入手順と検証方法。
-updated: 2026-10-20
+description: デスクトップランチャー、Android APK、またはソースコード経由での AzurPilot の導入手順と検証方法。
+updated: 2026-12-03
 ---
 
 # インストール
@@ -12,7 +12,7 @@ updated: 2026-10-20
 
 ### ダウンロード
 
-[公式サイトダウンロードページ](https://azurpilot.com/download.html) または [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest) から、お使いの OS および CPU アーキテクチャに対応する圧縮アーカイブを取得してください。中国本土ネットワーク環境では `-cn` の付いたミラー版を選択してください。
+OS と CPU に合うパッケージを選びます。 [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest) · [ランチャーのインストール](/ja/launcher/user/install)
 
 ### 展開と実行
 
@@ -24,14 +24,14 @@ updated: 2026-10-20
 </Step>
 <Step title="ランチャーの起動">
 
-- <DocIcon name="monitor" /> **Windows**：`alas-launcher.exe` をダブルクリックします。管理者権限（ADB のインストールおよびシステムディレクトリへの書き込み）が必要なため、UAC プロンプトが表示されます。
+- <DocIcon name="monitor" /> **Windows**：`AzurPilot.exe` をダブルクリックします。管理者権限（ADB のインストールおよびシステムディレクトリへの書き込み）が必要なため、UAC プロンプトが表示されます。
 - <DocIcon name="laptop" /> **macOS**：`AzurPilot.app` を開きます。署名のないアプリケーションのため Gatekeeper にブロックされる場合があります。後述の説明を参照してください。
-- <DocIcon name="wrench" /> **Linux**：`chmod +x alas-launcher && ./alas-launcher` を実行します。
+- <DocIcon name="wrench" /> **Linux**：`chmod +x AzurPilot && ./AzurPilot` を実行します。
 
 </Step>
 <Step title="環境の初期化待機">
 
-起動スプラッシュ画面に進行状況が表示されます：`.venv` の作成 → Python 3.14.6 のダウンロード → リポジトリの更新 → `uv sync --frozen`。初回起動時はネットワーク接続が必須であり、通常数分程度かかります。
+初回起動ではコンポーネントと Python・依存関係を準備し、WebUI を構築または読み込みます。ネットワーク接続を維持し、止まった場合はランチャーログを確認します。
 
 </Step>
 <Step title="WebUI へのアクセス">
@@ -65,23 +65,9 @@ Tauri は WebView2 に依存しています。Windows 11 には標準搭載さ�
 4. <DocIcon name="lock" /> 画面の指示に従い、ADB（ワイヤレスペアリング機能内蔵）または Root で権限をアクティベートします。
 5. <DocIcon name="settings" /> アプリ内で AzurPilot コンソールを開き、インスタンスを設定します。
 
-## <DocIcon name="box" /> Docker
-
-NAS、サーバー、GUI のない環境に適しています。コンテナ上では WebUI とスケジューラーのみが動作し、エミュレーターはホスト側で実行します：
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-`docker-compose.yml` は `network_mode: host` を使用し、コンテナ内では `.venv/bin/python gui.py` として起動します。中国本土ネットワークでは Dockerfile を `deploy/docker/Dockerfile.cn` に差し替え、`UV_INDEX_URL` でミラーを指定可能です。
-
-::: tip 初回ビルドの所要時間
-イメージは2段階でビルドされます：Node 24 でフロントエンドをビルドし、Python 3.14 でランタイム依存関係をインストールします。初回の `--build` はダウンロード量が多いため時間を要しますが、次回以降の再構築時はキャッシュが再利用されます。
-:::
-
 ## <DocIcon name="laptop" /> ソースコード実行 {#源码运行}
+
+現在のコアには Docker Compose と AidLux 向けの配布設定がありません。サーバーでは以下のソース導入を使い、端末内だけで操作する場合は `uv run python gui.py --tui` を実行します。
 
 開発、デバッグ、カスタマイズに適しています。
 

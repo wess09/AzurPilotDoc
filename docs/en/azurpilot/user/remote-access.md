@@ -1,7 +1,7 @@
 ---
 title: Remote Access & Device Pairing
 description: Securely access WebUI dashboards over LAN or Cloudflare Quick Tunnels using pairing codes and mobile clients.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Remote Access & Device Pairing
@@ -96,3 +96,9 @@ The host displays active clients under "Authorized Devices", allowing individual
 | Pairing code expired alert | Code exceeded 5-minute window; generate a new code |
 | Infinite connection spinner | WebSocket blocked by upstream network; confirm port 7844 outbound access |
 | Tunnel fails after core update | Missing or outdated `pyflared` dependency inside Runtime |
+
+## Auto mode, stable entry and failed connections
+
+In the current desktop version, open Settings → Remote Access, select Auto, set a strong WebUI password and restart the backend. Once registered, use the stable entry shown in the UI or generate a new pairing code. The temporary `trycloudflare.com` URL is not a permanent address. Direct public HTTP and WebRTC P2P depend on the network; if no direct path is usable, Cloudflare can provide a fallback. A tunnel still starting does not mean device registration failed.
+
+Test the stable entry from a different network and check device online status, the selected transport and authorization separately. Do not enable public access if you only need LAN access. Bare-IP HTTP/WS has no TLS. Use an HTTPS entry for sensitive data. See the [remote-access implementation notes](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/webui/remote-access.md).

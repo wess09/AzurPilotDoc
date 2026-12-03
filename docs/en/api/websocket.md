@@ -1,6 +1,6 @@
 ---
 title: WebSocket API v1 Reference
-description: "WebSocket API v1 specification: protocol envelopes, session handshake, topic subscriptions, error codes, and 84 methods."
+description: "WebSocket API v1 specification: protocol envelopes, session handshake, topic subscriptions, error codes, and 85 methods."
 updated: 2026-12-03
 ---
 
@@ -13,7 +13,7 @@ ws://127.0.0.1:25548/api/v1/ws
 wss://<remote-endpoint>/api/v1/ws
 ```
 
-Protocol version `v=1`. All communication occurs over JSON text frames.
+Protocol version is `v=1`. The application envelope is UTF-8 JSON; explicit channels can carry binary chunks.
 
 ## <DocIcon name="file" /> Protocol Envelopes
 
@@ -88,6 +88,14 @@ Upon connection, the server pushes an initial session descriptor:
 
 Remote pairing clients supply pairing tokens instead of the master password. Revoked tokens immediately return `UNAUTHORIZED` on subsequent calls or 15s heartbeats.
 
+## Control and data connections, framing
+
+The current WebUI connects to `/api/v1/ws?channel=control` and `/api/v1/ws?channel=data`. Use control for start/stop, configuration writes and updates; data handles large reads such as reports, ship catalogs, logs and screenshots. Authentication, heartbeats and reconnection are independent. The data channel rejects writes. Omitting `channel` keeps the legacy single connection.
+
+Explicit channels use UTF-8 JSON. Messages over 64 KiB are split into binary messages of at most 64 KiB each. Byte `0` means more chunks follow; `1` marks the last. Strip that first byte and join the payloads in order on each connection before parsing JSON. Explicit responses are capped at 64 MiB; ordinary requests are capped at 1 MiB, and ship import/recognition at 8 MiB.
+
+Reverse proxies must preserve the query, Host and Origin and support text and binary messages. Check both connections when debugging: working controls do not prove the reporting path is up. Restore log and screenshot subscriptions after reconnecting the data channel.
+
 ## <DocIcon name="megaphone" /> Subscriptions
 
 ```json
@@ -115,7 +123,7 @@ Subscribing replaces all existing topics for that session. The Android host enfo
 
 | Property | Constraint |
 | --- | --- |
-| Message Size Cap | ≤ 8 MiB |
+| Ship import/recognition request size | ≤ 8 MiB |
 | Standard Request Cap | ≤ 1 MiB |
 | Request Cap Exemptions | `mind.import`, `mind.recognize`, `mind.save`, `mind.calculate` |
 | Request Rate Limit | 30 requests per second |

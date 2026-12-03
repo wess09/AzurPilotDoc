@@ -1,7 +1,7 @@
 ---
 title: 更新、備份與疑難排解
 description: APK、Runtime 與腳本熱更三條通道的區別，上游定時同步檢查，整包與熱更的判定，以及數據備份和常見故障處理。
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # 更新、備份與疑難排解
@@ -157,3 +157,7 @@ Windows 可用倉庫的 `tools/watch-android-logs.ps1`，預設跟蹤 `com.azurp
 - 批次寫入：先在背景執行緒產生及檢查所有批次，再開始傳送；同一參數組保持完整，跳過未變更值，並保留 Android 連線設定。
 
 這是 Android 匯入端的相容處理，不會修改桌面端原始設定檔。匯入後仍應檢查帳號、裝置、任務啟用狀態及高風險參數。
+
+## 跟着發佈清單判斷該更新哪一層
+
+打開 [Android 滾動發佈清單](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)，先比較 `versionName` 和 `azurpilotCommit`：APK 版本關係到原生頁面，後者關係到 Runtime 裏的 WebUI 和遊戲任務。同一 APK 版號仍可有不同 Runtime；不要把桌面 `master` 的新功能自動算入 Android。排障反饋同時記錄 APK 版號、運行時版本、ABI、機型和 Shizuku 狀態。先導出配置和日誌，再考慮重新安裝；若只是 Runtime 下載失敗，先核對下載源、可用空間與當前 ABI，不要先卸載。

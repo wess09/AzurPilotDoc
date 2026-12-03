@@ -1,14 +1,14 @@
 ---
 title: タスクコマンド一覧
 description: 101 個のタスクコマンドの名称、メニュー分類、引数グループ、対応マニュアル一覧を網羅したリファレンス。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # タスクコマンド一覧
 
 以下の表は `args.json` に定義されたすべてのタスクキー（Dashboard 資源定義を除く）を網羅しています。**コマンド**は `alas.py` のメソッド名（キャメルケースからスネークケースへ変換）であり、設定内の `Scheduler.Command` の値に対応します。
 
-合計 101 個のタスク。データ取得元：`https://github.com/wess09/AzurPilot` @ `2eba570`。
+合計 101 個のタスク。データ取得元：`https://github.com/wess09/AzurPilot` @ `d5e5e60`。
 
 ## <DocIcon name="settings" /> システム（`Alas`）
 
@@ -152,8 +152,7 @@ updated: 2026-10-31
 
 | タスク | コマンド | 引数グループ | マニュアル |
 | --- | --- | --- | --- |
-| 心智单元船坞扫描 | `MindCalculatorScan` | `MindCalculator` | [tools](/ja/azurpilot/user/tasks/tools) |
-| 舰船科技扫描 | `FleetTechScan` | `FleetTech` | [tools](/ja/azurpilot/user/tasks/tools) |
+| 共通ドックスキャン | `DockScan` | `Dock` | [tools](/ja/azurpilot/user/tasks/tools) |
 | 半自动点击 | `Daemon` | `Daemon` | [tools](/ja/azurpilot/user/tasks/tools) |
 | 大世界半自动 | `OpsiDaemon` | `OpsiDaemon` | [tools](/ja/azurpilot/user/tasks/tools) |
 | 活动剧情 | `EventStory` | `EventStory` | [tools](/ja/azurpilot/user/tasks/tools) |

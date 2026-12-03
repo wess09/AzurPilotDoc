@@ -1,7 +1,7 @@
 ---
 title: The Three Projects
 description: Responsibilities, dependencies, licenses, and default branches for AzurPilot, AzurPilot for Android, and AzurPilot Launcher.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # The Three Projects
@@ -83,7 +83,7 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 | No PC available, or dedicating an old phone to automation | Android APK | [Install Android Version](/en/android/user/install) |
 | Already running instances on another PC, monitoring via phone | Android APK in remote client mode | [Remote Client](/en/android/user/remote-client) |
 | Modifying code, authoring tasks, integrating APIs | Source repository | [Source Installation](/en/guide/install#source-installation) |
-| Server / NAS / Raspberry Pi | Docker or source | [Docker Deployment](#docker-deployment) |
+| Server / NAS / Raspberry Pi | Source | [Run from source](/en/guide/install) |
 
 ## <DocIcon name="refresh" /> Release Cycles and Versioning
 
@@ -94,22 +94,6 @@ The three repositories release independently; version numbers do not correlate:
 - <DocIcon name="package" /> **Android**: Dual-track releases—lightweight APK (host code) + Runtime (rootfs image), both distributed per ABI.
 
 To learn what happens when updating individual components, read [Update, Backup & Migration](/en/guide/update-backup).
-
-## <DocIcon name="box" /> Docker Deployment
-
-The core repository includes a Dockerfile and `docker-compose.yml`, ideal for headless environments:
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-The image uses a multi-stage build ("Frontend Build → Python Runtime"). The container launches via `.venv/bin/python gui.py`. The repository also provides `deploy/docker/Dockerfile.cn` configured for mainland China network mirrors.
-
-::: warning No Emulator Inside Container
-The container only hosts the WebUI and scheduler. The emulator runs on the host OS. You must forward ADB ports into the container or configure `network_mode: host`.
-:::
 
 ## <DocIcon name="file" /> Licensing
 

@@ -49,7 +49,7 @@ self.methods = {
 | `handler` | Invoked business function |
 | `mutates` | Flags state mutations so clients know when to refresh |
 
-The router registers **84 methods** covering instances, configuration, scheduling, logs, statistics, mind calculators, fleet technology, stock exchanges, remote pairings, accounts, updates, announcements, and backgrounds.
+The router registers **85 methods** covering instances, configuration, scheduling, logs, statistics, mind calculators, fleet technology, stock exchanges, remote pairings, accounts, updates, announcements, and backgrounds.
 
 ## <DocIcon name="plug" /> WebSocket RPC Protocol
 
@@ -197,3 +197,9 @@ Only routes registered in `router.py` form stable public contracts. Avoid exposi
 <li><a href="/en/azurpilot/developer/frontend">React Frontend<span class="desc">Client-side contract consumption</span></a></li>
 <li><a href="/en/api/android">Android Thin Interface<span class="desc">Inter-process communication protocols</span></a></li>
 </ul>
+
+## Statistics writes and SQLite lock troubleshooting
+
+Connections are reused per thread, but transactions still start and commit at operation boundaries. Hot-path samples use an in-process queue that coalesces latest values or appends in order. Queueing does not mean persistence; drain pending writes before scheduler refresh or a task boundary. Expensive aggregates run read-only and recheck the source watermark before replacing cache data.
+
+For `SQLITE_BUSY`, check the logged call site and lock wait before changing anything. Do not wrap a whole report in a long write transaction. Stop workers and close connections before migration or replacing a database; open handles can prevent replacement on Windows. See the [core persistence notes](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/infra/persistence.md).

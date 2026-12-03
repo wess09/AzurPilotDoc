@@ -1,7 +1,7 @@
 ---
 title: 三个项目的关系
 description: AzurPilot、AzurPilot for Android 与 AzurPilot Launcher 的职责边界、依赖关系、许可证与默认分支。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 三个项目的关系
@@ -83,7 +83,7 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 | 没有电脑，或想让旧手机专职挂机 | Android APK | [安装 Android 版](/android/user/install) |
 | 已经在用其他机器上的实例，只想用手机看 | Android APK 的远程客户端模式 | [远程客户端](/android/user/remote-client) |
 | 要改代码、写新任务、调 API | 源码 | [源码运行](/guide/install#源码运行) |
-| 服务器 / NAS / 树莓派 | Docker 或源码 | [Docker 部署](#docker-部署) |
+| 服务器 / NAS / 树莓派 | 源码 | [源码运行](/guide/install) |
 
 ## <DocIcon name="refresh" /> 版本与更新节奏
 
@@ -94,22 +94,6 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 - <DocIcon name="package" /> **Android**：双轨发布——轻量 APK（宿主代码）+ Runtime（rootfs 镜像）。两者都按 ABI 分发。
 
 升级其中一个组件后会发生什么，见[更新、备份与迁移](/guide/update-backup)。
-
-## <DocIcon name="box" /> Docker 部署
-
-核心仓库自带 Dockerfile 与 `docker-compose.yml`，适合无桌面环境：
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-镜像分「构建前端 → Python 运行时」两个阶段，容器内以 `.venv/bin/python gui.py` 启动。仓库另有 `deploy/docker/Dockerfile.cn` 供国内网络使用。
-
-::: warning 容器内没有模拟器
-容器只提供 WebUI 与调度器。模拟器仍在宿主机上运行，需要把 ADB 端口映射进容器，或用 `network_mode: host`。具体做法取决于你的模拟器与网络拓扑。
-:::
 
 ## <DocIcon name="file" /> 许可证
 

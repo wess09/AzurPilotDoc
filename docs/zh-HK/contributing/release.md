@@ -1,7 +1,7 @@
 ---
 title: 發佈與版本
 description: 三個倉庫各自的版本策略與發佈節奏、發佈前的檢查清單，以及文檔站如何跟隨源碼版本更新。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 發佈與版本
@@ -12,7 +12,7 @@ updated: 2026-10-20
 
 | 項目 | 版本方式 | 發佈載體 |
 | --- | --- | --- |
-| 核心 | 滾動 `master`，無嚴格語義化版本 | git 提交 / Docker 鏡像 |
+| 核心 | 滾動 `master`，無嚴格語義化版本 | git 提交 |
 | 啟動器 | 語義化版本（如 `2.2.5`） | 壓縮包 + 自更新清單 |
 | Android | `versionCode` 時間戳 + `versionName` 提交計數 | 固定 Release + `latest.json` |
 | 文檔 | 跟隨審計 commit | 靜態站點 |
@@ -20,7 +20,6 @@ updated: 2026-10-20
 ## <DocIcon name="zap" /> 核心程序
 
 - 更新即 `master` 最新提交；沒有「穩定版 tag」的承諾。
-- Docker 鏡像按 tag / master 構建。
 - WebUI 的更新頁按提交粒度展示。
 
 發佈前的最小檢查：

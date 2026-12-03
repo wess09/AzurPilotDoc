@@ -1,7 +1,7 @@
 ---
 title: 3つのプロジェクトの関係
 description: AzurPilot、AzurPilot for Android、AzurPilot Launcher の責務境界、依存関係、ライセンス、デフォルトブランチについて整理します。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 3つのプロジェクトの関係
@@ -83,7 +83,7 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 | PC がない、または旧スマートフォンを専属で周回させたい | Android APK | [Android 版のインストール](/ja/android/user/install) |
 | 他のマシンで稼働中のインスタンスがあり、スマートフォンから閲覧のみ行いたい | Android APK（リモートクライアントモード） | [リモートクライアント](/ja/android/user/remote-client) |
 | コード改変、新規タスク作成、API 呼び出しを行いたい | ソースコード | [ソースコード実行](/ja/guide/install#源码运行) |
-| サーバー / NAS / Raspberry Pi | Docker またはソースコード | [Docker デプロイ](#docker-デプロイ) |
+| サーバー / NAS / Raspberry Pi | ソースコード | [ソースコードから実行](/ja/guide/install) |
 
 ## <DocIcon name="refresh" /> バージョンとリリースサイクル
 
@@ -94,22 +94,6 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 - <DocIcon name="package" /> **Android**：軽量 APK（ホストコード）と Runtime（rootfs イメージ）の2系統で配布されます。いずれも ABI ごとに提供されます。
 
 コンポーネントを更新した際の動作の詳細は[更新・バックアップ・移行](/ja/guide/update-backup)を参照してください。
-
-## <DocIcon name="box" /> Docker デプロイ {#docker-デプロイ}
-
-コアリポジトリには Dockerfile と `docker-compose.yml` が付属しており、ヘッドレス環境に適しています：
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-イメージは「フロントエンドのビルド → Python ランタイム」の2段階でビルドされ、コンテナ内では `.venv/bin/python gui.py` として起動します。中国本土ネットワーク向けに `deploy/docker/Dockerfile.cn` も用意されています。
-
-::: warning コンテナ内にはエミュレーターが含まれません
-コンテナが提供するのは WebUI とスケジューラーのみです。エミュレーターはホストマシン上で動作している必要があるため、ADB ポートをコンテナにマッピングするか、`network_mode: host` を設定してください。設定方法はエミュレーターの仕様とネットワーク構成に依存します。
-:::
 
 ## <DocIcon name="file" /> ライセンス
 

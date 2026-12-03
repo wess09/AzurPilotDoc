@@ -1,7 +1,7 @@
 ---
 title: WebUI 介面導覽
 description: AzurPilot WebUI 的頁面結構、任務配置表單、排程編輯器、統計與系統設定逐項說明。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # WebUI 介面導覽
@@ -106,7 +106,7 @@ WebUI 是 React + Vite 構建的控制台，通過 `/api/v1/ws` 與後端通信�
 - <DocIcon name="brain" /> **心智計算器**：掃描船塢識別艦船與等級，人工核對後計算心智單元費用，支援 JSON / CSV / XLSX 匯入匯出。
 - <DocIcon name="medal" /> **艦隊科技**：獨立記錄艦船身份與等級，統計科技點，不按心智計費條件排除。
 
-兩者都需要 `MindCalculatorScan` / `FleetTechScan` 任務產出數據。掃描會重置船塢篩選，完成前保留舊數據。
+兩者共用 `DockScan` 的資料。掃描會重置遊戲內篩選；使用前請先在賬本中核對待採納條目。
 
 ### 智能換船／培養的「刷新狀態」
 
@@ -141,3 +141,11 @@ WebUI 是 React + Vite 構建的控制台，通過 `/api/v1/ws` 與後端通信�
 <li><a href="/zh-TW/azurpilot/user/scheduler">排程器與任務編排<span class="desc">什麼時候跑什麼</span></a></li>
 <li><a href="/zh-TW/api/websocket">WebSocket API<span class="desc">介面背後的協議</span></a></li>
 </ul>
+
+## 外掛：安裝、啟用和回退
+
+在新版桌面 WebUI 開啟「外掛」，匯入來自可信來源的 `.apu`，然後啟用。主題外掛還需要在當前瀏覽器選中對應佈局；如果只是換了裝置或瀏覽器，不代表服務端安裝失敗。
+
+- 更新保留同一外掛 ID 的啟用狀態和資料。匯入失敗應先檢查包是否符合清單與大小限制，不必先解除安裝舊版。
+- 有問題先停用外掛、切回預設佈局並重新整理；停用保留資料，解除安裝會刪除外掛資料。演示模式不能匯入、啟停或解除安裝。
+- 服務端的包、啟用狀態與資料存放在 `config/plugins/plugins.db`。備份配置時保留它。Android 是否具備對應宿主入口，以當前 APK 與 Runtime 為準。

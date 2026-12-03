@@ -1,7 +1,7 @@
 ---
 title: Scheduler & Task Orchestration
 description: Task execution schedules, priority rules, recovery mechanisms, intervals, hoarding, warmup, and sensitive tasks.
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # Scheduler & Task Orchestration
@@ -176,3 +176,7 @@ When **Error.HandleError** is disabled, the core no longer attempts automatic ga
 - Automatic recovery runs only when error handling is enabled. Sensitive tasks still stop on error.
 
 Disabling error handling does not mean ignoring errors and continuing. It means preserving the current state and stopping.
+
+## Run a group of waiting tasks now
+
+In Overview, open the batch Run Now action next to Task Plan. Choose all waiting tasks or one menu group and review the scope before confirming. The action resets `Scheduler.NextRun` for selected waiting tasks only. It does not start them in parallel or change running, pending or restart tasks. The scheduler still applies its normal priorities. If nothing changes, check the instance, task status and scheduler before retrying.

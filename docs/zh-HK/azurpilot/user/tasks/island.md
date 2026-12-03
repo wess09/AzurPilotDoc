@@ -66,6 +66,14 @@ updated: 2026-12-03
 
 相關設定見[輔助工具任務](/zh-HK/azurpilot/user/tasks/tools)與[配置系統](/zh-HK/azurpilot/developer/config)。
 
+### 規劃與實際生產怎麼配合
+
+首次先運行生產規劃器，保持 `ApplySettings` 關閉；核對開發季、貨運和額外目標，以及預計淨收益和計劃變更。確認後再開啓並重跑以寫入各任務參數。規劃器不直接接訂單、領任務獎勵或生產物品。日常生產由已啓用的崗位任務執行。
+
+新版桌面核心增加九項產物：礦山／林場負責煤炭、原木；製造業負責化學制品、時鐘、手套、香囊、精選木桶、火藥和裝飾畫（具體名稱以遊戲語言為準）。先解鎖對應崗位和配方、備齊原料，再觀察生產隊列和倉庫變化。電池和檸檬蝦不能僅憑新增圖片判斷為已支持。
+
+`IslandDirectProduction.Enable` 默認關閉。使用直接排產前，先讓常規崗位順利完成一輪，檢查原料庫存和當前任務日誌；出問題時可關閉它並用原方式驗證。
+
 ## <DocIcon name="circle-check" /> 牧場（`IslandRancher`）
 
 自動餵養與收取畜產品。需要先解鎖對應欄位，並保證飼料充足。
@@ -75,8 +83,6 @@ updated: 2026-12-03
 自動採礦與伐木。工具耐久耗盡時會停止，需在遊戲內補充。
 
 ## <DocIcon name="wrench" /> 製造業（`IslandManufacture`）
-
-[Android 2026-12-03 發佈清單](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)所列 Runtime 已包含[餘下九項產物支援](https://github.com/wess09/AzurPilot/pull/1536)：煤炭與原木由礦山及林場取得，另七項由製造業生產。先解鎖設施和配方；規劃器設定目標，生產任務負責執行。桌面 `master` 尚未包含這項更新。
 
 | 項 | 説明 |
 | --- | --- |

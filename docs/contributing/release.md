@@ -1,7 +1,7 @@
 ---
 title: 发布与版本
 description: 三个仓库各自的版本策略与发布节奏、发布前的检查清单，以及文档站如何跟随源码版本更新。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 发布与版本
@@ -12,7 +12,7 @@ updated: 2026-10-20
 
 | 项目 | 版本方式 | 发布载体 |
 | --- | --- | --- |
-| 核心 | 滚动 `master`，无严格语义化版本 | git 提交 / Docker 镜像 |
+| 核心 | 滚动 `master`，无严格语义化版本 | git 提交 |
 | 启动器 | 语义化版本（如 `2.2.5`） | 压缩包 + 自更新清单 |
 | Android | `versionCode` 时间戳 + `versionName` 提交计数 | 固定 Release + `latest.json` |
 | 文档 | 跟随审计 commit | 静态站点 |
@@ -20,7 +20,6 @@ updated: 2026-10-20
 ## <DocIcon name="zap" /> 核心程序
 
 - 更新即 `master` 最新提交；没有「稳定版 tag」的承诺。
-- Docker 镜像按 tag / master 构建。
 - WebUI 的更新页按提交粒度展示。
 
 发布前的最小检查：

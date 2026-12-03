@@ -1,7 +1,7 @@
 ---
 title: Android Update, Backup & Maintenance
 description: Differences between APK, Runtime, and script hot update channels, validation rules, data backups, and troubleshooting.
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # Android Update, Backup & Maintenance
@@ -148,3 +148,7 @@ When importing desktop JSON configuration, Android normalizes common format mism
 - Batched writes: batches are prepared and checked on a background thread before sending; argument groups stay intact, unchanged values are skipped and Android connection settings are preserved.
 
 This Android-side compatibility layer does not modify the original desktop file. Review account, device, task-enable and high-risk settings after import.
+
+## Use the release manifest to choose the right update
+
+In the [Android rolling manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json), compare `versionName` with `azurpilotCommit`. The APK controls native screens; the core commit determines the runtime's WebUI and game tasks. One APK version can be paired with different runtimes. Do not assume desktop `master` changes are already on Android. Report the APK version, runtime, ABI, device model and Shizuku state together. Export settings and logs before reinstalling. For a failed runtime download, check the source, free storage and ABI first.

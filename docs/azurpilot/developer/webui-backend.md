@@ -49,7 +49,7 @@ self.methods = {
 | `handler` | 处理函数 |
 | `mutates` | 是否修改状态；前端据此决定是否刷新 |
 
-当前注册 **84 个方法**，覆盖实例、配置、调度、日志、统计、心智计算器、舰队科技、交易所、远程配对、账号、更新、公告、背景图库。
+当前注册 **85 个方法**，覆盖实例、配置、调度、日志、统计、心智计算器、舰队科技、交易所、远程配对、账号、更新、公告、背景图库。
 
 ## <DocIcon name="plug" /> WebSocket 协议
 
@@ -210,3 +210,9 @@ uv run python -m unittest tests.test_api
 <li><a href="/azurpilot/developer/frontend">React 前端<span class="desc">契约如何被消费</span></a></li>
 <li><a href="/api/android">Android 薄接口<span class="desc">跨进程通信</span></a></li>
 </ul>
+
+## 统计写入与 SQLite 锁排查
+
+长连接按线程复用，事务仍在每次操作边界启动和提交。高频观测通过进程内队列合并最新值或按序追加，不能把「入队」当作「已落盘」；调度刷新和任务边界要先排空写队列。统计汇总把耗时计算放在只读阶段，替换缓存前再检查明细水位。
+
+遇到 `SQLITE_BUSY` 先看日志里的调用来源与锁等待，不用增加一条长写事务包住报表。迁移、替换或删除库前先停 worker 并关闭连接；Windows 下未关闭的句柄可能阻止替换。详见[核心持久化源码说明](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/infra/persistence.md)。

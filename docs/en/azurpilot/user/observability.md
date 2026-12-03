@@ -1,7 +1,7 @@
 ---
 title: Notifications, Logs & Metrics
 description: Log file organization, crash dump locations, OnePush notifications, LLM error diagnostics, daily summaries, and metrics.
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # Notifications, Logs & Metrics
@@ -121,3 +121,7 @@ Gather these artifacts when reporting bugs:
 3. Emulator brand, resolution, capture engine, and input backend.
 4. Exported instance configuration JSON (with sensitive keys removed).
 5. Recent update history for core code, launcher, or Android runtime.
+
+## Inventory history: refreshing is not scanning
+
+In the Storage report, select an instance, date range and item. Item details show the last successful snapshot and historical readings, not live game data. Refresh only reloads saved data. To collect fresh inventory, stop the instance scheduler and run `StorageStatistics`, then reopen the report. If it is empty, check for a successful snapshot within the selected range and look at the scan logs before making any database changes.

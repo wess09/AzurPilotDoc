@@ -1,7 +1,7 @@
 ---
 title: リモートアクセスとデバイスペアリング
 description: LAN 直連または Cloudflare Quick Tunnel による WebUI への遠隔接続、ペアリングコード認証、Android クライアント連携。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # リモートアクセスとデバイスペアリング
@@ -91,3 +91,9 @@ Android クライアントは Keystore の AES-GCM を用いて固定接続先�
 | ペアリングコードが期限切れと表示される | 5分を超過しています。ホスト側で再生成してください |
 | 接続中のまま画面が進まない | 中継ネットワークで WebSocket がブロックされています |
 | 更新後に Tunnel が起動しない | Runtime 内の `pyflared` の更新状態を確認 |
+
+## 自動モード・固定入口・接続できないとき
+
+デスクトップ版の設定でリモートアクセスを自動モードにし、強い WebUI パスワードを設定してバックエンドを再起動します。登録後は画面の固定入口か新しいペアリングコードを使います。`trycloudflare.com` の一時 URL は永続しません。公開 HTTP 直結や WebRTC P2P の可否はネットワーク次第です。接続できない場合は Cloudflare に切り替えられます。トンネルの準備中でも端末登録が成功していることがあります。
+
+別ネットワークから固定入口を試し、オンライン状態・接続方式・認可を分けて確認します。LAN 内だけで使うなら公開アクセスは不要です。IP 直接指定の HTTP/WS は TLS を提供しないため、機密性が必要なら HTTPS の入口を選びます。[実装資料](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/webui/remote-access.md)を参照してください。

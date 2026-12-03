@@ -1,7 +1,7 @@
 ---
 title: React 前端
 description: WebUI 前端的目錄結構、路由與頁面清單、與後端共享的 API 契約、狀態管理方式、國際化約定，以及本地開發與測試流程。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # React 前端
@@ -168,3 +168,15 @@ npm run build --prefix frontend
 | 圖標 | 統一用 `lucide-react` |
 | 文案 | 補 `zh-CN` 與 `en-US` |
 | 大組件 | 拆到 `components/`，頁面只做編排 |
+
+## APU 外掛開發與驗收
+
+外掛包與主程式分開構建。根目錄必須有 `manifest.json`，至少宣告 `id`、`name`、`version` 和 `apiVersion: 1`。入口與靜態資源使用包內相對路徑，Vite 構建時設定 `base: './'`。
+
+```bash
+uv run python -m dev_tools.pack_apu frontend/plugin-sdk/examples/workbench dist/workbench.apu
+```
+
+從 WebUI 匯入樣例，啟用後檢查導航／總覽或主題是否生效，再驗證禁用後恢復預設。外掛頁面執行在沙箱 iframe，透過打包器注入的 `apu.js` 呼叫宿主。按需宣告 `instance.read`、`storage` 或 `scheduler.control`；排程啟停只允許在替換排程器的檢視中使用。
+
+限額：包 20 MiB、解包 80 MiB、最多 512 個檔案、清單 64 KiB。主題優先用元件槽位；`global` 樣式不加作用域，覆蓋彈層時記得測深色和淺色。完整欄位、皮膚令牌和示例見 [外掛 SDK](https://github.com/wess09/AzurPilot/tree/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/frontend/plugin-sdk)。

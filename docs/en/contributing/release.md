@@ -1,7 +1,7 @@
 ---
 title: Releases & Versioning
 description: Release cadence across the three repositories, pre-release checklists, and updating documentation alongside codebases.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Releases & Versioning
@@ -12,7 +12,7 @@ The three repositories release on independent schedules without a unified versio
 
 | Project | Versioning Model | Distribution Format |
 | --- | --- | --- |
-| Core Program | Rolling `master` branch commits | Git commits / Docker images |
+| Core Program | Rolling `master` branch commits | Git commits |
 | Desktop Launcher | Semantic versioning (e.g. `2.2.5`) | Release archives + update manifests |
 | Android Host | `versionCode` timestamp + `versionName` commit count | Persistent Release + `latest.json` |
 | Documentation | Pinned to audited commit SHAs | Static site |
@@ -20,7 +20,6 @@ The three repositories release on independent schedules without a unified versio
 ## <DocIcon name="zap" /> Core Program
 
 - Releases correspond to HEAD on `master`; no stable tags are published.
-- Docker containers build from tags and master pushes.
 - The WebUI Update view displays commit logs.
 
 Pre-release validation:

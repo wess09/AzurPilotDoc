@@ -1,7 +1,7 @@
 ---
 title: 三個專案的關係
 description: AzurPilot、AzurPilot for Android 與 AzurPilot Launcher 的職責邊界、依賴關係、許可證與預設分支。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 三個專案的關係
@@ -83,7 +83,7 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 | 沒有電腦，或想讓舊手機專職掛機 | Android APK | [安裝 Android 版](/zh-TW/android/user/install) |
 | 已經在用其他機器上的實例，只想用手機看 | Android APK 的遠端客戶端模式 | [遠端客戶端](/zh-TW/android/user/remote-client) |
 | 要改程式碼、寫新任務、調 API | 原始碼 | [原始碼執行](/zh-TW/guide/install#原始碼執行) |
-| 伺服器 / NAS / 樹莓派 | Docker 或原始碼 | [Docker 部署](#docker-部署) |
+| 伺服器 / NAS / 樹莓派 | 原始碼 | [從原始碼執行](/zh-TW/guide/install) |
 
 ## <DocIcon name="refresh" /> 版本與更新節奏
 
@@ -94,22 +94,6 @@ Android ──PRoot──▶ Ubuntu 24.04 ──▶ AzurPilot
 - <DocIcon name="package" /> **Android**：雙軌發佈——輕量 APK（宿主程式碼）+ Runtime（rootfs 鏡像）。兩者都按 ABI 分發。
 
 升級其中一個組件後會發生什麼，見[更新、備份與遷移](/zh-TW/guide/update-backup)。
-
-## <DocIcon name="box" /> Docker 部署
-
-核心倉庫自帶 Dockerfile 與 `docker-compose.yml`，適合無桌面環境：
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-鏡像分「構建前端 → Python 執行時」兩個階段，容器內以 `.venv/bin/python gui.py` 啟動。倉庫另有 `deploy/docker/Dockerfile.cn` 供國內網路使用。
-
-::: warning 容器內沒有模擬器
-容器只提供 WebUI 與排程器。模擬器仍在宿主機上執行，需要把 ADB 連接埠映射進容器，或用 `network_mode: host`。具體做法取決於你的模擬器與網路拓撲。
-:::
 
 ## <DocIcon name="file" /> 許可證
 

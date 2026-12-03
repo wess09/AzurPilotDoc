@@ -1,14 +1,14 @@
 ---
 title: 任務命令總表
 description: 101 個任務命令的中文名、菜單分組、參陣列與手冊連結，由倉庫配置在構建期生成。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 任務命令總表
 
 下表覆蓋 `args.json` 中的全部任務鍵（不含 Dashboard 資源定義）。**命令**是 `alas.py` 的方法名（駝峰轉下劃線），也是配置裡 `Scheduler.Command` 的值。
 
-共 101 個任務。數據來源：`https://github.com/wess09/AzurPilot` @ `2eba570`。
+共 101 個任務。數據來源：`https://github.com/wess09/AzurPilot` @ `d5e5e60`。
 
 ## <DocIcon name="settings" /> 系統（`Alas`）
 
@@ -152,8 +152,7 @@ updated: 2026-10-31
 
 | 任務 | 命令 | 參陣列 | 手冊 |
 | --- | --- | --- | --- |
-| 心智單元船塢掃描 | `MindCalculatorScan` | `MindCalculator` | [tools](/zh-TW/azurpilot/user/tasks/tools) |
-| 艦船科技掃描 | `FleetTechScan` | `FleetTech` | [tools](/zh-TW/azurpilot/user/tasks/tools) |
+| 共用船塢掃描 | `DockScan` | `Dock` | [tools](/zh-TW/azurpilot/user/tasks/tools) |
 | 半自動點擊 | `Daemon` | `Daemon` | [tools](/zh-TW/azurpilot/user/tasks/tools) |
 | 大世界半自動 | `OpsiDaemon` | `OpsiDaemon` | [tools](/zh-TW/azurpilot/user/tasks/tools) |
 | 活動劇情 | `EventStory` | `EventStory` | [tools](/zh-TW/azurpilot/user/tasks/tools) |

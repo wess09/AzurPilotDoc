@@ -100,19 +100,14 @@ Adjust these options if operating on underpowered machines where emulators requi
 
 Scans deployed fleet compositions and populates the "Fleet Information" view. Read-only; makes no modifications.
 
-### <DocIcon name="brain" /> Cognitive Array Dock Scan (`MindCalculatorScan`)
+### Shared dock scan and ledger review (`DockScan`)
 
-Scans ship docks at 1280×720 on the CN server to feed the Mind Calculator:
+Desktop `master` supports automatic scanning on CN and EN, not JP or TW. The Mind Calculator and Fleet Technology share the results. Scanning never trains or swaps ships.
 
-- Preserves previous scan data until full completion;
-- **Resets dock filter settings** in-game;
-- Throws `MindCalculatorScanError` if recognition is uncertain, preventing corrupted partial updates.
-
-### <DocIcon name="medal" /> Fleet Technology Scan (`FleetTechScan`)
-
-On desktop `master`, automatic dock scanning is still documented for CN. The runtime in the [2026-12-03 Android release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json) includes [EN server support](https://github.com/wess09/AzurPilot/pull/1541) for `MindCalculatorScan` and `FleetTechScan`. This is a core-runtime change, not an APK-only feature; it does not add JP or TW support.
-
-Scans ship identities and level milestones to compile tech points for the Fleet Technology view.
+1. Stop the instance scheduler and open Dock Scan under Tools. Verify the server and the device display. Keep `Dock.MinLevel` and `Dock.MaxLevel` at 1 and 125 unless you want a narrower range.
+2. Attribute and skill scans are on by default. Turn off `ScanAttributes` or `ScanSkills` to keep the corresponding saved details and scan only what you need. The scan changes in-game filters; do not scroll or change pages during the run.
+3. Open the ship ledger and review pending entries before applying or ignoring changes. A normal scan will not start while an earlier revision is pending. Incomplete OCR may be preserved for manual review; a low-confidence name is not evidence that a ship is missing.
+4. Leave `OverwriteScan` off for your first run. Overwrite mode replaces the ledger with a full scan. Export JSON first. Overwrite always uses levels 1–125, ignoring the custom range. You can reimport that JSON with ship form and full-star data intact; review the pending changes before applying them.
 
 ### <DocIcon name="crown" /> Meowfficer Scoring (`MeowfficerScore`)
 

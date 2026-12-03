@@ -1,7 +1,7 @@
 ---
 title: Installation
-description: Install AzurPilot via desktop launcher, Android APK, Docker, or source code, and verify setup health.
-updated: 2026-10-20
+description: Install AzurPilot via desktop launcher, Android APK, or source code, and verify setup health.
+updated: 2026-12-03
 ---
 
 # Installation
@@ -12,7 +12,7 @@ Verify [Environment & Compatibility](/en/guide/requirements) before installing. 
 
 ### Download
 
-Download the archive matching your operating system and CPU architecture from the [Official Download Page](https://azurpilot.com/download.html) or [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest). Mainland China users should select the `-cn` mirror edition.
+Choose the package for your operating system and CPU architecture. [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest) · [Launcher installation guide](/en/launcher/user/install)
 
 ### Extract and Launch
 
@@ -24,14 +24,14 @@ The launcher initializes `.venv`, clones the core repository, and saves configur
 </Step>
 <Step title="Launch the executable">
 
-- <DocIcon name="monitor" /> **Windows**: Double-click `alas-launcher.exe`. Administrator privileges are requested (for ADB installation and system directory writes) via UAC.
+- <DocIcon name="monitor" /> **Windows**: Double-click `AzurPilot.exe`. Administrator privileges are requested (for ADB installation and system directory writes) via UAC.
 - <DocIcon name="laptop" /> **macOS**: Open `AzurPilot.app`. Unsigned binaries may trigger Gatekeeper blocks; see instructions below.
-- <DocIcon name="wrench" /> **Linux**: Run `chmod +x alas-launcher && ./alas-launcher`.
+- <DocIcon name="wrench" /> **Linux**: Run `chmod +x AzurPilot && ./AzurPilot`.
 
 </Step>
 <Step title="Wait for environment initialization">
 
-The splash screen displays: Create `.venv` → Download Python 3.14.6 → Update repository → `uv sync --frozen`. Initial setup requires internet access and takes several minutes depending on network bandwidth.
+First launch downloads the required components, prepares Python and dependencies, and then builds or loads the WebUI. Keep the network available and check the launcher log if it stalls.
 
 </Step>
 <Step title="Enter WebUI">
@@ -65,23 +65,9 @@ Review [Android Installation & Architecture](/en/android/user/install) for full 
 4. <DocIcon name="lock" /> Activate ADB via built-in wireless pairing or Root.
 5. <DocIcon name="settings" /> Open the in-app console to configure instances.
 
-## <DocIcon name="box" /> Docker
-
-Best suited for NAS appliances, home servers, and headless machines. The container runs the WebUI and scheduler while the emulator runs on the host:
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-`docker-compose.yml` specifies `network_mode: host`, running `.venv/bin/python gui.py` inside the container. For mainland China networks, switch the Dockerfile to `deploy/docker/Dockerfile.cn` and configure `UV_INDEX_URL`.
-
-::: tip Long Initial Build Times
-The multi-stage build downloads Node 24 for frontend assets and Python 3.14 for runtime dependencies. First-time `--build` takes time; subsequent rebuilds reuse cache layers.
-:::
-
 ## <DocIcon name="laptop" /> Source Installation
+
+The current core no longer ships Docker Compose or AidLux deployment files. On a server, follow the source installation below. For a terminal-only console, run `uv run python gui.py --tui`.
 
 Recommended for developers, debugging, and custom enhancements.
 

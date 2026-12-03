@@ -1,11 +1,12 @@
 {
   "audit_date": "2026-12-03",
-  "audit_type": "targeted released-version and desktop master documentation sync",
+  "audit_type": "cross-repository user and developer guide rewrite",
   "source_branches": {
     "wess09/AzurPilot": {
       "branch": "master",
-      "head": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
-      "previous_audited_head": "3a607a920f30d43d69454f9403b719d8b660cb76"
+      "head": "d5e5e606f9d072bfb8b22c205dee83243b4b2be9",
+      "previous_audited_head": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+      "dev_head": "2f08501e22359c940d208c749bb2ab3431674b09"
     },
     "wess09/AzurPilotLauncher": {
       "tag": "3.1.4",
@@ -21,14 +22,15 @@
   "docs_repository": {
     "repository": "wess09/AzurPilotDoc",
     "branch": "master",
-    "head_before_this_audit": "543073e718785d8e48ed5c876d0e1ce317cbd9c4"
+    "head_before_this_audit": "543073e718785d8e48ed5c876d0e1ce317cbd9c4",
+    "review_base": "48d870637f25129ce7c9a6c3912ab87b0866faf9"
   },
   "source_indexes": {
     "from_repository": "wess09/AzurPilot",
-    "from_commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+    "from_commit": "d5e5e606f9d072bfb8b22c205dee83243b4b2be9",
     "task_commands": 101,
     "config_groups": 174,
-    "websocket_methods": 84
+    "websocket_methods": 85
   },
   "releases_checked": {
     "wess09/AzurPilot": {
@@ -49,9 +51,10 @@
     }
   },
   "verification_notes": [
-    "The GitHub core release tag and desktop master update path are different snapshots.",
-    "The Android manifest pins the core commit independently of the APK. Core changes #1536 and #1541 are present in that runtime but not in desktop master. The APK source at appCommit includes the native statistics screen.",
-    "Launcher asset names were verified against the release metadata; archive layout, MirrorChyan behavior and fallback order were verified against the tagged packaging and updater source.",
-    "This is a targeted sync. Other changes between the November baseline and this snapshot were not exhaustively documented; no live game, OEM device or cross-platform desktop tests were performed."
+    "Desktop master includes #1548. The latest tagged desktop installer is still v1.0.4; Launcher stable is 3.1.4. The Android manifest separately pins Android host, APK source and runtime core.",
+    "The Android runtime is not desktop master. Its pinned task.yaml already lists DockScan; do not infer parity with every change in #1548 from the APK version or the shared task name.",
+    "Covered install and first run, shared dock scan and ledger, island planning and production, OpSi monthly progress, batch scheduling, plugins, remote access, two-channel WebSocket framing, storage reports, SQLite writes and Android/Launcher troubleshooting.",
+    "Evidence: pinned task.yaml, argument.yaml, dock_scan.py, generator inputs, the APU SDK, core API/remote/persistence documentation, Launcher release metadata and the Android rolling manifest. No game account, OEM device or platform GUI validation was performed.",
+    "This is not a release certification or an exhaustive audit of legacy modules, regional event maps, or every Android/OEM behavior."
   ]
 }

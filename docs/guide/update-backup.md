@@ -1,7 +1,7 @@
 ---
 title: 更新、备份与迁移
 description: 核心程序、启动器与 Android 宿主的更新通道，配置备份位置、恢复方法与换机迁移步骤。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 更新、备份与迁移
@@ -30,7 +30,7 @@ WebUI 的「更新」页会列出上游提交、当前提交与差异。流程�
 2. <DocIcon name="download" /> 拉取（`updater.fetch`）。
 3. <DocIcon name="zap" /> 应用（`updater.apply`）：先停止所有 worker，再切换代码并同步依赖，最后按需重启。
 
-更新页支持取消（`updater.cancel`）。如果你在容器里运行，也可以宿主机手动 `git pull` + `uv sync --frozen` 后重启容器。
+更新页支持取消（`updater.cancel`）。
 
 ### 更新后配置不兼容
 

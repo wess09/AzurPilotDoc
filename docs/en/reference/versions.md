@@ -12,7 +12,7 @@ The documentation on this site reflects read-only code audits of the current rep
 
 | Component | Release / source baseline | Notes |
 | --- | --- | --- |
-| Core | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `3a4cc30d7233`](https://github.com/wess09/AzurPilot/commit/3a4cc30d7233ae9081d565f189fb3e6293f01a2a) | The GitHub installer still carries the older tag. Desktop core updates follow `master`; these are not the same snapshot. |
+| Core | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `d5e5e606f9d0`](https://github.com/wess09/AzurPilot/commit/d5e5e606f9d072bfb8b22c205dee83243b4b2be9) | The GitHub installer still carries the older tag. Desktop core updates follow `master`; these are not the same snapshot. |
 | Desktop Launcher | [3.1.4](https://github.com/wess09/AzurPilotLauncher/releases/tag/3.1.4) | Stable release. Launcher self-updates and core source updates are independent. |
 | Android | APK [1.3.292](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json); Host [`a9b9285731cc`](https://github.com/wess09/AzurPilot-for-Android/commit/a9b9285731cc2319d21b82b389dee869889956b0); Runtime [`6a05f20ba97c`](https://github.com/wess09/AzurPilot/commit/6a05f20ba97c9867cd1c5e14d31fb63e54f0e9d6) | Rolling release. The APK, host source and core bundled in the runtime are tracked separately; the APK version alone does not identify core features. |
 

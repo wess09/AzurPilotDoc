@@ -1,7 +1,7 @@
 ---
 title: テストと CI
 description: Python 単体テスト、フロントエンド Vitest と Playwright、インポートスモーク、自動生成成果物検証、CI ジョブ構成。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # テストと CI
@@ -113,7 +113,6 @@ git diff --exit-code
 
 | ワークフロー名 | トリガー契機 | 役割 |
 | --- | --- | --- |
-| `docker-publish.yml` | タグ作成 / master プッシュ | Docker イメージのビルドとレジストリ公開 |
 | `sync-cnb.yml` | リポジトリプッシュ時 | CNB ミラーへの同期 |
 | `git-over-cdn-*.yml` | 定期 / 手動 | 国内向け CDN ミラー配布の更新 |
 | `ai-issue-labeler.yml` | Issue 作成時 | AI によるラベル自動付与 |

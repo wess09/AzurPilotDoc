@@ -49,7 +49,7 @@ self.methods = {
 | `handler` | 處理函數 |
 | `mutates` | 是否修改狀態；前端據此決定是否刷新 |
 
-當前註冊 **84 個方法**，覆蓋實例、配置、調度、日誌、統計、心智計算器、艦隊科技、交易所、遠程配對、帳號、更新、公告、背景圖庫。
+當前註冊 **85 個方法**，覆蓋實例、配置、調度、日誌、統計、心智計算器、艦隊科技、交易所、遠程配對、帳號、更新、公告、背景圖庫。
 
 ## <DocIcon name="plug" /> WebSocket 協議
 
@@ -209,3 +209,9 @@ uv run python -m unittest tests.test_api
 <li><a href="/zh-HK/azurpilot/developer/frontend">React 前端<span class="desc">契約如何被消費</span></a></li>
 <li><a href="/zh-HK/api/android">Android 薄介面<span class="desc">跨進程通信</span></a></li>
 </ul>
+
+## 統計寫入與 SQLite 鎖排查
+
+長連接按線程複用，事務仍在每次操作邊界啓動和提交。高頻觀測通過進程內隊列合併最新值或按序追加，不能把「入隊」當作「已落盤」；調度刷新和任務邊界要先排空寫隊列。統計彙總把耗時計算放在只讀階段，替換緩存前再檢查明細水位。
+
+遇到 `SQLITE_BUSY` 先看日誌裏的調用來源與鎖等待，不用增加一條長寫事務包住報表。遷移、替換或刪除庫前先停 worker 並關閉連接；Windows 下未關閉的句柄可能阻止替換。詳見[核心持久化源碼説明](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/infra/persistence.md)。

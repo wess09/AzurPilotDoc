@@ -72,3 +72,7 @@ The launcher main window replaces the WebView's default browser menu with a them
 - Paste requires WebView clipboard-read permission. If permission is denied or reading fails, the action is skipped.
 
 Keyboard focus has a visible rainbow outline. Reduced-motion settings disable the menu entrance animation.
+
+## Find the failing layer before repairing
+
+Check About for the launcher version and the WebUI Updater for the core commit. If the WebUI never opens, read the launcher log to distinguish launcher self-update, Git/ADB, Python/Node.js and backend startup failures. If the WebUI opens and only the core fetch fails, inspect its update log. Changing a MirrorChyan CDK or download source does not rebuild the environment. Stop the backend and back up `config/` before environment repair; for an ordinary mirror timeout, retry or switch the source for that layer rather than uninstalling.

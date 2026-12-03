@@ -1,7 +1,7 @@
 ---
 title: First Run
 description: "Go from opening the WebUI to running your first automated task: create instances, pair emulators, and verify results."
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # First Run
@@ -10,7 +10,7 @@ This guide assumes you have completed [Installation](/en/guide/install), install
 
 ## <DocIcon name="monitor" /> 1. Open WebUI
 
-The desktop launcher opens the interface automatically. For source or Docker deployments, navigate to:
+The desktop launcher opens the interface automatically. For source deployments, navigate to:
 
 ```text
 http://127.0.0.1:25548

@@ -1,7 +1,7 @@
 ---
 title: React フロントエンド
 description: WebUI フロントエンドのディレクトリ構成、ルーティング一覧、共有 API 規約、状態管理、多言語対応、テスト手順。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # React フロントエンド
@@ -160,3 +160,15 @@ npm run build --prefix frontend
 | 配色変更 | CSS 変数を使用し、直接のカラーコード記述を避ける |
 | アイコン | `lucide-react` で統一 |
 | コンポーネント設計 | 巨大化したロジックは `components/` 配下に切り出し、ページ側は構成のみを担当 |
+
+## APU プラグインの開発と検証
+
+ホストとは別にビルドします。ルートに `manifest.json` を置き、`id`、`name`、`version`、`apiVersion: 1` を指定します。入口や素材はパッケージ内の相対パスを使い、Vite では `base: './'` に設定します。
+
+```bash
+uv run python -m dev_tools.pack_apu frontend/plugin-sdk/examples/workbench dist/workbench.apu
+```
+
+WebUI でサンプルを有効化し、ナビゲーション・概要・テーマの変化と、無効化したあとの復帰を確認します。ビューはサンドボックス iframe で動き、同梱の `apu.js` を介してホストを呼び出します。必要な `instance.read`、`storage`、`scheduler.control` のみを宣言してください。スケジューラー操作は置換ビューに限られます。
+
+上限は圧縮 20 MiB、展開 80 MiB、512 ファイル、マニフェスト 64 KiB です。通常はコンポーネントの CSS スロットを使い、スコープのない `global` でダイアログ等を変える場合はライト・ダーク両方を確認します。詳細とサンプルは [プラグイン SDK](https://github.com/wess09/AzurPilot/tree/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/frontend/plugin-sdk) にあります。

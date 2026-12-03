@@ -19,7 +19,7 @@ updated: 2026-12-03
 ## <DocIcon name="shield" /> 稳定性边界
 
 ::: warning 只有注册的方法才是公开接口
-`module/api/router.py` 里的 84 个方法是公开契约，由 `dev_tools.export_api_schema` 生成类型。业务模块内部的 Python 函数不是 API，不要在前端或外部工具里直接调用。
+`module/api/router.py` 里的 85 个方法是公开契约，由 `dev_tools.export_api_schema` 生成类型。业务模块内部的 Python 函数不是 API，不要在前端或外部工具里直接调用。
 :::
 
 | 层 | 稳定性 |
@@ -93,7 +93,7 @@ MCP：
 ## <DocIcon name="map" /> 继续阅读
 
 <ul class="ap-linklist">
-<li><a href="/api/websocket">WebSocket API<span class="desc">信封、鉴权、84 个方法</span></a></li>
+<li><a href="/api/websocket">WebSocket API<span class="desc">信封、鉴权、85 个方法</span></a></li>
 <li><a href="/api/android">Android 薄接口<span class="desc">宿主与 Runtime 的约定</span></a></li>
 <li><a href="/api/mcp">MCP 服务<span class="desc">18 个工具与接入方式</span></a></li>
 <li><a href="/azurpilot/developer/webui-backend">WebUI 后端<span class="desc">实现侧</span></a></li>

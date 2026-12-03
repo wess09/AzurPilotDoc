@@ -1,14 +1,14 @@
 ---
 title: Task Command Matrix
 description: Catalog of all 101 task command identifiers, menu groupings, parameter groups, and manual references.
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # Task Command Matrix
 
 This table indexes all task keys in `args.json` (excluding Dashboard resource definitions). **Command** corresponds to the dispatch method on `alas.py` (CamelCase converted to snake_case) and the value of `Scheduler.Command`.
 
-Total: 101 tasks. Data baseline: `https://github.com/wess09/AzurPilot` @ `2eba570`.
+Total: 101 tasks. Data baseline: `https://github.com/wess09/AzurPilot` @ `d5e5e60`.
 
 ## <DocIcon name="settings" /> System (`Alas`)
 
@@ -152,8 +152,7 @@ Total: 101 tasks. Data baseline: `https://github.com/wess09/AzurPilot` @ `2eba57
 
 | Task Name | Command | Parameter Groups | Manual |
 | --- | --- | --- | --- |
-| Mind Calculator Scan | `MindCalculatorScan` | `MindCalculator` | [tools](/en/azurpilot/user/tasks/tools) |
-| Fleet Tech Scan | `FleetTechScan` | `FleetTech` | [tools](/en/azurpilot/user/tasks/tools) |
+| Shared Dock Scan | `DockScan` | `Dock` | [tools](/en/azurpilot/user/tasks/tools) |
 | Semi-Automated Clicking | `Daemon` | `Daemon` | [tools](/en/azurpilot/user/tasks/tools) |
 | Operation Siren Semi-Auto | `OpsiDaemon` | `OpsiDaemon` | [tools](/en/azurpilot/user/tasks/tools) |
 | Event Story Skip | `EventStory` | `EventStory` | [tools](/en/azurpilot/user/tasks/tools) |

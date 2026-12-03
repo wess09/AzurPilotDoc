@@ -1,7 +1,7 @@
 ---
 title: 測試與 CI
 description: Python 單元測試、前端 Vitest 與 Playwright、匯入冒煙、生成產物校驗，以及 GitHub Actions 的五個作業。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 測試與 CI
@@ -128,7 +128,6 @@ CI 裡會安裝 Chromium 依賴並依次執行。
 
 | 工作流 | 觸發 | 作用 |
 | --- | --- | --- |
-| `docker-publish.yml` | tag / master | 構建並推送鏡像 |
 | `sync-cnb.yml` | 推送 | 同步到 CNB |
 | `git-over-cdn-*.yml` | 定時 / 手動 | 國內鏡像分發 |
 | `ai-issue-labeler.yml` | Issue | 自動打標籤 |

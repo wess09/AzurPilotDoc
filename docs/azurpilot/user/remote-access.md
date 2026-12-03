@@ -1,7 +1,7 @@
 ---
 title: 远程访问与设备配对
 description: 通过局域网或 Cloudflare Quick Tunnel 远程访问 WebUI，使用配对码与 Android 客户端安全连接。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 远程访问与设备配对
@@ -98,3 +98,9 @@ Android 客户端用 Android Keystore AES-GCM 保存固定入口与独立凭据�
 | 更新后 Tunnel 起不来 | Runtime 中缺少新版 `pyflared`，见 Android 热更说明 |
 
 更多网络问题见[故障排查 · 核心程序](/troubleshooting/azurpilot)。
+
+## 自动模式、固定入口与连接失败
+
+新版桌面版可在「设置 → 远程访问」选择自动模式，设置强 WebUI 密码并重启后端。登记成功后使用页面显示的固定入口或重新生成配对码，不要把临时 `trycloudflare.com` 域名当永久地址。可用公网 HTTP 直连和 WebRTC P2P 取决于网络；没有可用直连时可请求 Cloudflare 回退。隧道尚未就绪不等于登记失败。
+
+外网打不开时，从另一网络测试固定入口，分别检查设备在线、浏览器选择的通道和授权状态。只需要内网时不要开启公网远程；公网裸 IP 的 HTTP/WS 不提供 TLS，敏感场景选有 HTTPS 的入口。详细边界见[远程接入实现说明](https://github.com/wess09/AzurPilot/blob/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/docs/modules/webui/remote-access.md)。

@@ -65,7 +65,7 @@ AzurPilot/
 ├── campaign/                # Python map definitions and battle scripts
 ├── frontend/                # React + TypeScript + Vite web console
 ├── assets/                  # 4-server UI button templates
-├── deploy/                  # Deployment templates and Docker configurations
+├── deploy/                  # Deployment templates and bootstrap tools
 ├── dev_tools/               # Code generators and developer tools
 ├── docs/modules/            # 20-section architectural module documentation
 └── tests/                   # Python unit tests and test fixtures

@@ -1,7 +1,7 @@
 ---
 title: 安裝
-description: 通過桌面啟動器、Android APK、Docker 或原始碼安裝 AzurPilot，並驗證安裝結果。
-updated: 2026-10-20
+description: 通過桌面啟動器、Android APK或原始碼安裝 AzurPilot，並驗證安裝結果。
+updated: 2026-12-03
 ---
 
 # 安裝
@@ -12,7 +12,7 @@ updated: 2026-10-20
 
 ### 下載
 
-從 [官網下載頁](https://azurpilot.com/download.html) 或 [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest) 獲取對應系統與 CPU 架構的壓縮包。國內網路選擇帶 `-cn` 的鏡像版。
+請依作業系統與 CPU 架構選擇安裝套件。 [GitHub Releases](https://github.com/wess09/AzurPilotLauncher/releases/latest) · [啟動器安裝指南](/zh-TW/launcher/user/install)
 
 ### 解壓縮與執行
 
@@ -24,14 +24,14 @@ updated: 2026-10-20
 </Step>
 <Step title="執行啟動器">
 
-- <DocIcon name="monitor" /> **Windows**：雙擊 `alas-launcher.exe`，需要管理員權限（安裝 ADB 與寫入系統目錄）。會彈 UAC。
+- <DocIcon name="monitor" /> **Windows**：雙擊 `AzurPilot.exe`，需要管理員權限（安裝 ADB 與寫入系統目錄）。會彈 UAC。
 - <DocIcon name="laptop" /> **macOS**：打開 `AzurPilot.app`。未簽名程序可能被 Gatekeeper 攔截，見下方說明。
-- <DocIcon name="wrench" /> **Linux**：`chmod +x alas-launcher && ./alas-launcher`。
+- <DocIcon name="wrench" /> **Linux**：`chmod +x AzurPilot && ./AzurPilot`。
 
 </Step>
 <Step title="等待環境初始化">
 
-啟動畫面會顯示：建立 `.venv` → 下載 Python 3.14.6 → 更新倉庫 → `uv sync --frozen`。首次啟動需要聯網，耗時取決於網路，通常幾分鐘。
+首次執行會下載所需元件、準備 Python 與依賴，再構建或載入 WebUI。先保持聯網；卡住時到啟動器日誌檢視停在哪一步。
 
 </Step>
 <Step title="進入 WebUI">
@@ -65,23 +65,9 @@ Tauri 依賴 WebView2。Windows 11 已內置；Windows 10 若提示缺失，安�
 4. <DocIcon name="lock" /> 按提示啟用 ADB（內置無線配對）或使用 Root。
 5. <DocIcon name="settings" /> 在應用內打開 AzurPilot 控制台配置實例。
 
-## <DocIcon name="box" /> Docker
-
-適合 NAS、伺服器與無桌面環境。容器只跑 WebUI 與排程器，模擬器仍在宿主機：
-
-```bash
-git clone https://github.com/wess09/AzurPilot.git
-cd AzurPilot
-docker compose up -d --build
-```
-
-`docker-compose.yml` 使用 `network_mode: host`，容器內以 `.venv/bin/python gui.py` 啟動。國內構建可把 Dockerfile 換成 `deploy/docker/Dockerfile.cn`，並通過 `UV_INDEX_URL` 指定鏡像。
-
-::: tip 首次啟動較慢
-鏡像分兩階段構建：Node 24 構建前端，Python 3.14 安裝執行時依賴。首次 `--build` 會下載較多內容，後續重建會複用快取。
-:::
-
 ## <DocIcon name="laptop" /> 原始碼執行
+
+當前核心倉庫不再提供 Docker Compose 或 AidLux 部署檔案。伺服器請使用下方的原始碼方式；只需排程和日誌時，可用 `uv run python gui.py --tui`。
 
 適用於開發、調試與自定義修改。
 

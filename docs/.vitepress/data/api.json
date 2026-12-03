@@ -1,11 +1,11 @@
 {
   "source": {
     "repository": "https://github.com/wess09/AzurPilot",
-    "commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+    "commit": "d5e5e606f9d072bfb8b22c205dee83243b4b2be9",
     "audited": "2026-12-03",
     "contractVersion": 1
   },
-  "count": 84,
+  "count": 85,
   "methods": [
     {
       "name": "accounts.manage",
@@ -261,6 +261,31 @@
       ]
     },
     {
+      "name": "dock.applyPending",
+      "mutates": true,
+      "description": "",
+      "fields": [
+        {
+          "type": "string",
+          "description": "",
+          "name": "instance",
+          "required": true
+        },
+        {
+          "type": "string",
+          "description": "",
+          "name": "revision",
+          "required": true
+        },
+        {
+          "type": "string",
+          "description": "",
+          "name": "pending_revision",
+          "required": true
+        }
+      ]
+    },
+    {
       "name": "dock.configure",
       "mutates": true,
       "description": "",
@@ -282,6 +307,27 @@
           "description": "",
           "name": "max_level",
           "required": true
+        },
+        {
+          "type": "boolean",
+          "description": "",
+          "default": null,
+          "name": "scan_attributes",
+          "required": false
+        },
+        {
+          "type": "boolean",
+          "description": "",
+          "default": null,
+          "name": "scan_skills",
+          "required": false
+        },
+        {
+          "type": "boolean",
+          "description": "",
+          "default": null,
+          "name": "overwrite_scan",
+          "required": false
         }
       ]
     },
@@ -399,10 +445,10 @@
           "required": true
         },
         {
-          "type": "MindShip[]",
+          "type": "DockImportShip[]",
           "description": "",
           "item": {
-            "type": "MindShip",
+            "type": "DockImportShip",
             "description": ""
           },
           "name": "ships",

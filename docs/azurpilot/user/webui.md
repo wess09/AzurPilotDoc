@@ -1,7 +1,7 @@
 ---
 title: WebUI 界面导览
 description: AzurPilot WebUI 的页面结构、任务配置表单、调度编辑器、统计与系统设置逐项说明。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # WebUI 界面导览
@@ -106,7 +106,7 @@ WebUI 是 React + Vite 构建的控制台，通过 `/api/v1/ws` 与后端通信�
 - <DocIcon name="brain" /> **心智计算器**：扫描船坞识别舰船与等级，人工核对后计算心智单元费用，支持 JSON / CSV / XLSX 导入导出。
 - <DocIcon name="medal" /> **舰队科技**：独立记录舰船身份与等级，统计科技点，不按心智计费条件排除。
 
-两者都需要 `MindCalculatorScan` / `FleetTechScan` 任务产出数据。扫描会重置船坞筛选，完成前保留旧数据。
+两者共用 `DockScan` 的数据。扫描会重置游戏内筛选；使用前请先在账本中核对待采纳条目。
 
 ### 智能换船／培养的「刷新状态」
 
@@ -141,3 +141,11 @@ WebUI 是 React + Vite 构建的控制台，通过 `/api/v1/ws` 与后端通信�
 <li><a href="/azurpilot/user/scheduler">调度器与任务编排<span class="desc">什么时候跑什么</span></a></li>
 <li><a href="/api/websocket">WebSocket API<span class="desc">界面背后的协议</span></a></li>
 </ul>
+
+## 插件：安装、启用和回退
+
+在新版桌面 WebUI 打开「插件」，导入来自可信来源的 `.apu`，然后启用。主题插件还需要在当前浏览器选中对应布局；如果只是换了设备或浏览器，不代表服务端安装失败。
+
+- 更新保留同一插件 ID 的启用状态和数据。导入失败应先检查包是否符合清单与大小限制，不必先卸载旧版。
+- 有问题先停用插件、切回默认布局并刷新；停用保留数据，卸载会删除插件数据。演示模式不能导入、启停或卸载。
+- 服务端的包、启用状态与数据存放在 `config/plugins/plugins.db`。备份配置时保留它。Android 是否具备对应宿主入口，以当前 APK 与 Runtime 为准。

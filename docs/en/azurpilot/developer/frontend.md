@@ -1,7 +1,7 @@
 ---
 title: React Frontend
 description: WebUI frontend layout, routing, shared API contracts, state management, localization, and testing pipelines.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # React Frontend
@@ -152,3 +152,15 @@ npm run build --prefix frontend
 
 - Runs `tsc -b` followed by `vite build`; compilation errors fail the build immediately.
 - Outputs compile to `frontend/dist`, served statically by `gui.py`.
+
+## Developing and testing APU plugins
+
+Build plugins separately from the host. The package root must contain `manifest.json` with `id`, `name`, `version` and `apiVersion: 1`. Use package-relative paths for entries and assets. With Vite, set `base: './'`.
+
+```bash
+uv run python -m dev_tools.pack_apu frontend/plugin-sdk/examples/workbench dist/workbench.apu
+```
+
+Import and enable the example in the WebUI. Verify its navigation, overview or theme, then disable it and check that defaults return. Views run in sandboxed iframes and call the host through packaged `apu.js`. Request only needed permissions: `instance.read`, `storage` or `scheduler.control`. Scheduler control is restricted to scheduler replacement views.
+
+Limits: 20 MiB compressed, 80 MiB uncompressed, 512 files, 64 KiB manifest. Prefer component style slots; the `global` slot is unscoped. Test both light and dark modes if styling dialogs or menus. See the [plugin SDK](https://github.com/wess09/AzurPilot/tree/d5e5e606f9d072bfb8b22c205dee83243b4b2be9/frontend/plugin-sdk) for fields, theme tokens and examples.

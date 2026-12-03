@@ -1,7 +1,7 @@
 ---
 title: 更新・バックアップ・トラブルシューティング
 description: APK、Runtime、スクリプトホットアップデートの3系統の更新仕様、判定ロジック、データ保護と復旧手順。
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # 更新・バックアップ・トラブルシューティング
@@ -150,3 +150,7 @@ Issue 報告時は以下の情報を添えてください：端末モデル名�
 - バッチ書き込み：バックグラウンドで全バッチを準備・確認してから送信します。引数グループを分割せず、変更のない値をスキップし、Android 接続設定を保持します。
 
 これは Android 側の互換処理であり、デスクトップの元ファイルは変更しません。インポート後にアカウント、デバイス、タスクの有効状態、高リスク設定を確認してください。
+
+## リリースマニフェストで更新対象を確認
+
+[Android のローリングマニフェスト](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)で `versionName` と `azurpilotCommit` を比べます。APK の版はネイティブ画面、コアのコミットは Runtime 内の WebUI やゲームタスクに対応します。同じ APK 版でも Runtime は変わるため、デスクトップの `master` の変更をそのまま Android に含めないでください。報告には APK 版、Runtime、ABI、端末、Shizuku の状態を記載します。再インストール前に設定とログを保存し、Runtime の取得だけ失敗する場合は取得元・空き容量・ABI を先に確認します。

@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/wess09/AzurPilot",
-    "commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+    "commit": "d5e5e606f9d072bfb8b22c205dee83243b4b2be9",
     "audited": "2026-12-03"
   },
   "groupCount": 174,
@@ -252,6 +252,7 @@
       "fieldCount": 10,
       "usedBy": [
         "Ambush11",
+        "CoalitionScuttle",
         "Event",
         "Event2",
         "Event3",
@@ -269,7 +270,7 @@
         "ThreeOilLowCost",
         "WarArchives"
       ],
-      "usedByCount": 17
+      "usedByCount": 18
     },
     {
       "group": "Submarine",
@@ -283,6 +284,7 @@
       "fieldCount": 5,
       "usedBy": [
         "Ambush11",
+        "CoalitionScuttle",
         "Event",
         "Event2",
         "Event3",
@@ -300,7 +302,7 @@
         "ThreeOilLowCost",
         "WarArchives"
       ],
-      "usedByCount": 17
+      "usedByCount": 18
     },
     {
       "group": "EnemyPriority",
@@ -354,6 +356,27 @@
         "WarArchives"
       ],
       "usedByCount": 12
+    },
+    {
+      "group": "IslandDirectProduction",
+      "fields": [
+        "Enable",
+        "Cursors"
+      ],
+      "fieldCount": 2,
+      "usedBy": [
+        "IslandBusiness",
+        "IslandFarm",
+        "IslandGrill",
+        "IslandJuuCoffee",
+        "IslandJuuEatery",
+        "IslandManufacture",
+        "IslandMineForest",
+        "IslandRancher",
+        "IslandRestaurant",
+        "IslandTeahouse"
+      ],
+      "usedByCount": 10
     },
     {
       "group": "OpsiFleet",
@@ -618,17 +641,6 @@
       "usedByCount": 1
     },
     {
-      "group": "CoalitionScuttle",
-      "fields": [
-        "Sacrifice"
-      ],
-      "fieldCount": 1,
-      "usedBy": [
-        "CoalitionScuttle"
-      ],
-      "usedByCount": 1
-    },
-    {
       "group": "Coin",
       "fields": [
         "Value",
@@ -803,9 +815,12 @@
       "group": "Dock",
       "fields": [
         "MinLevel",
-        "MaxLevel"
+        "MaxLevel",
+        "ScanAttributes",
+        "ScanSkills",
+        "OverwriteScan"
       ],
-      "fieldCount": 2,
+      "fieldCount": 5,
       "usedBy": [
         "DockScan"
       ],
@@ -914,9 +929,11 @@
         "ScheduledEmulatorRestart",
         "ForceScheduledRestart",
         "RestartIntervalHours",
-        "DeepRestartAfterFailures"
+        "DeepRestartAfterFailures",
+        "LoggedInElsewhereEnable",
+        "LoggedInElsewhereWaitMinutes"
       ],
-      "fieldCount": 4,
+      "fieldCount": 6,
       "usedBy": [
         "Alas"
       ],
@@ -989,10 +1006,11 @@
     {
       "group": "EventGeneral",
       "fields": [
+        "UnifiedEvent",
         "PtLimit",
         "TimeLimit"
       ],
-      "fieldCount": 2,
+      "fieldCount": 3,
       "usedBy": [
         "EventGeneral"
       ],
@@ -1542,9 +1560,10 @@
         "WorkerFilter",
         "MinElegant",
         "MinPractical",
-        "MinSelected"
+        "MinSelected",
+        "MinRaw"
       ],
-      "fieldCount": 7,
+      "fieldCount": 8,
       "usedBy": [
         "IslandMineForest"
       ],
@@ -1675,13 +1694,14 @@
         "MineSilver",
         "DefaultOre",
         "WorkerFilter",
+        "MinCoal",
         "MinCopper",
         "MinAluminium",
         "MinIron",
         "MinSulphur",
         "MinSilver"
       ],
-      "fieldCount": 9,
+      "fieldCount": 10,
       "usedBy": [
         "IslandMineForest"
       ],

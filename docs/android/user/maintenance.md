@@ -1,7 +1,7 @@
 ---
 title: 更新、备份与排障
 description: APK、Runtime 与脚本热更三条通道的区别，上游定时同步检查，整包与热更的判定，以及数据备份和常见故障处理。
-updated: 2026-11-08
+updated: 2026-12-03
 ---
 
 # 更新、备份与排障
@@ -157,3 +157,7 @@ Windows 可用仓库的 `tools/watch-android-logs.ps1`，默认跟踪 `com.azurp
 - 批次写入：先在后台线程生成并检查所有批次，再发送；同一参数组保持完整，跳过未变化值，并保留 Android 连接设置。
 
 这是 Android 导入端的兼容处理，不会修改桌面端原始配置文件。导入后仍应检查账号、设备、任务启用状态及高风险参数。
+
+## 跟着发布清单判断该更新哪一层
+
+打开 [Android 滚动发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)，先比较 `versionName` 和 `azurpilotCommit`：APK 版本关系到原生页面，后者关系到 Runtime 里的 WebUI 和游戏任务。同一 APK 版号仍可有不同 Runtime；不要把桌面 `master` 的新功能自动算入 Android。排障反馈同时记录 APK 版号、运行时版本、ABI、机型和 Shizuku 状态。先导出配置和日志，再考虑重新安装；若只是 Runtime 下载失败，先核对下载源、可用空间与当前 ABI，不要先卸载。

@@ -12,7 +12,7 @@ updated: 2026-12-03
 
 | 组件 | 已发布版本 / 源码基线 | 说明 |
 | --- | --- | --- |
-| 核心程序 | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `3a4cc30d7233`](https://github.com/wess09/AzurPilot/commit/3a4cc30d7233ae9081d565f189fb3e6293f01a2a) | GitHub 安装包仍是旧标签；桌面核心更新以 `master` 为准，两者不是同一个版本。 |
+| 核心程序 | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `d5e5e606f9d0`](https://github.com/wess09/AzurPilot/commit/d5e5e606f9d072bfb8b22c205dee83243b4b2be9) | GitHub 安装包仍是旧标签；桌面核心更新以 `master` 为准，两者不是同一个版本。 |
 | 桌面启动器 | [3.1.4](https://github.com/wess09/AzurPilotLauncher/releases/tag/3.1.4) | 正式版；启动器自更新与核心源码更新彼此独立。 |
 | Android | APK [1.3.292](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json); Host [`a9b9285731cc`](https://github.com/wess09/AzurPilot-for-Android/commit/a9b9285731cc2319d21b82b389dee869889956b0); Runtime [`6a05f20ba97c`](https://github.com/wess09/AzurPilot/commit/6a05f20ba97c9867cd1c5e14d31fb63e54f0e9d6) | 滚动发布。APK、宿主提交和 Runtime 所包含的核心提交分别记录，不要仅凭 APK 版本判断核心能力。 |
 

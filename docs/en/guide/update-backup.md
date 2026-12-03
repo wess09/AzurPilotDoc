@@ -1,7 +1,7 @@
 ---
 title: Update, Backup & Migration
 description: Update channels for core, launcher, and Android host; config backup locations, restore flows, and machine migration.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Update, Backup & Migration
@@ -30,7 +30,7 @@ The WebUI "Update" page displays upstream commits, local HEAD, and commit diffs:
 2. <DocIcon name="download" /> Fetch changes (`updater.fetch`).
 3. <DocIcon name="zap" /> Apply updates (`updater.apply`): stops all active workers, checks out new code, syncs dependencies, and restarts instances.
 
-You can cancel downloads via `updater.cancel`. For Docker deployments, execute `git pull` and `uv sync --frozen` on the host before restarting the container.
+You can cancel downloads via `updater.cancel`.
 
 ### Handling Post-Update Configuration Incompatibilities
 

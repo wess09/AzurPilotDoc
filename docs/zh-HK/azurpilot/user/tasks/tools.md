@@ -111,19 +111,14 @@ updated: 2026-12-03
 
 掃描當前編入艦隊的艦娘資訊，結果在「艦隊資訊」頁查看。用於核對艦隊配置，不修改遊戲狀態。
 
-### <DocIcon name="brain" /> 心智單元船塢掃描（`MindCalculatorScan`）
+### 共享船塢掃描與賬本核對（`DockScan`）
 
-掃描國服 1280×720 船塢，結果供心智單元計算器核對。
+桌面 `master` 的共享掃描已支持國服（CN）和國際服（EN），不包括日服與台服。任務讀取遊戲畫面，供心智計算器和艦隊科技共用，不會執行養成或換船。
 
-- 完成前保留舊數據；
-- **會重置船塢篩選**；
-- 識別不確定時會報 `MindCalculatorScanError`，不會寫入半成品。
-
-### <DocIcon name="medal" /> 艦船科技掃描（`FleetTechScan`）
-
-桌面 `master` 的船塢自動掃描仍以國服（CN）為準。[Android 2026-12-03 發佈清單](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)所列 Runtime 已包含 `MindCalculatorScan` 與 `FleetTechScan` 的[國際服（EN）支援](https://github.com/wess09/AzurPilot/pull/1541)。這是核心更新，不是 APK 專屬功能，也不代表支援日服或台服。
-
-獨立記錄艦船身份與等級，不按心智計費條件排除。用於「艦隊科技」頁的科技點統計。
+1. 停止實例調度，在「工具」裏打開「船塢掃描」，確認遊戲服務器和設備畫面。先保持最低／最高掃描等級（`Dock.MinLevel`／`Dock.MaxLevel`）為 1／125，或按需要縮小範圍。
+2. 基礎屬性與技能默認開啓。只想更新船卡時，可關閉 `ScanAttributes` 和 `ScanSkills`，已有明細會保留。掃描會調整遊戲內篩選，期間不要手動滾動或切頁。
+3. 打開艦船數據的賬本，先核對待確認條目，再採納或忽略；普通掃描遇到未處理的上一批變更會停止。識別不完整的條目可能保留 OCR 讀數供核對，不能把識別不確定當成艦船缺失。
+4. 第一次建議關閉 `OverwriteScan`。覆蓋模式會用本次全量掃描替換賬本；需要使用時，先導出 JSON，覆蓋模式會自動使用 1–125，不讀取自定義範圍。導出的 JSON 可重新導入，支持保留滿星及艦船形態；導入後先檢查待應用變更。
 
 ### <DocIcon name="crown" /> 指揮喵評分（`MeowfficerScore`）
 

@@ -66,6 +66,14 @@ Run this task from **Tools**. It scans unlocked island technology and outstandin
 
 See [Utility Tasks](/en/azurpilot/user/tasks/tools) and [Configuration](/en/azurpilot/developer/config).
 
+### From a plan to actual production
+
+For the first run, leave `ApplySettings` off. Review season and cargo targets, any extra targets, estimated net income and proposed changes. Enable it and run again only when you want the planner to write task settings. The planner does not accept orders, collect rewards or produce items; enabled production jobs do the work.
+
+Desktop master adds nine products. Mining and logging handle Coal and Raw Timber. Manufacturing handles Chemicals, Clock, Gloves, Aroma Sachet, Choice Wooden Barrel, Gunpowder and Ornamental Painting. Unlock the jobs and recipes, stock their inputs, then check the production queue and inventory. New art by itself does not establish support for Battery or Lemon Shrimp.
+
+`IslandDirectProduction.Enable` is off by default. Confirm the regular jobs can finish a cycle before enabling direct production. If it fails, check input stock and task logs; disable direct production and retry the regular route to isolate the issue.
+
 ## <DocIcon name="circle-check" /> Ranching (`IslandRancher`)
 
 Restocks feed and gathers animal products automatically. Requires unlocked ranching slots and sufficient fodder supplies.
@@ -75,8 +83,6 @@ Restocks feed and gathers animal products automatically. Requires unlocked ranch
 Automates mineral mining and lumber harvesting. Halts when tool durability is exhausted.
 
 ## <DocIcon name="wrench" /> Manufacturing (`IslandManufacture`)
-
-The runtime in the [2026-12-03 Android release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json) includes [support for nine additional products](https://github.com/wess09/AzurPilot/pull/1536): Coal and Raw Timber through mining and logging, and seven more through manufacturing. Unlock the facilities and recipes first. The planner sets targets; the production tasks carry them out. This change is not on desktop `master` yet.
 
 | Attribute | Details |
 | --- | --- |

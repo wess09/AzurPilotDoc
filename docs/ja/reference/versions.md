@@ -12,7 +12,7 @@ updated: 2026-12-03
 
 | コンポーネント | 配布版 / ソースの基準 | 補足 |
 | --- | --- | --- |
-| コア | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `3a4cc30d7233`](https://github.com/wess09/AzurPilot/commit/3a4cc30d7233ae9081d565f189fb3e6293f01a2a) | GitHub のインストーラーは旧タグのままです。デスクトップ版のコア更新は `master` に従い、配布タグとは別です。 |
+| コア | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `d5e5e606f9d0`](https://github.com/wess09/AzurPilot/commit/d5e5e606f9d072bfb8b22c205dee83243b4b2be9) | GitHub のインストーラーは旧タグのままです。デスクトップ版のコア更新は `master` に従い、配布タグとは別です。 |
 | デスクトップランチャー | [3.1.4](https://github.com/wess09/AzurPilotLauncher/releases/tag/3.1.4) | 正式版。ランチャー本体とコアのソースは別々に更新されます。 |
 | Android | APK [1.3.292](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json); Host [`a9b9285731cc`](https://github.com/wess09/AzurPilot-for-Android/commit/a9b9285731cc2319d21b82b389dee869889956b0); Runtime [`6a05f20ba97c`](https://github.com/wess09/AzurPilot/commit/6a05f20ba97c9867cd1c5e14d31fb63e54f0e9d6) | ローリングリリース。APK、ホストのコミット、Runtime に同梱されるコアのコミットは別々に記録されます。 |
 

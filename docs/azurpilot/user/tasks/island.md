@@ -66,6 +66,14 @@ updated: 2026-12-03
 
 相关设置见[辅助工具任务](/azurpilot/user/tasks/tools)与[配置系统](/azurpilot/developer/config)。
 
+### 规划与实际生产怎么配合
+
+首次先运行生产规划器，保持 `ApplySettings` 关闭；核对开发季、货运和额外目标，以及预计净收益和计划变更。确认后再开启并重跑以写入各任务参数。规划器不直接接订单、领任务奖励或生产物品。日常生产由已启用的岗位任务执行。
+
+新版桌面核心增加九项产物：矿山／林场负责煤炭、原木；制造业负责化学制品、时钟、手套、香囊、精选木桶、火药和装饰画（具体名称以游戏语言为准）。先解锁对应岗位和配方、备齐原料，再观察生产队列和仓库变化。电池和柠檬虾不能仅凭新增图片判断为已支持。
+
+`IslandDirectProduction.Enable` 默认关闭。使用直接排产前，先让常规岗位顺利完成一轮，检查原料库存和当前任务日志；出问题时可关闭它并用原方式验证。
+
 ## <DocIcon name="circle-check" /> 牧场（`IslandRancher`）
 
 自动喂养与收取畜产品。需要先解锁对应栏位，并保证饲料充足。
@@ -75,8 +83,6 @@ updated: 2026-12-03
 自动采矿与伐木。工具耐久耗尽时会停止，需在游戏内补充。
 
 ## <DocIcon name="wrench" /> 制造业（`IslandManufacture`）
-
-[Android 2026-12-03 发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)中的 Runtime 已包含[剩余九项产物支持](https://github.com/wess09/AzurPilot/pull/1536)：煤炭和原木走矿山／林场，另七项走制造业。先解锁对应生产设施和配方；规划器生成目标，生产任务实际执行。该更新尚未进入桌面 `master`。
 
 | 项 | 说明 |
 | --- | --- |
