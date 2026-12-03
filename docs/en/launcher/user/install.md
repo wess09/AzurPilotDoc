@@ -1,14 +1,14 @@
 ---
 title: Install Launcher
 description: Download, extraction, permissions, and runtime setup for Windows, macOS, and Linux desktop launcher installations.
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # Install Launcher
 
 Stable 3.0.6 also restores automatic Node.js runtime download and provides independent mirror selection with fallback and SHA-256 verification; see [Maintenance](/en/launcher/user/maintenance).
 
-Windows releases include an installer (such as `AzurPilot_Setup_3.0.6.exe`) and portable archives; macOS and Linux use platform archives. On first run, or when you select **Deploy**, the launcher retrieves runtime components, prepares Python, and obtains the core repository.
+Windows releases include an installer (such as `AzurPilot_Setup_3.1.4_x64.exe`) and portable archives; macOS and Linux use platform archives. On first run, or when you select **Deploy**, the launcher retrieves runtime components, prepares Python, and obtains the core repository.
 
 ## <DocIcon name="download" /> Download Channels
 
@@ -20,17 +20,15 @@ Windows releases include an installer (such as `AzurPilot_Setup_3.0.6.exe`) and 
 
 Download the archive matching your **operating system and architecture**:
 
-| Filename Suffix | Target Platform |
+| Asset filename (3.1.4) | Platform |
 | --- | --- |
-| `windows-x64` | Standard 64-bit Windows |
-| `windows-arm64` | Windows on ARM |
-| `macos` | Apple Silicon / Intel macOS |
-| `linux-x64` / `linux-arm64` | Linux per CPU architecture |
-| `-cn` | Uses mainland China mirrors |
+| `AzurPilot_Setup_3.1.4_x64.exe` | Windows x64 installer |
+| `AzurPilot_Setup_3.1.4_arm64.exe` | Windows ARM64 installer |
+| `AzurPilot-Windows-x86_64.tar.xz` / `AzurPilot-Windows-arm64.tar.xz` | Portable Windows x64 / ARM64 (choose your architecture) |
+| `AP-macOS-arm64.tar.xz` | macOS (Apple Silicon) |
+| `AzurPilot-Linux-x86_64.tar.xz` | Linux x86_64 |
 
-::: tip International vs. CN Mirror Editions
-Both editions share identical launcher binaries. The distinction lies in deployment configuration: `-cn` routes repository downloads via `git://git.pull/AzurPilot` and connects to regional PyPI mirrors.
-:::
+These are actual assets of stable 3.1.4. There is no prebuilt Intel macOS or Linux ARM64 package in this release; check the release assets for other versions.
 
 ## <DocIcon name="folder" /> Destination Directory
 
@@ -75,6 +73,8 @@ Windows 11 includes WebView2 by default. On Windows 10, install the [WebView2 Ru
 
 ```bash
 # Extract and move to Applications
+tar -xf AP-macOS-arm64.tar.xz
+mv "AzurPilot.app" /Applications/
 xattr -dr com.apple.quarantine /Applications/AzurPilot.app
 open /Applications/AzurPilot.app
 ```
@@ -127,7 +127,6 @@ Initial startup executes a complete environment bootstrap. Verify successful com
 | --- | --- |
 | `--lang <zh-CN|zh-TW|ja|en>` | Forces UI display language |
 | `--skip-update` | Skips Git repository updates (useful offline or during debugging) |
-| `--preview-crash` | Renders crash diagnostics UI |
 | `--start-minimized` | Launches directly to system tray (used for OS startup) |
 
 ## <DocIcon name="circle-off" /> Uninstallation

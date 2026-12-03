@@ -1,7 +1,7 @@
 ---
 title: System Architecture
 description: Layered architecture, process hierarchy, module boundaries, data pipelines, and invariants of the core program.
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # System Architecture
@@ -42,7 +42,7 @@ Key operational rules:
 | `alas.py` | `AzurLaneAutoScript.loop()`, `run(command)` | Core task scheduler |
 | `gui.py` | `main()` | Argument parsing, frontend build verification, uvicorn host |
 | `mcp_server_sse.py` | `main()` | Server-Sent Events MCP server |
-| `tui.py` | `main()` | Terminal interface sharing configuration backends |
+| `gui.py --tui` | `module/tui/app.py` | Terminal interface sharing configuration backends |
 
 ### Runtime Tier
 

@@ -1,7 +1,7 @@
 ---
 title: リファレンス目次
 description: タスクコマンド一覧、設定フィールド索引、CLI および環境変数、ソースコードバージョン索引のエントリポイント。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # リファレンス目次
@@ -39,7 +39,7 @@ uv run python -m dev_tools.import_smoke_test
 uv run python -m unittest discover -s tests
 
 # TUI（ターミナルコンソール）の起動
-uv run python tui.py
+uv run python gui.py --tui
 
 # 独立 MCP サーバーの起動
 uv run python mcp_server_sse.py

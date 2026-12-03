@@ -1,7 +1,7 @@
 ---
 title: 辅助工具任务
 description: 系统设置、退役与强化、情绪管理、日志与掉落记录，以及扫描、基准测试、半自动等工具类任务。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 辅助工具任务
@@ -120,6 +120,8 @@ updated: 2026-10-31
 - 识别不确定时会报 `MindCalculatorScanError`，不会写入半成品。
 
 ### <DocIcon name="medal" /> 舰船科技扫描（`FleetTechScan`）
+
+桌面 `master` 的船坞自动扫描仍以国服（CN）为准；[Android 2026-12-03 发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)中的 Runtime 核心已包含 [国际服（EN）支持](https://github.com/wess09/AzurPilot/pull/1541)，适用于 `MindCalculatorScan` 和 `FleetTechScan`。这不是宿主 APK 专属功能；不代表日服或台服已支持。
 
 独立记录舰船身份与等级，不按心智计费条件排除。用于「舰队科技」页的科技点统计。
 

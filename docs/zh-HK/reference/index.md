@@ -1,7 +1,7 @@
 ---
 title: 參考索引
 description: 任務命令表、配置字段索引、命令行與環境變數、源碼版本索引的入口，內容全部由腳本從源碼生成後校對。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 參考索引
@@ -44,7 +44,7 @@ updated: 2026-10-20
 ```bash
 uv run python gui.py            # WebUI
 uv run python alas.py <实例>    # 调度器
-uv run python tui.py            # 终端界面
+uv run python gui.py --tui            # 终端界面
 uv run python mcp_server_sse.py # 独立 MCP
 ```
 

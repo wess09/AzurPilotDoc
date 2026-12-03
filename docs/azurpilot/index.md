@@ -1,7 +1,7 @@
 ---
 title: 核心程序概览
 description: AzurPilot 核心仓库提供的能力、WebUI 结构、任务分类与运行模型，是 Android 版与启动器共同托管的本体。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 核心程序概览
@@ -24,7 +24,7 @@ updated: 2026-10-20
 
 | 层 | 关键路径 | 职责 |
 | --- | --- | --- |
-| 入口 | `alas.py`、`gui.py`、`mcp_server_sse.py`、`tui.py` | 调度循环、WebUI 后端、MCP 服务、终端界面 |
+| 入口 | `alas.py`、`gui.py`、`mcp_server_sse.py`、`gui.py --tui` | 调度循环、WebUI 后端、MCP 服务、终端界面 |
 | 运行时 | `module/api/`、`module/runtime/` | WebSocket 路由、进程管理、更新、远程访问、账号保险库 |
 | 业务 | `module/<功能>/`、`campaign/` | 每类玩法一个模块，实现 `run()` 与地图定义 |
 | 基础 | `module/device/`、`ui/`、`ocr/`、`map/`、`combat/` | 截图、点击、页面导航、识别、寻路、战斗 |

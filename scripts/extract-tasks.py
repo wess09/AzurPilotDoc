@@ -1,7 +1,7 @@
 """从核心仓库快照生成任务与配置参考数据。
 
 用法:
-    python scripts/extract-tasks.py <AzurPilot 仓库路径>
+    python scripts/extract-tasks.py <AzurPilot 仓库路径> [commit] [audit-date]
 
 输出:
     docs/.vitepress/data/tasks.json
@@ -77,7 +77,7 @@ def main() -> int:
             'repository': 'https://github.com/wess09/AzurPilot',
             'branch': 'master',
             'commit': sys.argv[2] if len(sys.argv) > 2 else '',
-            'audited': '2026-10-20',
+            'audited': sys.argv[3] if len(sys.argv) > 3 else '',
         },
         'menus': [
             {'key': g, 'name': menu_names.get(g, {}).get('name', g), 'subgroups': subs}

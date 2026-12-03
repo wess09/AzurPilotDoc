@@ -1,7 +1,7 @@
 ---
 title: WebSocket API v1
-description: 核心程式的 WebSocket API v1：協議信封、會話建立、訂閱主題、錯誤語義，以及 80 個方法的完整清單與可執行調用示例。
-updated: 2026-10-31
+description: 核心程式的 WebSocket API v1：協議信封、會話建立、訂閱主題、錯誤語義，以及 84 個方法的完整清單與可執行調用示例。
+updated: 2026-12-03
 ---
 
 # WebSocket API v1

@@ -1,7 +1,7 @@
 ---
 title: 更新链路与镜像
 description: 启动器的三层更新机制、deploy 引导脚本全量修复、Node.js 便携包多镜像自动回退、Python 独立运行时多镜像轮询、uv 依赖锁定同步与 Stable／Canary 通道。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 更新链路与镜像
@@ -92,16 +92,16 @@ updated: 2026-10-31
 
 - **源码与发布版本解耦**：
   - 源码仓库配置文件（`Cargo.toml`、`tauri.conf.json`、`Info.plist`）统一设为 `0.0.0` 模板基线；
-  - CI 在 Tag 推送或手动触发时动态替换为真实 SemVer（当前稳定发布基线为 **3.0.6**，以及 **3.0.5**）。
+  - CI 在 Tag 推送或手动触发时动态替换为真实 SemVer。
 - **更新清单公开获取**：
   - 启动器从编译期配置的 `LAUNCHER_UPDATE_URL`（或备用源 `https://launcher-api.azurpilot.com/updata/stable.json`）拉取更新清单，清单拉取公开透明。
 - **更新通道划分**：
-  - `stable`（正式版，默认）：对应最新已发布的稳定版本（如 3.0.6）。
+  - `stable`（正式版，默认）：对应最新已发布的稳定版本。
   - `canary`（测试构建）：每次 main 分支构建自动发布，版本号规则为 Cargo 基础版本的 patch 加 1（如 `3.0.7-canary.{提交哈希前8位}.{UTC时间戳}`），使旧正式版也能按版本号正常发现更新。
   - 两个通道独立判断版本，支持按所选通道在同号正式版与金丝雀之间平滑切换。
 - **更新载荷源与回退策略**：
-  - `updateSource` 可在「设置」中配置：`auto`（默认）、`official`、`github`、`cloudflare`。
-  - 自动模式在检测到简体中文与北京时间环境下优先使用官方镜像，否则优先 GitHub 或 Cloudflare CDN。
+  - `updateSource` 可在「设置」中配置：`auto`（默认）、`official`、`github`、`cloudflare`、`cnb`、`gitcode`、`mirrorchyan`。
+  - 自动模式按 Cloudflare → CNB → GitCode → EdgeOne（官方源）→ GitHub 的顺序尝试清单中提供的地址。
   - 当遭遇网络异常或 HTTP 429 限流时，按配置顺序自动降级并执行指数退避。
 - **载荷完整性与 mTLS 安全校验**：
   - 所有下载载荷必须通过 SHA-256 哈希校验；
@@ -114,3 +114,7 @@ updated: 2026-10-31
 - 若更新替换过程中被用户点击取消（通过 `cancel_requested`），启动器安全终止下载或解压子线程，并清理临时下载文件。
 
 详见[构建与发布](/launcher/developer/build-release)、[Tauri 与 Rust 架构](/launcher/developer/architecture)与[更新、修复与卸载](/launcher/user/maintenance)。
+
+## Mirror 酱下载源
+
+在启动器 3.1.3 及以上版本，打开「设置」→「更新下载源」，选择「Mirror 酱（正式版）」并填写已有的 Mirror 酱 CDK。它只用于启动器正式版自更新，不适用于 Canary。版本和 SHA-256 仍按官方清单验证；CDK 无效、限额用尽或镜像没有匹配包时，会尝试其他下载源。

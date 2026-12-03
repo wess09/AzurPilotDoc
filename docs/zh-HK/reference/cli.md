@@ -1,7 +1,7 @@
 ---
 title: 命令行、連接埠與環境變數
-description: gui.py、alas.py、tui.py、MCP 服務的啟動參數，連接埠佔用，路徑約定與影響行為的環境變數。
-updated: 2026-10-20
+description: gui.py、alas.py、gui.py --tui、MCP 服務的啟動參數，連接埠佔用，路徑約定與影響行為的環境變數。
+updated: 2026-12-03
 ---
 
 # 命令行、連接埠與環境變數
@@ -12,7 +12,7 @@ updated: 2026-10-20
 | --- | --- | --- |
 | `gui.py` | WebUI 後端 + 進程監督 | 是 |
 | `alas.py` | 單實例調度器 | 是（實例運行期間） |
-| `tui.py` | 終端介面 | 交互式 |
+| `gui.py --tui` | 終端介面 | 交互式 |
 | `mcp_server_sse.py` | 獨立 MCP SSE 服務 | 是 |
 
 ## <DocIcon name="monitor" /> gui.py
@@ -58,9 +58,9 @@ uv run python alas.py [实例名]
 
 外部調度器集成契約見[調度器生命週期](/zh-HK/azurpilot/developer/scheduler#外部調度器契約)。
 
-## <DocIcon name="file-pen" /> tui.py
+## <DocIcon name="file-pen" /> gui.py --tui
 
-終端介面，複用同一套配置與設備層。適合無瀏覽器環境或快速查看狀態。
+沒有瀏覽器或透過 SSH 管理時，可在核心儲存庫根目錄執行 `uv run python gui.py --tui`。在 `--tui` 後填上實例名稱即可指定實例，按 `F1` 或 `?` 可查看快速鍵。`Q` 只退出畫面，不會停止執行中的實例。舊 `tui.py` 和 `alas.py --tui` 已停用。
 
 ## <DocIcon name="plug" /> mcp_server_sse.py
 

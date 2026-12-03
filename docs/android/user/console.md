@@ -1,7 +1,7 @@
 ---
 title: 控制台、统计、悬浮窗与屏保
 description: Android 控制台、原生统计、资源管理、悬浮窗、屏保、桌面小组件、保活与日志功能说明。
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # 控制台、统计、悬浮窗与屏保
@@ -53,7 +53,7 @@ Android 宿主把「控制」和「显示」分开了：控制台负责配置，
 「仓库物品」中的「运行仓库统计」会启动 `StorageStatistics` 采集任务。刷新报表只读取最近一次完整快照，不会自动重新扫描。
 
 ::: warning 发布状态
-原生统计模块已进入 Android `main`（提交 `7b468fb7`）。截至 2026-11-12，最新公开滚动 APK 仍为 `1.3.196`（2026-11-08），早于该提交；不要据此认定 `1.3.196` 已包含这些页面。
+[2026-12-03 的发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)所列的 Android `1.3.292` 已包含原生统计与资源管理。原生界面由 APK 提供；只热更新核心脚本，不会给旧 APK 加上这些页面。
 :::
 
 ## <DocIcon name="monitor" /> 悬浮窗

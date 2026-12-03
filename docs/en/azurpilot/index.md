@@ -1,7 +1,7 @@
 ---
 title: Core Program Overview
 description: Architecture, WebUI layout, task categories, and execution model of the core engine hosted by desktop and Android.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Core Program Overview
@@ -24,7 +24,7 @@ The core program ([wess09/AzurPilot](https://github.com/wess09/AzurPilot), defau
 
 | Subsystem | Key Directories | Responsibilities |
 | --- | --- | --- |
-| Entry Points | `alas.py`, `gui.py`, `mcp_server_sse.py`, `tui.py` | Scheduler loop, WebUI server, MCP service, terminal interface |
+| Entry Points | `alas.py`, `gui.py`, `mcp_server_sse.py`, `gui.py --tui` | Scheduler loop, WebUI server, MCP service, terminal interface |
 | Runtime | `module/api/`, `module/runtime/` | WebSocket routing, process supervision, updates, remote access, account vault |
 | Business | `module/<feature>/`, `campaign/` | Feature modules implementing `run()` and campaign map graphs |
 | Foundation | `module/device/`, `ui/`, `ocr/`, `map/`, `combat/` | Screenshots, input injection, UI navigation, OCR, pathfinding, battle logic |

@@ -1,11 +1,11 @@
 {
   "source": {
     "repository": "https://github.com/wess09/AzurPilot",
-    "commit": "3a607a920f30d43d69454f9403b719d8b660cb76",
-    "audited": "2026-11-08",
+    "commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+    "audited": "2026-12-03",
     "contractVersion": 1
   },
-  "count": 80,
+  "count": 84,
   "methods": [
     {
       "name": "accounts.manage",
@@ -445,7 +445,8 @@
               "preview",
               "stock",
               "notifications",
-              "launcher"
+              "launcher",
+              "plugins"
             ]
           },
           "name": "topics",
@@ -596,6 +597,23 @@
           ],
           "name": "import_file",
           "required": false
+        },
+        {
+          "type": "CreateEmulatorParams | null",
+          "description": "",
+          "default": null,
+          "options": [
+            {
+              "type": "CreateEmulatorParams",
+              "description": ""
+            },
+            {
+              "type": "null",
+              "description": ""
+            }
+          ],
+          "name": "emulator",
+          "required": false
         }
       ]
     },
@@ -619,12 +637,6 @@
       ]
     },
     {
-      "name": "instances.importable",
-      "mutates": false,
-      "description": "",
-      "fields": []
-    },
-    {
       "name": "instances.importConfig",
       "mutates": true,
       "description": "",
@@ -642,6 +654,12 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "instances.importable",
+      "mutates": false,
+      "description": "",
+      "fields": []
     },
     {
       "name": "instances.list",
@@ -906,6 +924,126 @@
           "description": "",
           "name": "instance",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "plugins.access",
+      "mutates": false,
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "plugins.list",
+      "mutates": false,
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "plugins.storage.get",
+      "mutates": false,
+      "description": "",
+      "fields": [
+        {
+          "type": "string",
+          "description": "",
+          "name": "id",
+          "required": true
+        },
+        {
+          "type": "string | null",
+          "description": "",
+          "default": null,
+          "options": [
+            {
+              "type": "string",
+              "description": ""
+            },
+            {
+              "type": "null",
+              "description": ""
+            }
+          ],
+          "name": "instance",
+          "required": false
+        },
+        {
+          "type": "string",
+          "description": "",
+          "name": "key",
+          "required": true
+        },
+        {
+          "type": "string",
+          "description": "",
+          "enum": [
+            "get",
+            "set",
+            "delete"
+          ],
+          "name": "action",
+          "required": true
+        },
+        {
+          "type": "any",
+          "description": "",
+          "default": null,
+          "name": "value",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "plugins.storage.write",
+      "mutates": true,
+      "description": "",
+      "fields": [
+        {
+          "type": "string",
+          "description": "",
+          "name": "id",
+          "required": true
+        },
+        {
+          "type": "string | null",
+          "description": "",
+          "default": null,
+          "options": [
+            {
+              "type": "string",
+              "description": ""
+            },
+            {
+              "type": "null",
+              "description": ""
+            }
+          ],
+          "name": "instance",
+          "required": false
+        },
+        {
+          "type": "string",
+          "description": "",
+          "name": "key",
+          "required": true
+        },
+        {
+          "type": "string",
+          "description": "",
+          "enum": [
+            "get",
+            "set",
+            "delete"
+          ],
+          "name": "action",
+          "required": true
+        },
+        {
+          "type": "any",
+          "description": "",
+          "default": null,
+          "name": "value",
+          "required": false
         }
       ]
     },
@@ -1183,7 +1321,8 @@
             "zh-CN",
             "en-US",
             "ja-JP",
-            "zh-TW"
+            "zh-TW",
+            "zh-CN-neko"
           ],
           "default": "zh-CN",
           "name": "language",
@@ -1401,6 +1540,23 @@
           "default": true,
           "name": "include_series",
           "required": false
+        },
+        {
+          "type": "string | null",
+          "description": "",
+          "default": null,
+          "options": [
+            {
+              "type": "string",
+              "description": ""
+            },
+            {
+              "type": "null",
+              "description": ""
+            }
+          ],
+          "name": "storage_item",
+          "required": false
         }
       ]
     },
@@ -1596,7 +1752,7 @@
       ]
     },
     {
-      "name": "stock.request",
+      "name": "stock.register",
       "mutates": true,
       "description": "",
       "fields": [
@@ -1609,43 +1765,14 @@
         {
           "type": "string",
           "description": "",
-          "name": "path",
+          "name": "username",
           "required": true
         },
         {
           "type": "string",
           "description": "",
-          "enum": [
-            "GET",
-            "POST",
-            "DELETE"
-          ],
-          "default": "GET",
-          "name": "method",
-          "required": false
-        },
-        {
-          "type": "object | null",
-          "description": "",
-          "default": null,
-          "options": [
-            {
-              "type": "object",
-              "description": ""
-            },
-            {
-              "type": "null",
-              "description": ""
-            }
-          ],
-          "name": "body",
-          "required": false
-        },
-        {
-          "type": "string",
-          "description": "",
           "default": "",
-          "name": "etag",
+          "name": "noticeVersion",
           "required": false
         }
       ]

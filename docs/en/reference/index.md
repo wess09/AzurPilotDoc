@@ -1,7 +1,7 @@
 ---
 title: Reference Index
 description: Fast lookup index for task commands, configuration parameters, CLI options, ports, environment variables, and source audits.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Reference Index
@@ -44,7 +44,7 @@ This section serves as a reference index rather than a step-by-step tutorial. Co
 ```bash
 uv run python gui.py            # WebUI backend server
 uv run python alas.py <instance> # Task scheduler worker
-uv run python tui.py            # Terminal user interface
+uv run python gui.py --tui            # Terminal user interface
 uv run python mcp_server_sse.py # Standalone MCP server
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: 岛屿计划
 description: 赤石计划（岛屿）17 个任务：季节设置、五家商店经营、农田牧场、制造、每日采集与珍珠交易。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 岛屿计划
@@ -75,6 +75,8 @@ updated: 2026-10-31
 自动采矿与伐木。工具耐久耗尽时会停止，需在游戏内补充。
 
 ## <DocIcon name="wrench" /> 制造业（`IslandManufacture`）
+
+[Android 2026-12-03 发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)中的 Runtime 已包含[剩余九项产物支持](https://github.com/wess09/AzurPilot/pull/1536)：煤炭和原木走矿山／林场，另七项走制造业。先解锁对应生产设施和配方；规划器生成目标，生产任务实际执行。该更新尚未进入桌面 `master`。
 
 | 项 | 说明 |
 | --- | --- |

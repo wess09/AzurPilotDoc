@@ -1,7 +1,7 @@
 ---
 title: WebSocket API v1 Reference
-description: "WebSocket API v1 specification: protocol envelopes, session handshake, topic subscriptions, error codes, and 80 methods."
-updated: 2026-10-31
+description: "WebSocket API v1 specification: protocol envelopes, session handshake, topic subscriptions, error codes, and 84 methods."
+updated: 2026-12-03
 ---
 
 # WebSocket API v1

@@ -1,7 +1,7 @@
 """生成配置组索引数据。
 
 用法:
-    python scripts/extract-config.py <AzurPilot 仓库路径>
+    python scripts/extract-config.py <AzurPilot 仓库路径> [commit] [audit-date]
 """
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def main() -> int:
         'source': {
             'repository': 'https://github.com/wess09/AzurPilot',
             'commit': sys.argv[2] if len(sys.argv) > 2 else '',
-            'audited': '2026-10-20',
+            'audited': sys.argv[3] if len(sys.argv) > 3 else '',
         },
         'groupCount': len(rows),
         'groups': rows,

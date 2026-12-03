@@ -1,12 +1,12 @@
 ---
 title: 安裝啟動器
 description: Windows、macOS、Linux 的下載、解壓縮、權限與執行步驟，以及 WebView 依賴、安裝器安全策略和首次啟動檢查。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 安裝啟動器
 
-Windows 提供安裝嚮導（如 `AzurPilot_Setup_3.0.4.exe`、`NTEP-Launcher-Windows-x64-Setup.exe`）和便攜壓縮包；macOS 與 Linux 提供帶獨立執行時環境的平臺壓縮包（`.tar.xz`）。首次執行或點擊「部署」時，啟動器會確保執行組件與 Python 環境就緒，並取得核心程式碼。
+Windows 提供安裝嚮導（如 `AzurPilot_Setup_3.1.4_x64.exe`）和便攜壓縮包；macOS 與 Linux 提供平臺壓縮包（`.tar.xz`）。首次執行或點擊「部署」時，啟動器會確保執行組件與 Python 環境就緒，並取得核心程式碼。
 
 ## <DocIcon name="download" /> 下載
 
@@ -18,23 +18,21 @@ Windows 提供安裝嚮導（如 `AzurPilot_Setup_3.0.4.exe`、`NTEP-Launcher-Wi
 
 選擇**對應系統與 CPU 架構**的包：
 
-| 檔案名稱特徵 | 適用平臺與說明 |
+| 檔案名稱（3.1.4） | 平台 |
 | --- | --- |
-| `Windows-x64-Setup.exe` | 絕大多數 64 位 Windows PC（含兼容執行 x64 的 ARM 設備） |
-| `Windows-arm64-Setup.exe` | 原生 Windows 11 on ARM 設備 |
-| `macOS-*.tar.xz` | macOS（含 Apple Silicon 與 Intel 架構） |
-| `Linux-x86_64.tar.xz` / `Linux-aarch64.tar.xz` | Linux 對應架構 |
-| 帶 `-cn` 標記 | 預置國內鏡像源（PyPI / Git 鏡像）配置 |
+| `AzurPilot_Setup_3.1.4_x64.exe` | Windows x64 安裝版 |
+| `AzurPilot_Setup_3.1.4_arm64.exe` | Windows ARM64 安裝版 |
+| `AzurPilot-Windows-x86_64.tar.xz` / `AzurPilot-Windows-arm64.tar.xz` | Windows x64／ARM64 可攜版（按架構選擇） |
+| `AP-macOS-arm64.tar.xz` | macOS（Apple Silicon） |
+| `AzurPilot-Linux-x86_64.tar.xz` | Linux x86_64 |
 
-::: tip 國際版與 CN 版的區別
-兩者的啟動器二進制相同，區別在部署配置裡的下載源：`-cn` 使用國內程式碼與依賴鏡像。網路環境不同就選不同版本，啟動後也可以在「設定」中手動切換下載源。
-:::
+上表僅列出 3.1.4 正式版實際附件。這個版本沒有 Intel Mac 或 Linux ARM64 預編譯套件。
 
 ## <DocIcon name="folder" /> 解壓縮與安裝位置
 
 若使用便攜版或解壓縮包，應選擇一個**固定、可寫、路徑簡單**的目錄：
 
-- ✅ `D:\AzurPilot\` 或 `D:\Apps\NTEPilot\`
+- ✅ `D:\AzurPilot\` 或 `D:\Apps\AzurPilot\`
 - ✅ `~/Applications/AzurPilot/` 或 `/Applications/AzurPilot.app`
 - ❌ `C:\Program Files\`（手動解壓縮普通用戶無直接寫權限）
 - ❌ 中文路徑 + 特殊符號混用（部分底層工具鏈兼容性差）
@@ -52,7 +50,7 @@ Windows 提供圖形化安裝程序與便攜版兩種安裝方式：
 <Step title="執行安裝嚮導或解壓縮">
 
 - **安裝嚮導版（推薦）**：執行 Setup 安裝程序。安裝嚮導內置簡體中文語言檔案（`installer/ChineseSimplified.isl`），提供全中文圖形介面。
-  - 預設安裝位置為 `{autopf}\NTEPilot`（或 `AzurPilot`）。
+  - 預設安裝位置為 `{autopf}\AzurPilot`。
   - 安裝程序會自動對安裝目錄及內部 `.venv`、`log` 目錄賦予普通用戶可寫權限（`users-modify`），無需後續手動提權即可正常記錄日誌與執行環境自舉。
   - **安裝路徑安全保護**：嚮導會自動校驗安裝路徑，禁止安裝到 `C:\Windows` 等系統關鍵目錄、裸 Program Files 根目錄或硬碟根目錄（如 `D:\`）。若選擇了上級目錄，嚮導會自動追加子目錄防止誤操作。
   - **處理程序安全清理**：若覆蓋安裝或更新，安裝程序會自動檢查並終止可能佔用的舊版啟動器或 Python 子處理程序（`pythonw.exe` / `python.exe`）。
@@ -78,33 +76,33 @@ Windows 11 系統已內置 WebView2。Windows 10 若彈出缺失提示，下載�
 
 ## <DocIcon name="laptop" /> macOS
 
-macOS 發佈包為 `.tar.xz` 格式，解壓縮後得到標準的 `.app` 應用程序包（如 `NTEP Launcher.app` 或 `AzurPilot.app`）。
+macOS 發佈包為 `.tar.xz` 格式，解壓縮後得到標準的 `.app` 應用程序包（如 `AzurPilot.app` 或 `AzurPilot.app`）。
 
 ```bash
 # 解压并移动至系统应用程序目录
-tar -xf NTEP-Launcher-macOS-$(uname -m).tar.xz
-mv "NTEP Launcher.app" /Applications/
+tar -xf AP-macOS-arm64.tar.xz
+mv "AzurPilot.app" /Applications/
 
 # 移除隔离标记
-xattr -dr com.apple.quarantine "/Applications/NTEP Launcher.app"
-open "/Applications/NTEP Launcher.app"
+xattr -dr com.apple.quarantine "/Applications/AzurPilot.app"
+open "/Applications/AzurPilot.app"
 ```
 
 由於社區開源構建未加入 Apple 付費開發者簽名，首次打開前需通過 `xattr` 命令解除安裝 macOS Gatekeeper 的 quarantine 隔離標記，即可正常執行。
 
 ::: tip 內部結構與空間最佳化
-macOS 應用包內部包含了 `Contents/MacOS` 主程序與 `Contents/NTEPilot`（或 `AzurPilot`）獨立工作區，CI 打包時使用 `rdfind` 硬連結去重與 xz 極限壓縮，減小了應用體積。
+macOS 應用包的主程式位於 `Contents/MacOS/AzurPilot`，工作區位於 `Contents/AzurPilot`。
 :::
 
 ## <DocIcon name="wrench" /> Linux
 
-Linux 提供包含獨立 `.venv` 與二進制的 `.tar.xz` 歸檔：
+Linux 發行套件只包含啟動器；Python、核心原始碼及其他元件在首次部署時下載：
 
 ```bash
-tar -xf NTEP-Launcher-Linux-x86_64.tar.xz
-cd NTEPilot
-chmod +x ntep-launcher
-./ntep-launcher
+tar -xf AzurPilot-Linux-x86_64.tar.xz
+cd AzurPilot
+chmod +x AzurPilot
+./AzurPilot
 ```
 
 系統執行依賴：
@@ -145,7 +143,6 @@ sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libappindicator3-1
 | --- | --- | --- |
 | `--lang` / `--locale` | `--lang <zh-CN\|zh-TW\|ja\|en>`、`/lang <locale>`、`--lang=zh-CN` | 強制指定介面語言，優先級高於系統自動識別 |
 | `--skip-update` | `--skip-update` | 跳過核心倉庫與執行組件的聯網更新檢查 |
-| `--preview-crash` | `--preview-crash` | 調試用：直接預覽崩潰/錯誤提示介面 |
 | `--start-minimized` | `--start-minimized` | 啟動後自動最小化到系統系統匣（開機自啟動時調用） |
 
 ## <DocIcon name="circle-off" /> 解除安裝

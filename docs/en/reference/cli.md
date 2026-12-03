@@ -1,7 +1,7 @@
 ---
 title: CLI, Ports & Environment Variables
-description: Startup arguments for gui.py, alas.py, tui.py, MCP servers, network port allocations, directories, and environment variables.
-updated: 2026-10-20
+description: Startup arguments for gui.py, alas.py, gui.py --tui, MCP servers, network port allocations, directories, and environment variables.
+updated: 2026-12-03
 ---
 
 # CLI, Ports & Environment Variables
@@ -12,7 +12,7 @@ updated: 2026-10-20
 | --- | --- | --- |
 | `gui.py` | WebUI backend server + worker supervisor | Persistent daemon |
 | `alas.py` | Single-instance task scheduler | Persistent during instance runs |
-| `tui.py` | Terminal User Interface | Interactive console |
+| `gui.py --tui` | Terminal User Interface | Interactive console |
 | `mcp_server_sse.py` | Standalone MCP Server-Sent Events service | Persistent service |
 
 ## <DocIcon name="monitor" /> gui.py CLI Arguments
@@ -57,9 +57,9 @@ uv run python alas.py [instance]
 
 For external orchestrator specifications, read the [External Scheduler Contract](/en/azurpilot/developer/scheduler#external-scheduler-contract).
 
-## <DocIcon name="file-pen" /> tui.py
+## <DocIcon name="file-pen" /> gui.py --tui
 
-Interactive terminal user interface sharing underlying configuration, persistence, and device abstraction layers. Ideal for headless environments.
+From the core repository root, run `uv run python gui.py --tui` to manage instances without a browser, including over SSH. Pass an instance name after `--tui` to select it, and press `F1` or `?` for help. `Q` exits the interface without stopping running instances. The old `tui.py` and `alas.py --tui` entry points have been retired.
 
 ## <DocIcon name="plug" /> mcp_server_sse.py
 

@@ -1,14 +1,24 @@
 ---
 title: 源码版本索引
 description: 文档审计所依据的仓库、分支与 commit、审计范围与时间、尚未验证的事项，以及站点素材的来源与许可。
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # 源码版本索引
 
 本站内容基于对三个仓库当前源码的只读审计，不是从 README 转写。这一页记录「依据哪一版、审计了什么、没验证什么」。
 
-## <DocIcon name="clipboard" /> 审计基线
+## <DocIcon name="refresh" /> 2026-12-03 发布与源码核对
+
+| 组件 | 已发布版本 / 源码基线 | 说明 |
+| --- | --- | --- |
+| 核心程序 | [v1.0.4](https://github.com/wess09/AzurPilot/releases/tag/v1.0.4); [`master` / `3a4cc30d7233`](https://github.com/wess09/AzurPilot/commit/3a4cc30d7233ae9081d565f189fb3e6293f01a2a) | GitHub 安装包仍是旧标签；桌面核心更新以 `master` 为准，两者不是同一个版本。 |
+| 桌面启动器 | [3.1.4](https://github.com/wess09/AzurPilotLauncher/releases/tag/3.1.4) | 正式版；启动器自更新与核心源码更新彼此独立。 |
+| Android | APK [1.3.292](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json); Host [`a9b9285731cc`](https://github.com/wess09/AzurPilot-for-Android/commit/a9b9285731cc2319d21b82b389dee869889956b0); Runtime [`6a05f20ba97c`](https://github.com/wess09/AzurPilot/commit/6a05f20ba97c9867cd1c5e14d31fb63e54f0e9d6) | 滚动发布。APK、宿主提交和 Runtime 所包含的核心提交分别记录，不要仅凭 APK 版本判断核心能力。 |
+
+以下记录以发布清单和源码为依据，不代表真机验证。历史审计日期及其计数保留在下方。
+
+## <DocIcon name="clipboard" /> 历史审计基线
 
 | 项目 | 仓库 | 默认分支 | 审计 commit | 提交时间 |
 | --- | --- | --- | --- | --- |

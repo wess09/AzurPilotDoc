@@ -1,7 +1,7 @@
 ---
 title: Configuration Reference
-description: Structural path semantics, scheduling schemas, common parameter groups, and complete index across all 173 groups.
-updated: 2026-10-31
+description: Structural path semantics, scheduling schemas, common parameter groups, and complete index across all 174 groups.
+updated: 2026-12-03
 ---
 
 # Configuration Reference
@@ -16,7 +16,7 @@ Example: Research.Research.UseCube
 
 When bound at runtime, business modules access parameters using snake_case properties: `self.config.Research_UseCube`.
 
-Current baseline: **173 parameter groups** across **101 tasks**. Source baseline: `https://github.com/wess09/AzurPilot` @ `2eba570`.
+Current baseline: **174 parameter groups** across **101 tasks**. Source baseline: `https://github.com/wess09/AzurPilot` @ `3a4cc30`.
 
 ::: tip Verify Field Details in WebUI
 The tables below list schema keys and parameter counts. Detailed validation bounds, descriptions, and defaults load dynamically from `argument.yaml` and `i18n/*.json`.
@@ -43,41 +43,42 @@ Groups referenced by 3 or more tasks, sorted by task frequency:
 
 | Parameter Group | Option Count | Referenced Tasks | Key Options |
 | --- | --- | --- | --- |
-| `Scheduler` | 8 | 81 | `Enable` `PushNotification` `NextRun` `Command` `SuccessInterval` `FailureInterval` `ServerUpdate` `Sensitive` |
-| `Campaign` | 10 | 22 | `Name` `Event` `Mode` `UseClearMode` `UseFleetLock` `UseAutoSearch` `Use2xBook` `AmbushEvade` `UseRecommendFleet` `DefeatWithdraw` |
-| `Emotion` | 18 | 22 | `Mode` `IgnoreShipwreck` `MinReserve` `RecoveryWait` `Fleet1Value` `Fleet1Record` `Fleet1RecoveryState` `Fleet1Control` `Fleet1Recover` `Fleet1Oath` `Fleet1Onsen` `Fleet2Value` …(18 items total) |
+| `Scheduler` | 8 | 80 | `Enable` `PushNotification` `NextRun` `Command` `SuccessInterval` `FailureInterval` `ServerUpdate` `Sensitive` |
+| `Emotion` | 18 | 23 | `Mode` `IgnoreShipwreck` `MinReserve` `RecoveryWait` `Fleet1Value` `Fleet1Record` `Fleet1RecoveryState` `Fleet1Control` `Fleet1Recover` `Fleet1Oath` `Fleet1Onsen` `Fleet2Value` …(18 fields total) |
+| `Campaign` | 12 | 22 | `Name` `Event` `Mode` `UseClearMode` `UseFleetLock` `UseAutoSearch` `MultipleSortiesCount` `ContinueAfterRestart` `Use2xBook` `AmbushEvade` `UseRecommendFleet` `DefeatWithdraw` |
 | `StopCondition` | 8 | 22 | `OilLimit` `OilLimitHardFloor` `CoinLimit` `RunCount` `MapAchievement` `StageIncrease` `GetNewShip` `ReachLevel` |
-| `Fleet` | 10 | 16 | `Fleet1` `Fleet1Formation` `Fleet1Mode` `Fleet1Step` `Fleet2` `Fleet2Formation` `Fleet2Mode` `Fleet2Step` `FleetOrder` `SkipPreparation` |
-| `Submarine` | 5 | 16 | `Fleet` `Mode` `AutoSearchMode` `DistanceToBoss` `AdvancedConfig` |
+| `Fleet` | 10 | 17 | `Fleet1` `Fleet1Formation` `Fleet1Mode` `Fleet1Step` `Fleet2` `Fleet2Formation` `Fleet2Mode` `Fleet2Step` `FleetOrder` `SkipPreparation` |
+| `Submarine` | 5 | 17 | `Fleet` `Mode` `AutoSearchMode` `DistanceToBoss` `AdvancedConfig` |
 | `EnemyPriority` | 1 | 14 | `EnemyScaleBalanceWeight` |
 | `HpControl` | 8 | 12 | `UseHpBalance` `UseEmergencyRepair` `UseLowHpRetreat` `HpBalanceThreshold` `HpBalanceWeight` `RepairUseSingleThreshold` `RepairUseMultiThreshold` `LowHpRetreatThreshold` |
 | `OpsiFleet` | 2 | 7 | `Fleet` `Submarine` |
 | `EventDaily` | 2 | 4 | `StageFilter` `LastStage` |
 | `Coalition` | 2 | 3 | `Mode` `Fleet` |
-| `GemsFarming` | 18 | 3 | `EventFallbackStage` `ChangeFlagship` `CommonCV` `CommonCVFilter` `ChangeVanguard` `CommonDD` `CommonDDFilter` `EquipmentCode` `UseEmotionFirst` `IgnoreEmotionWarning` `AllowHighFlagshipLevel` `AllowLowVanguardLevel` …(18 items total) |
+| `GemsFarming` | 18 | 3 | `EventFallbackStage` `ChangeFlagship` `CommonCV` `CommonCVFilter` `ChangeVanguard` `CommonDD` `CommonDDFilter` `EquipmentCode` `UseEmotionFirst` `IgnoreEmotionWarning` `AllowHighFlagshipLevel` `AllowLowVanguardLevel` …(18 fields total) |
 | `OpsiFleetFilter` | 1 | 3 | `Filter` |
 
 ## <DocIcon name="clipboard" /> Complete Parameter Group Index
 
-Expand to view the complete index across all 173 parameter groups.
+Expand to view the complete index across all 174 parameter groups.
 
 ::: details All Parameter Groups
 
 | Parameter Group | Option Count | Referenced Tasks | Key Options |
 | --- | --- | --- | --- |
-| `Scheduler` | 8 | 81 | `Enable` `PushNotification` `NextRun` `Command` `SuccessInterval` `FailureInterval` `ServerUpdate` `Sensitive` |
-| `Campaign` | 10 | 22 | `Name` `Event` `Mode` `UseClearMode` `UseFleetLock` `UseAutoSearch` `Use2xBook` `AmbushEvade` `UseRecommendFleet` `DefeatWithdraw` |
-| `Emotion` | 18 | 22 | `Mode` `IgnoreShipwreck` `MinReserve` `RecoveryWait` `Fleet1Value` `Fleet1Record` `Fleet1RecoveryState` `Fleet1Control` `Fleet1Recover` `Fleet1Oath` `Fleet1Onsen` `Fleet2Value` …(18 items total) |
+| `Scheduler` | 8 | 80 | `Enable` `PushNotification` `NextRun` `Command` `SuccessInterval` `FailureInterval` `ServerUpdate` `Sensitive` |
+| `Emotion` | 18 | 23 | `Mode` `IgnoreShipwreck` `MinReserve` `RecoveryWait` `Fleet1Value` `Fleet1Record` `Fleet1RecoveryState` `Fleet1Control` `Fleet1Recover` `Fleet1Oath` `Fleet1Onsen` `Fleet2Value` …(18 fields total) |
+| `Campaign` | 12 | 22 | `Name` `Event` `Mode` `UseClearMode` `UseFleetLock` `UseAutoSearch` `MultipleSortiesCount` `ContinueAfterRestart` `Use2xBook` `AmbushEvade` `UseRecommendFleet` `DefeatWithdraw` |
 | `StopCondition` | 8 | 22 | `OilLimit` `OilLimitHardFloor` `CoinLimit` `RunCount` `MapAchievement` `StageIncrease` `GetNewShip` `ReachLevel` |
-| `Fleet` | 10 | 16 | `Fleet1` `Fleet1Formation` `Fleet1Mode` `Fleet1Step` `Fleet2` `Fleet2Formation` `Fleet2Mode` `Fleet2Step` `FleetOrder` `SkipPreparation` |
-| `Submarine` | 5 | 16 | `Fleet` `Mode` `AutoSearchMode` `DistanceToBoss` `AdvancedConfig` |
+| `Fleet` | 10 | 17 | `Fleet1` `Fleet1Formation` `Fleet1Mode` `Fleet1Step` `Fleet2` `Fleet2Formation` `Fleet2Mode` `Fleet2Step` `FleetOrder` `SkipPreparation` |
+| `Submarine` | 5 | 17 | `Fleet` `Mode` `AutoSearchMode` `DistanceToBoss` `AdvancedConfig` |
 | `EnemyPriority` | 1 | 14 | `EnemyScaleBalanceWeight` |
 | `HpControl` | 8 | 12 | `UseHpBalance` `UseEmergencyRepair` `UseLowHpRetreat` `HpBalanceThreshold` `HpBalanceWeight` `RepairUseSingleThreshold` `RepairUseMultiThreshold` `LowHpRetreatThreshold` |
 | `OpsiFleet` | 2 | 7 | `Fleet` `Submarine` |
 | `EventDaily` | 2 | 4 | `StageFilter` `LastStage` |
 | `Coalition` | 2 | 3 | `Mode` `Fleet` |
-| `GemsFarming` | 18 | 3 | `EventFallbackStage` `ChangeFlagship` `CommonCV` `CommonCVFilter` `ChangeVanguard` `CommonDD` `CommonDDFilter` `EquipmentCode` `UseEmotionFirst` `IgnoreEmotionWarning` `AllowHighFlagshipLevel` `AllowLowVanguardLevel` …(18 items total) |
+| `GemsFarming` | 18 | 3 | `EventFallbackStage` `ChangeFlagship` `CommonCV` `CommonCVFilter` `ChangeVanguard` `CommonDD` `CommonDDFilter` `EquipmentCode` `UseEmotionFirst` `IgnoreEmotionWarning` `AllowHighFlagshipLevel` `AllowLowVanguardLevel` …(18 fields total) |
 | `OpsiFleetFilter` | 1 | 3 | `Filter` |
+| `Equipment` | 3 | 2 | `Enable` `ClearBeforeApply` `Config` |
 | `OpsiSirenBug` | 3 | 2 | `SirenResearch_Enable` `Siren_Mode` `Siren_Fleet` |
 | `Raid` | 2 | 2 | `Mode` `UseTicket` |
 | `ActionPoint` | 4 | 1 | `Value` `Total` `Color` `Record` |
@@ -92,31 +93,37 @@ Expand to view the complete index across all 173 parameter groups.
 | `BuyFurniture` | 3 | 1 | `Enable` `BuyOption` `LastRun` |
 | `CoalitionScuttle` | 1 | 1 | `Sacrifice` |
 | `Coin` | 4 | 1 | `Value` `Limit` `Color` `Record` |
-| `Commission` | 20 | 1 | `PresetFilter` `DynamicProgramming` `TierValueRatio` `DelayHalfLife` `DeadlineFutureHorizon` `FilterValueFloor` `FilterValueHalfLife` `CustomFilter` `Blacklist` `DoMajorCommission` `CommissionNotifyReward` `CommissionNotifyRewardStatistics` …(20 items total) |
+| `Commission` | 20 | 1 | `PresetFilter` `DynamicProgramming` `TierValueRatio` `DelayHalfLife` `DeadlineFutureHorizon` `FilterValueFloor` `FilterValueHalfLife` `CustomFilter` `Blacklist` `DoMajorCommission` `CommissionNotifyReward` `CommissionNotifyRewardStatistics` …(20 fields total) |
 | `ControlExpOverflow` | 5 | 1 | `Enable` `T4Allow` `T3Allow` `T2Allow` `T1Allow` |
 | `Core` | 3 | 1 | `Value` `Color` `Record` |
 | `CoreShop` | 2 | 1 | `Enable` `Filter` |
 | `Cube` | 3 | 1 | `Value` `Color` `Record` |
 | `Daemon` | 1 | 1 | `EnterMap` |
-| `Daily` | 14 | 1 | `UseDailySkip` `EscortMission` `EscortMissionFleet` `AdvanceMission` `AdvanceMissionFleet` `FierceAssault` `FierceAssaultFleet` `TacticalTraining` `TacticalTrainingFleet` `SupplyLineDisruption` `ModuleDevelopment` `ModuleDevelopmentFleet` …(14 items total) |
+| `Daily` | 14 | 1 | `UseDailySkip` `EscortMission` `EscortMissionFleet` `AdvanceMission` `AdvanceMissionFleet` `FierceAssault` `FierceAssaultFleet` `TacticalTraining` `TacticalTrainingFleet` `SupplyLineDisruption` `ModuleDevelopment` `ModuleDevelopmentFleet` …(14 fields total) |
 | `DailySummary` | 2 | 1 | `Enable` `TriggerTime` |
 | `DataKey` | 2 | 1 | `Collect` `ForceCollect` |
 | `Device` | 5 | 1 | `EmulatorStartProgressInterval` `EmulatorStartDialogCheckInterval` `Mumu12StatePollInterval` `Mumu12StopWaitTimeout` `Mumu12DeepWaitTimeout` |
+| `Dock` | 2 | 1 | `MinLevel` `MaxLevel` |
 | `Dorm` | 6 | 1 | `Collect` `Feed` `FeedFilter` `ReserveFood` `FeedReserveState` `BuyFood` |
-| `DropRecord` | 22 | 1 | `SaveFolder` `RetentionDays` `BackUpMethod` `ZipMethod` `AzurStatsID` `API` `ResearchRecord` `CommissionRecord` `CommissionIncomeScreenshot` `CombatRecord` `OpsiHazard1Leveling` `OpsiMeowfficerFarming` …(22 items total) |
-| `ElectronicProcessing` | 1 | 1 | `Positions` |
-| `Emulator` | 8 | 1 | `Serial` `PackageName` `ServerName` `ScreenshotMethod` `ControlMethod` `GameSettings` `ScreenshotDedithering` `AdbRestart` |
+| `DropRecord` | 20 | 1 | `SaveFolder` `RetentionDays` `BackUpMethod` `ZipMethod` `CloudUpload` `ResearchRecord` `CommissionRecord` `CommissionIncomeScreenshot` `CombatRecord` `OpsiHazard1Leveling` `OpsiMeowfficerFarming` `OpsiDaily` …(20 fields total) |
+| `ElectronicProcessing` | 2 | 1 | `Positions` `Products` |
+| `Emulator` | 9 | 1 | `Serial` `PackageName` `ServerName` `ScreenshotMethod` `ControlMethod` `GameSettings` `DisableChannelFloat` `ScreenshotDedithering` `AdbRestart` |
 | `EmulatorInfo` | 10 | 1 | `Emulator` `name` `path` `EnableRemoteSSH` `RemoteSSHHost` `RemoteSSHPort` `RemoteSSHUser` `RemoteSSHPublicKey` `RemoteStartCommand` `RemoteStopCommand` |
 | `EmulatorManagement` | 4 | 1 | `ScheduledEmulatorRestart` `ForceScheduledRestart` `RestartIntervalHours` `DeepRestartAfterFailures` |
 | `EmulatorManager` | 7 | 1 | `EnableRemoteSSH` `RemoteSSHHost` `RemoteSSHPort` `RemoteSSHUser` `RemoteSSHPublicKey` `RemoteStartCommand` `RemoteStopCommand` |
 | `Enhance` | 4 | 1 | `ShipToEnhance` `Filter` `CheckPerCategory` `KeepCommonCV` |
-| `Error` | 23 | 1 | `HandleError` `SaveError` `StrictRestart` `TaskRestartLimit` `SaveErrorRetentionDays` `SaveErrorBackUpMethod` `SaveErrorZipMethod` `OnePushConfig` `LowPushMode` `ScreenshotLength` `GameStuckRestart` `GameStuckThreshold` …(23 items total) |
+| `Error` | 23 | 1 | `HandleError` `SaveError` `StrictRestart` `TaskRestartLimit` `SaveErrorRetentionDays` `SaveErrorBackUpMethod` `SaveErrorZipMethod` `OnePushConfig` `LowPushMode` `ScreenshotLength` `GameStuckRestart` `GameStuckThreshold` …(23 fields total) |
 | `EventGeneral` | 2 | 1 | `PtLimit` `TimeLimit` |
 | `EventShop` | 4 | 1 | `UnlockSSRShip` `BuyURShip` `PresetFilter` `CustomFilter` |
 | `EventStory` | 1 | 1 | `SkipBattle` |
 | `Exercise` | 8 | 1 | `DelayUntilHoursBeforeNextUpdate` `OpponentChooseMode` `OpponentTrial` `ExerciseStrategy` `LowHpThreshold` `LowHpConfirmWait` `OpponentRefreshValue` `OpponentRefreshRecord` |
-| `FleetInfo` | 2 | 1 | `Result` `Record` |
-| `FleetTech` | 3 | 1 | `MinLevel` `MaxLevel` `Record` |
+| `FleetAffinityTraining` | 2 | 1 | `Enabled` `Target` |
+| `FleetDorm` | 2 | 1 | `Enabled` `Floor` |
+| `FleetEquipment` | 3 | 1 | `Enabled` `Codes` `State` |
+| `FleetInfo` | 3 | 1 | `UpdateEmotion` `Result` `Record` |
+| `FleetLevelTraining` | 2 | 1 | `Enabled` `Target` |
+| `FleetRotation` | 4 | 1 | `Enabled` `SelectedOnly` `Rules` `State` |
+| `FleetTraining` | 5 | 1 | `StopOnComplete` `Notify` `FullScanRecord` `CheckIntervalHours` `State` |
 | `Gacha` | 7 | 1 | `Pool` `Amount` `UseTicket` `TicketAmount` `ClearTicket` `ClearTicketTime` `UseDrill` |
 | `GameManager` | 1 | 1 | `AutoRestart` |
 | `Gem` | 3 | 1 | `Value` `Color` `Record` |
@@ -124,14 +131,14 @@ Expand to view the complete index across all 173 parameter groups.
 | `GuildCoin` | 3 | 1 | `Value` `Color` `Record` |
 | `GuildLogistics` | 3 | 1 | `Enable` `SelectNewMission` `ExchangeFilter` |
 | `GuildOperation` | 6 | 1 | `Enable` `SelectNewOperation` `NewOperationMaxDate` `JoinThreshold` `AttackBoss` `BossFleetRecommend` |
-| `GuildShop` | 15 | 1 | `Enable` `Refresh` `Filter` `BOX_T3` `BOX_T4` `BOOK_T2` `BOOK_T3` `RETROFIT_T2` `RETROFIT_T3` `PLATE_T2` `PLATE_T3` `PLATE_T4` …(15 items total) |
-| `Handmade` | 1 | 1 | `Positions` |
+| `GuildShop` | 15 | 1 | `Enable` `Refresh` `Filter` `BOX_T3` `BOX_T4` `BOOK_T2` `BOOK_T3` `RETROFIT_T2` `RETROFIT_T3` `PLATE_T2` `PLATE_T3` `PLATE_T4` …(15 fields total) |
+| `Handmade` | 2 | 1 | `Positions` `Products` |
 | `Handover` | 4 | 1 | `ConsumeRetryMinutes` `MaintainLeadMinutes` `MaintainCheckMinutes` `ConflictRetryMinutes` |
-| `Hard` | 2 | 1 | `HardStage` `HardFleet` |
+| `Hard` | 3 | 1 | `HardStage` `HardFleet` `RunAt18` |
 | `Hospital` | 1 | 1 | `UseRecommendFleet` |
-| `Industrial` | 1 | 1 | `Positions` |
+| `Industrial` | 2 | 1 | `Positions` `Products` |
 | `IslandAirDrop` | 2 | 1 | `LastSteal` `VisitOtherIsland` |
-| `IslandBusiness` | 5 | 1 | `BatchEnabled` `Batch1Shops` `Batch2Shops` `SeasonalReplaceEnabled` `SeasonalThreshold` |
+| `IslandBusiness` | 6 | 1 | `BatchEnabled` `Batch1Shops` `Batch2Shops` `SeasonalReplaceEnabled` `SeasonalThreshold` `FillEmptySlots` |
 | `IslandBusinessShop1` | 9 | 1 | `Char1` `Char2` `Product1` `Product2` `Product3` `Product4` `Product5` `SeasonalFallback` `BoostReplaceFilter` |
 | `IslandBusinessShop2` | 9 | 1 | `Char1` `Char2` `Product1` `Product2` `Product3` `Product4` `Product5` `SeasonalFallback` `BoostReplaceFilter` |
 | `IslandBusinessShop3` | 8 | 1 | `Char1` `Char2` `Product1` `Product2` `Product3` `Product4` `Product5` `BoostReplaceFilter` |
@@ -141,26 +148,27 @@ Expand to view the complete index across all 173 parameter groups.
 | `IslandDailyGather` | 1 | 1 | `WorkerFilter` |
 | `IslandDailyInteract` | 1 | 1 | `WeeklyPhoto` |
 | `IslandDailyOrder` | 3 | 1 | `RejectCount` `RejectFilter` `UrgentDetectRefreshTime` |
-| `IslandFarm` | 4 | 1 | `Positions` `WorkerFilter` `MinFarm` `PlantPotatoes` |
-| `IslandFishery` | 11 | 1 | `Positions` `MinBass` `MinYellowfinTuna` `MinShell` `MinShrimp` `MinCrayfish` `MinCrab` `MinSquid` `MinSeaCucumber` `PlantYellowfinTuna` `RancherFilter` |
-| `IslandForest` | 6 | 1 | `Positions` `CutElegant` `WorkerFilter` `MinElegant` `MinPractical` `MinSelected` |
-| `IslandGrill` | 18 | 1 | `PostNumber` `ChefFilter` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` `MealNumber5` …(18 items total) |
+| `IslandFarm` | 6 | 1 | `Positions` `WorkerFilter` `MinFarm` `CropTargets` `DefaultCrop` `PlantPotatoes` |
+| `IslandFishery` | 22 | 1 | `Positions` `MinShell` `MinCatfish` `MinKoiCarp` `MinCommonCarp` `MinShrimp` `MinCrayfish` `MinBass` `MinCrab` `MinSquid` `MinMackerel` `MinTuna` …(22 fields total) |
+| `IslandForest` | 7 | 1 | `Positions` `CutElegant` `DefaultWood` `WorkerFilter` `MinElegant` `MinPractical` `MinSelected` |
+| `IslandGrill` | 18 | 1 | `PostNumber` `ChefFilter` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` `MealNumber5` …(18 fields total) |
 | `IslandGrillNextTask` | 1 | 1 | `AwayCook` |
-| `IslandJuuCoffee` | 19 | 1 | `PostNumber` `ChefFilter` `Friedrich` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 items total) |
+| `IslandJuuCoffee` | 19 | 1 | `PostNumber` `ChefFilter` `Friedrich` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 fields total) |
 | `IslandJuuCoffeeNextTask` | 1 | 1 | `AwayCook` |
-| `IslandJuuEatery` | 18 | 1 | `PostNumber` `ChefFilter` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` `MealNumber5` …(18 items total) |
+| `IslandJuuEatery` | 18 | 1 | `PostNumber` `ChefFilter` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` `MealNumber5` …(18 fields total) |
 | `IslandJuuEateryNextTask` | 1 | 1 | `AwayCook` |
-| `IslandMine` | 8 | 1 | `Positions` `MineSilver` `WorkerFilter` `MinCopper` `MinAluminium` `MinIron` `MinSulphur` `MinSilver` |
-| `IslandNursery` | 5 | 1 | `Positions` `WorkerFilter` `MinNursery` `IgnorePineapple` `PlantLavender` |
-| `IslandOrchard` | 6 | 1 | `Positions` `WorkerFilter` `MinOrchard` `IgnoreAvocado` `PlantRubber` `AmagiChanRubber` |
+| `IslandMine` | 9 | 1 | `Positions` `MineSilver` `DefaultOre` `WorkerFilter` `MinCopper` `MinAluminium` `MinIron` `MinSulphur` `MinSilver` |
+| `IslandNursery` | 7 | 1 | `Positions` `WorkerFilter` `MinNursery` `CropTargets` `IgnorePineapple` `DefaultCrop` `PlantLavender` |
+| `IslandOrchard` | 8 | 1 | `Positions` `WorkerFilter` `MinOrchard` `CropTargets` `IgnoreAvocado` `DefaultCrop` `PlantRubber` `AmagiChanRubber` |
 | `IslandPearlSell` | 5 | 1 | `BuyPrice` `SellPrice` `BuyNextRun` `DailyPriceRefresh` `NextPearlTradeTime` |
 | `IslandPlan` | 1 | 1 | `Season` |
+| `IslandProductionPlanner` | 23 | 1 | `ApplySettings` `Season` `Priority` `FillSparePosts` `AutoPositions` `UnlockedFish` `RescanTechnology` `ScanSeasonTasks` `SeasonTaskTargets` `ScanCargoOrders` `CargoTargets` `CargoTargetDays` …(23 fields total) |
 | `IslandRancher` | 8 | 1 | `MinChicken` `ChickenFilter` `MinPork` `PigFilter` `Milk` `RancherFilter` `Wool` `WoolWorkerFilter` |
-| `IslandRestaurant` | 19 | 1 | `PostNumber` `ChefFilter` `DoubleBambooShoots` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 items total) |
+| `IslandRestaurant` | 19 | 1 | `PostNumber` `ChefFilter` `DoubleBambooShoots` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 fields total) |
 | `IslandRestaurantNextTask` | 1 | 1 | `AwayCook` |
-| `IslandTeahouse` | 19 | 1 | `PostNumber` `ChefFilter` `Seasonal` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 items total) |
+| `IslandTeahouse` | 19 | 1 | `PostNumber` `ChefFilter` `Seasonal` `Meal1` `MealNumber1` `Meal2` `MealNumber2` `Meal3` `MealNumber3` `Meal4` `MealNumber4` `Meal5` …(19 fields total) |
 | `IslandTeahouseNextTask` | 1 | 1 | `AwayCook` |
-| `IslandWalk` | 34 | 1 | `AirDrop` `AirDropEnable` `AirDropRetry` `AirDropRetryEnable` `AirDropSelf` `AirDropSelfEnable` `DailyLakeniya` `DailyLakeniyaEnable` `DailyLuxi` `DailyLuxiEnable` `DailyAobulaien` `DailyAobulaienEnable` …(34 items total) |
+| `IslandWalk` | 34 | 1 | `AirDrop` `AirDropEnable` `AirDropRetry` `AirDropRetryEnable` `AirDropSelf` `AirDropSelfEnable` `DailyLakeniya` `DailyLakeniyaEnable` `DailyLuxi` `DailyLuxiEnable` `DailyAobulaien` `DailyAobulaienEnable` …(34 fields total) |
 | `LimitChallenge` | 5 | 1 | `TargetLevel` `Month` `CompletedLevel` `AttemptedLevel` `Failed` |
 | `Log` | 3 | 1 | `LogKeepCount` `LogBackUpMethod` `ZipMethod` |
 | `Mail` | 4 | 1 | `ClaimMerit` `ClaimMaintenance` `ClaimTradeLicense` `DeleteCollected` |
@@ -172,35 +180,34 @@ Expand to view the complete index across all 173 parameter groups.
 | `MeowfficerTrain` | 8 | 1 | `Enable` `Mode` `RetainTalentedGold` `RetainTalentedPurple` `ScoreTalents` `ScoreThreshold` `EnhanceIndex` `MaxFeedLevel` |
 | `Merit` | 3 | 1 | `Value` `Color` `Record` |
 | `MeritShop` | 4 | 1 | `Enable` `Refresh` `BuyUnobtainedShip` `Filter` |
-| `MindCalculator` | 4 | 1 | `MinLevel` `MaxLevel` `Result` `FleetTechRecord` |
 | `Oil` | 4 | 1 | `Value` `Limit` `Color` `Record` |
 | `OilControl` | 2 | 1 | `Enable` `Target` |
 | `OldRetire` | 5 | 1 | `N` `R` `SR` `SSR` `RetireAmount` |
 | `OneClickRetire` | 1 | 1 | `KeepLimitBreak` |
-| `OperationHandover` | 10 | 1 | `Count` `AutoSupplementTime` `UseHandoverBook` `ConsumeAllBook` `ConsumeAllBookWeekday` `ConsumeAllBookTime` `MaintainOverride` `OilLimit` `ConsumeAllBookRecord` `CommissionEnd` |
-| `OpsiAbyssal` | 1 | 1 | `ForceRun` |
-| `OpsiAshAssist` | 1 | 1 | `Tier` |
-| `OpsiAshBeacon` | 7 | 1 | `AttackMode` `AssistRequestLimit` `AssistRequestState` `DossierAutoAttackMode` `RequestAssist` `EnsureFullyCollected` `AutoCollectShip` |
+| `OperationHandover` | 13 | 1 | `Count` `DailyRunCount` `DailyRunCountUsed` `DailyRunCountRecord` `AutoSupplementTime` `UseHandoverBook` `ConsumeAllBook` `ConsumeAllBookWeekday` `ConsumeAllBookTime` `MaintainOverride` `OilLimit` `ConsumeAllBookRecord` …(13 fields total) |
+| `OpsiAbyssal` | 2 | 1 | `ForceRun` `ContinueAfterRestart` |
+| `OpsiAshAssist` | 2 | 1 | `Enable` `Tier` |
+| `OpsiAshBeacon` | 8 | 1 | `AttackMode` `AssistRequestLimit` `AssistRequestState` `DossierAutoAttackMode` `DossierSkipAssist` `RequestAssist` `EnsureFullyCollected` `AutoCollectShip` |
 | `OpsiCheckLeveling` | 6 | 1 | `TargetLevel` `LastRun` `CheckInterval` `EnableCustomCheck` `CustomCheckPositions` `DelayAfterFull` |
 | `OpsiDaemon` | 2 | 1 | `RepairShip` `SelectEnemy` |
 | `OpsiDaily` | 7 | 1 | `DoMission` `UseTuningSample` `SkipSirenResearchMission` `KeepMissionZone` `MissionZones` `DeferredMissions` `CollectTargetReward` |
 | `OpsiExplore` | 7 | 1 | `SpecialRadar` `ForceRun` `LastZone` `AllowHazard1Leveling` `MeowfficerCleanup` `MeowfficerCleanupState` `ExploreProgress` |
 | `OpsiExploreCleanup` | 2 | 1 | `Progress` `State` |
 | `OpsiFleetAutoChange` | 3 | 1 | `Enable` `CooldownHours` `LastRun` |
-| `OpsiGeneral` | 15 | 1 | `UseLogger` `BuyActionPointLimit` `OilLimit` `RepairThreshold` `UseRepairPack` `RepairPackThreshold` `RepairPackThresholdHazard1` `DoRandomMapEvent` `AkashiShopFilter` `DebugClipRetentionDays` `NotifyOpsiMail` `LauncherPush` …(15 items total) |
-| `OpsiHazard1Leveling` | 13 | 1 | `TargetZone` `OperationCoinsPreserve` `MinimumActionPointReserve` `ExecuteFixedPatrolScan` `SkipHpCheck` `ActionPointCheckInterval` `SkipStrategicSearchCheck` `Cl1Filter` `RecordNonCL1AP` `RecordSeaMiles` `SeaMilesLastRecord` `PendingMapEvent` …(13 items total) |
+| `OpsiGeneral` | 15 | 1 | `UseLogger` `BuyActionPointLimit` `OilLimit` `RepairThreshold` `UseRepairPack` `RepairPackThreshold` `RepairPackThresholdHazard1` `DoRandomMapEvent` `AkashiShopFilter` `DebugClipRetentionDays` `NotifyOpsiMail` `LauncherPush` …(15 fields total) |
+| `OpsiHazard1Leveling` | 13 | 1 | `TargetZone` `OperationCoinsPreserve` `MinimumActionPointReserve` `ExecuteFixedPatrolScan` `SkipHpCheck` `ActionPointCheckInterval` `SkipStrategicSearchCheck` `Cl1Filter` `RecordNonCL1AP` `RecordSeaMiles` `SeaMilesLastRecord` `PendingMapEvent` …(13 fields total) |
 | `OpsiMeowfficerFarming` | 6 | 1 | `ActionPointPreserve` `HazardLevel` `TargetZone` `StayInZone` `ExecuteFixedPatrolScan` `DebugClip` |
 | `OpsiMonthBoss` | 3 | 1 | `Mode` `CheckAdaptability` `ForceRun` |
-| `OpsiObscure` | 2 | 1 | `SkipHazard2Obscure` `ForceRun` |
+| `OpsiObscure` | 5 | 1 | `SkipHazard2Obscure` `ForceRun` `FullScan` `RadarScan` `ResumeState` |
 | `OpsiPreventActionPointOverflow` | 3 | 1 | `Task` `ActionPointUpperbound` `ActionPointLowerbound` |
-| `OpsiScheduling` | 16 | 1 | `BuyActionPoint` `UseSmartSchedulingOperationCoinsPreserve` `OperationCoinsPreserve` `ActionPointPreserve` `OperationCoinsReturnThreshold` `EnableMeowfficerFarming` `EnableObscure` `EnableAbyssal` `EnableStronghold` `TaskPriority` `ObscureAbyssalCheckDelayDays` `MonthEndActionPointCleanupEnable` …(16 items total) |
+| `OpsiScheduling` | 17 | 1 | `BuyActionPoint` `UseSmartSchedulingOperationCoinsPreserve` `OperationCoinsPreserve` `ActionPointPreserve` `OperationCoinsReturnThreshold` `EnableMeowfficerFarming` `EnableObscure` `EnableAbyssal` `EnableStronghold` `TaskPriority` `ObscureAbyssalCheckDelayDays` `StrongholdCheckDelayDays` …(17 fields total) |
 | `OpsiShop` | 3 | 1 | `PresetFilter` `CustomFilter` `DisableBeforeDate` |
-| `OpsiSimulatorParameters` | 17 | 1 | `Samples` `Draw` `TotalTime` `TimeUseRatio` `InitialAp` `InitialCoin` `MeowHazardLevel` `CrossWeek` `BuyAp` `Cl1Coin` `Meow3Coin` `Meow5Coin` …(17 items total) |
+| `OpsiSimulatorParameters` | 17 | 1 | `Samples` `Draw` `TotalTime` `TimeUseRatio` `InitialAp` `InitialCoin` `MeowHazardLevel` `CrossWeek` `BuyAp` `Cl1Coin` `Meow3Coin` `Meow5Coin` …(17 fields total) |
 | `OpsiSmartExplore` | 4 | 1 | `Enable` `EventCleanup` `ForceRun` `Progress` |
 | `OpsiStronghold` | 3 | 1 | `SubmarineEveryCombat` `ForceRun` `HasStronghold` |
 | `OpsiTarget` | 3 | 1 | `TargetFarming` `TargetZone` `LastRun` |
 | `OpsiVoucher` | 1 | 1 | `Filter` |
-| `Optimization` | 15 | 1 | `OcrDevice` `OcrBackend` `OcrWindowsMlVendorEp` `OcrModelVersionEnglish` `OcrModelVersionChinese` `OcrModelVersionJapanese` `OcrModelVersionTraditionalChinese` `ScreenshotInterval` `CombatScreenshotInterval` `TaskHoardingDuration` `CloseEmulatorDuringLongWait` `WhenTaskQueueEmpty` …(15 items total) |
+| `Optimization` | 15 | 1 | `OcrDevice` `OcrBackend` `OcrWindowsMlVendorEp` `OcrModelVersionEnglish` `OcrModelVersionChinese` `OcrModelVersionJapanese` `OcrModelVersionTraditionalChinese` `ScreenshotInterval` `CombatScreenshotInterval` `TaskHoardingDuration` `CloseEmulatorDuringLongWait` `WhenTaskQueueEmpty` …(15 fields total) |
 | `PrivateQuarters` | 0 | 1 |  |
 | `Pt` | 3 | 1 | `Value` `Color` `Record` |
 | `PublicEmotion` | 9 | 1 | `Enable` `Tasks` `FleetValue` `FleetRecord` `FleetRecoveryState` `FleetControl` `FleetRecover` `FleetOath` `FleetOnsen` |
@@ -219,10 +226,10 @@ Expand to view the complete index across all 173 parameter groups.
 | `SupplyPack` | 2 | 1 | `Collect` `DayOfWeek` |
 | `Tactical` | 3 | 1 | `TacticalFilter` `RapidTrainingSlot` `SkillAutoSwitch` |
 | `TaskBalancer` | 3 | 1 | `Enable` `CoinLimit` `TaskCall` |
-| `UiWait` | 20 | 1 | `IslandMapConfirmWait` `IslandMapDestinationWait` `IslandMapConfirmRetryWait` `IslandCharacterConfirmRetryWait` `IslandEntryRetryWait` `PqInteractButtonTimeout` `PqInteractClickWait` `PqInteractStartTimeout` `PqInteractEndTimeout` `PqInteractExitTimeout` `GachaPrepSubmitWait` `GachaPrepTimeout` …(20 items total) |
+| `UiWait` | 20 | 1 | `IslandMapConfirmWait` `IslandMapDestinationWait` `IslandMapConfirmRetryWait` `IslandCharacterConfirmRetryWait` `IslandEntryRetryWait` `PqInteractButtonTimeout` `PqInteractClickWait` `PqInteractStartTimeout` `PqInteractEndTimeout` `PqInteractExitTimeout` `GachaPrepSubmitWait` `GachaPrepTimeout` …(20 fields total) |
 | `WarArchives` | 8 | 1 | `DailyRunCount` `AutoClear` `AutoSelectEvent` `AutoClearTarget` `AutoClearProgress` `DailyRunCountRemain` `DailyRunCountRecord` `DailyRunCountLimit` |
 | `Watchdog` | 2 | 1 | `CheckInterval` `DailySummaryCheckInterval` |
-| `WoodProcessing` | 1 | 1 | `Positions` |
+| `WoodProcessing` | 2 | 1 | `Positions` `Products` |
 | `YellowCoin` | 3 | 1 | `Value` `Color` `Record` |
 | `YukikazeTaskManager` | 1 | 1 | `TaskPriorityAdjustment` |
 | `C11AffinityFarming` | 1 | 0 | `RunCount` |

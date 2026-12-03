@@ -1,7 +1,7 @@
 ---
 title: 安装与架构选择
 description: 选择正确的 APK 架构与安装包类型，从 GitHub 或 CNB 下载，处理签名冲突与存储不足。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 安装与架构选择
@@ -53,6 +53,8 @@ Runtime 依赖 64 位 Linux 二进制。`armeabi-v7a` 设备无法运行，没�
 ::: tip 镜像不是都可用
 内置列表中 `gh-proxy.net` 会对无 JS 引擎的下载器返回挑战页，**不能用于下载**。实测较稳的是 `gh.ddlc.top`、`ghfast.top`。切换源不会改变版本与校验值。
 :::
+
+GitHub 滚动发布会保留多个同版本、不同哈希的 APK。不要只看版本号或附件顺序：打开 [当前发布清单](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)，首次安装按本机架构选 `fullApks`，已有完整环境、只更新宿主时选 `updateApks`。`versionName` 是 APK 版本，`azurpilotCommit` 是 Runtime 打包的核心提交。两者可以独立变化。
 
 ## <DocIcon name="smartphone" /> 4. 安装
 

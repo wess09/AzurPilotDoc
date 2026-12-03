@@ -1,7 +1,7 @@
 ---
 title: Cruise & Island Missions
 description: "17 island routines: season settings, 5 automated storefronts, farming, ranching, daily gathering, and pearl trade."
-updated: 2026-10-30
+updated: 2026-12-03
 ---
 
 # Cruise & Island Missions
@@ -75,6 +75,8 @@ Restocks feed and gathers animal products automatically. Requires unlocked ranch
 Automates mineral mining and lumber harvesting. Halts when tool durability is exhausted.
 
 ## <DocIcon name="wrench" /> Manufacturing (`IslandManufacture`)
+
+The runtime in the [2026-12-03 Android release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json) includes [support for nine additional products](https://github.com/wess09/AzurPilot/pull/1536): Coal and Raw Timber through mining and logging, and seven more through manufacturing. Unlock the facilities and recipes first. The planner sets targets; the production tasks carry them out. This change is not on desktop `master` yet.
 
 | Attribute | Details |
 | --- | --- |

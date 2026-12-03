@@ -1,44 +1,34 @@
 {
-  "audit_date": "2026-11-12",
-  "audit_type": "incremental cross-repository source and documentation audit",
+  "audit_date": "2026-12-03",
+  "audit_type": "targeted released-version and desktop master documentation sync",
   "source_branches": {
     "wess09/AzurPilot": {
       "branch": "master",
-      "head": "3a607a920f30d43d69454f9403b719d8b660cb76",
-      "previous_audited_head": "3a607a920f30d43d69454f9403b719d8b660cb76",
-      "new_commits": 0,
-      "dev_head": "3da26f38150540d2da2054ddd7825e2f2e23da0f",
-      "dev_previous_audited_head": "2943abb9e378ec13b4f9558fa232fd7f50fc8746",
-      "dev_new_commits": 19,
-      "dev_ahead_of_master": 786,
-      "dev_note": "dev advanced 19 commits since the previous dev snapshot and is 786 commits ahead of master. Its Operation Siren help text now states the main-story prerequisite uniformly. Public documentation continues to follow the default master branch; dev-only implementation changes are recorded separately."
+      "head": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+      "previous_audited_head": "3a607a920f30d43d69454f9403b719d8b660cb76"
     },
     "wess09/AzurPilotLauncher": {
-      "branch": "main",
-      "head": "185e8ad976a2ed9a2860e653453d9112f1a3fa94",
-      "previous_audited_head": "466b8c6b02dd990752cfcdb5bf93e807018bc0e5",
-      "new_commits": 6
+      "tag": "3.1.4",
+      "head": "52b8b0f87640c0198dc6214634051bfa404c271d"
     },
     "wess09/AzurPilot-for-Android": {
       "branch": "main",
-      "head": "3fcb6d538b54d5900d9a249e47998b059740cb43",
-      "previous_audited_head": "a944e2ef5353d636f6531bcff78a0dd21908e376",
-      "new_commits": 15,
-      "upstream_core_dev_head": "3da26f38150540d2da2054ddd7825e2f2e23da0f"
+      "head": "a9b9285731cc2319d21b82b389dee869889956b0",
+      "app_commit": "b0d5692eae642ab554970e51ede51e70eefb215c",
+      "upstream_core_commit": "6a05f20ba97c9867cd1c5e14d31fb63e54f0e9d6"
     }
   },
   "docs_repository": {
     "repository": "wess09/AzurPilotDoc",
     "branch": "master",
-    "head_before_this_audit": "21e2be1a20b56efcee0faa0bf43ab87f2bff48c0"
+    "head_before_this_audit": "543073e718785d8e48ed5c876d0e1ce317cbd9c4"
   },
   "source_indexes": {
     "from_repository": "wess09/AzurPilot",
-    "from_commit": "3a607a920f30d43d69454f9403b719d8b660cb76",
+    "from_commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
     "task_commands": 101,
-    "config_groups": 173,
-    "websocket_methods": 80,
-    "note": "Extraction inputs did not change between 2eba5705 and 3a607a92; catalog contents are retained and provenance advanced."
+    "config_groups": 174,
+    "websocket_methods": 84
   },
   "releases_checked": {
     "wess09/AzurPilot": {
@@ -46,29 +36,22 @@
       "published_at": "2026-09-21T06:43:11Z"
     },
     "wess09/AzurPilotLauncher": {
-      "latest_stable_tag": "3.0.7",
-      "published_at": "2026-11-08T08:03:03Z"
+      "latest_stable_tag": "3.1.4",
+      "published_at": "2026-11-26T10:57:55Z"
     },
     "wess09/AzurPilot-for-Android": {
       "latest_release_tag": "azurpilot-android-latest",
-      "latest_asset_version": "1.3.196",
-      "last_updated_at": "2026-11-08T07:01:26Z"
+      "latest_asset_version": "1.3.292",
+      "last_updated_at": "2026-12-03T14:04:19Z",
+      "version_code": 1795705569,
+      "manifest": "https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json",
+      "manifest_sha256": "4faa01570ee2f2cb358830666112ce53d36c3b53d82a1a2d7ef6740daba33cfd"
     }
   },
-  "prior_docs_ci": {
-    "run_id": 42479426147,
-    "commit": "21e2be1a20b56efcee0faa0bf43ab87f2bff48c0",
-    "conclusion": "success"
-  },
   "verification_notes": [
-    "Core master remained at 3a607a920f30 since the previous audit; task/config/API extraction inputs did not change, so the generated catalogs remain 101 task commands, 173 config groups and 80 WebSocket methods.",
-    "Core dev advanced 19 commits to 3da26f381505 and is 786 commits ahead of master. Its Operation Siren help text now states the main-story prerequisite uniformly; public docs continue to follow the default master branch.",
-    "Operation Siren task help in master identifies additional prerequisites: OpsiExplore and OpsiVoucher require Simulation Battle and Siren Trial Grounds; OpsiDaily, OpsiObscure, OpsiAbyssal, OpsiStronghold, OpsiMonthBoss, OpsiMeowfficerFarming and OpsiArchive also require monthly exploration or the task-specific 5,000-oil Operation Siren recorder item (the in-game label varies by task); OpsiShop adds a next-month/new-port-shop condition.",
-    "Android main advanced 15 commits since the prior audit. Fourteen are scheduled upstream checks; feature commit 7b468fb7 adds eight native report categories, resource management, inventory scans and CSV export. The corresponding statistics APIs are present in core master.",
-    "Android build run 43131585649 failed on both x86_64 and arm64-v8a at Build rootfs: deploy/frontend.py could not import deploy.atomic (ModuleNotFoundError: No module named 'deploy'). APK and publish jobs were skipped. The latest published rolling APK remains 1.3.196 from 2026-11-08, before the statistics commit.",
-    "Launcher main advanced six commits and adds a Windows Fluent tray popup, an in-app context menu and visible keyboard focus styling. Test run 42809252165 and Pack run 42809252316 succeeded; scheduled Pack run 43128919622 also succeeded. Stable 3.0.7 predates these menu commits.",
-    "Core dev CI run 42687769681 failed in the React/WebSocket check with three test errors: mocked appear() callbacks rejected the new offset keyword in tests.test_mind_calculator and tests.test_fleet_tech. The macOS stock-exchange job was cancelled; ruff, import smoke, button-config and the Ubuntu/Windows stock-exchange jobs passed.",
-    "The previous documentation commit 21e2be1a20b5 passed Docs CI run 42479426147. The current documentation commit must be checked by its own Docs CI run.",
-    "No real-game account, Android OEM device, Windows/macOS/Linux manual tray interaction or cross-platform GUI test was performed."
+    "The GitHub core release tag and desktop master update path are different snapshots.",
+    "The Android manifest pins the core commit independently of the APK. Core changes #1536 and #1541 are present in that runtime but not in desktop master. The APK source at appCommit includes the native statistics screen.",
+    "Launcher asset names were verified against the release metadata; archive layout, MirrorChyan behavior and fallback order were verified against the tagged packaging and updater source.",
+    "This is a targeted sync. Other changes between the November baseline and this snapshot were not exhaustively documented; no live game, OEM device or cross-platform desktop tests were performed."
   ]
 }

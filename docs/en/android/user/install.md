@@ -1,7 +1,7 @@
 ---
 title: Android Installation & Architecture
 description: Select matching APK architectures and package types, download from GitHub or CNB, and resolve signature conflicts.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Android Installation & Architecture
@@ -53,6 +53,8 @@ Both channels host identical binaries with matching SHA-256 hashes. You can also
 ::: tip Incompatible Mirror Endpoints
 The endpoint `gh-proxy.net` presents Cloudflare challenges to client downloaders and **cannot be used for downloads**. Reliable mirrors include `gh.ddlc.top` and `ghfast.top`.
 :::
+
+The rolling GitHub release can retain several APKs with the same version and different hashes. Do not rely on asset order or version alone. In the [current release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json), pick `fullApks` for your ABI for a first install or `updateApks` to update the app when the full runtime is already installed. `versionName` identifies the APK; `azurpilotCommit` identifies the core bundled in the runtime. They can change independently.
 
 ## <DocIcon name="smartphone" /> 4. Installation Steps
 

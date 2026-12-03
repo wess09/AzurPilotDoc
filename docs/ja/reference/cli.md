@@ -1,7 +1,7 @@
 ---
 title: CLI・ポート・環境変数
-description: gui.py、alas.py、tui.py、MCP サービスの起動引数、使用ポート一覧、ディレクトリ規則、環境変数の仕様。
-updated: 2026-10-20
+description: gui.py、alas.py、gui.py --tui、MCP サービスの起動引数、使用ポート一覧、ディレクトリ規則、環境変数の仕様。
+updated: 2026-12-03
 ---
 
 # CLI・ポート・環境変数
@@ -12,7 +12,7 @@ updated: 2026-10-20
 | --- | --- | --- |
 | `gui.py` | WebUI バックエンド ＋ プロセス監視 | 常駐 |
 | `alas.py` | 単一インスタンススケジューラー | 常駐（インスタンス実行中） |
-| `tui.py` | ターミナル操作画面 | 対話的 |
+| `gui.py --tui` | ターミナル操作画面 | 対話的 |
 | `mcp_server_sse.py` | 独立 MCP SSE サービス | 常駐 |
 
 ## <DocIcon name="monitor" /> gui.py
@@ -58,9 +58,9 @@ uv run python alas.py [实例名]
 
 外部スケジューラー連携規約は[スケジューラーのライフサイクル](/ja/azurpilot/developer/scheduler#外部调度器契约)を参照してください。
 
-## <DocIcon name="file-pen" /> tui.py
+## <DocIcon name="file-pen" /> gui.py --tui
 
-ターミナルベースの UI です。コアプログラムの設定およびデバイス接続レイヤーを共有し、ブラウザのない環境や状態のクイック確認に適しています。
+ブラウザがない環境や SSH では、コアのリポジトリ直下で `uv run python gui.py --tui` を実行します。インスタンス名は `--tui` の後に指定でき、`F1` または `?` でヘルプを開けます。`Q` は画面だけを閉じ、実行中のインスタンスは停止しません。旧 `tui.py` と `alas.py --tui` は廃止されました。
 
 ## <DocIcon name="plug" /> mcp_server_sse.py
 

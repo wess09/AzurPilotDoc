@@ -1,7 +1,7 @@
 ---
 title: Core Developer Portal
 description: Set up the AzurPilot Python development environment, repository layout, codebase navigation, and pull request checklist.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Core Developer Portal
@@ -30,7 +30,7 @@ npm ci --prefix frontend    # Locks frontend dependencies
 | --- | --- |
 | Start WebUI Backend | `uv run python gui.py` |
 | Start Scheduler Worker | `uv run python alas.py <instance>` |
-| Terminal User Interface | `uv run python tui.py` |
+| Terminal User Interface | `uv run python gui.py --tui` |
 | Standalone MCP Service | `uv run python mcp_server_sse.py` |
 | Python Unit Test Suite | `uv run python -m unittest discover -s tests` |
 | Specific Test Module | `uv run python -m unittest tests.test_api` |
@@ -48,7 +48,7 @@ AzurPilot/
 ├── alas.py                  # Scheduler: task loops, recovery tiers, task entry points
 ├── gui.py                   # WebUI server (uvicorn + worker supervision)
 ├── mcp_server_sse.py        # Standalone MCP SSE service
-├── tui.py                   # Terminal User Interface
+├── module/tui/                                 # Terminal User Interface
 ├── module/
 │   ├── api/                 # WebSocket router and RPC methods
 │   ├── runtime/             # Worker process manager, updater, remote access, vault

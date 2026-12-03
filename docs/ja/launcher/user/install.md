@@ -1,14 +1,14 @@
 ---
 title: ランチャーのインストール
 description: Windows、macOS、Linux でのダウンロード、展開、権限付与、実行手順、および WebView 依存関係の確認。
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # ランチャーのインストール
 
 正式版 3.0.6 は Node.js ランタイムの自動ダウンロードを復旧し、独立したミラー選択・自動切替・SHA-256 検証に対応しています。[更新と修復](/ja/launcher/user/maintenance)を参照してください。
 
-Windows ではインストーラー（例：`AzurPilot_Setup_3.0.6.exe`）とポータブル版を配布しています。macOS / Linux は対応アーカイブを使用します。初回実行時または「デプロイ」を選択すると、ランタイム部品と Python 環境、コアリポジトリを準備します。
+Windows ではインストーラー（例：`AzurPilot_Setup_3.1.4_x64.exe`）とポータブル版を配布しています。macOS / Linux は対応アーカイブを使用します。初回実行時または「デプロイ」を選択すると、ランタイム部品と Python 環境、コアリポジトリを準備します。
 
 ## <DocIcon name="download" /> ダウンロード
 
@@ -20,17 +20,15 @@ Windows ではインストーラー（例：`AzurPilot_Setup_3.0.6.exe`）とポ
 
 お使いの **OS および CPU アーキテクチャに適合するパッケージ**を選択してください：
 
-| ファイル名の特徴 | 対象環境 |
+| ファイル名（3.1.4） | 対応環境 |
 | --- | --- |
-| `windows-x64` | 一般的な 64ビット Windows PC |
-| `windows-arm64` | Windows on ARM 端末 |
-| `macos` | Apple Silicon / Intel（リリースノート参照） |
-| `linux-x64` / `linux-arm64` | 各 CPU アーキテクチャの Linux |
-| `-cn` 表記あり | 中国本土ミラー向けデプロイ構成プリセット |
+| `AzurPilot_Setup_3.1.4_x64.exe` | Windows x64 インストーラー |
+| `AzurPilot_Setup_3.1.4_arm64.exe` | Windows ARM64 インストーラー |
+| `AzurPilot-Windows-x86_64.tar.xz` / `AzurPilot-Windows-arm64.tar.xz` | Windows x64 / ARM64 ポータブル版（CPU に合わせて選択） |
+| `AP-macOS-arm64.tar.xz` | macOS（Apple Silicon） |
+| `AzurPilot-Linux-x86_64.tar.xz` | Linux x86_64 |
 
-::: tip 国際版と CN 版の違いについて
-両者のランチャー実行バイナリ自体は同一です。違いは初期設定内のダウンロード元 URL のみです（`-cn` は国内ミラーおよび PyPI ミラーを優先設定）。初回起動後でも設定ファイルから手動で切り替え可能です。
-:::
+表には正式版 3.1.4 の実際の配布ファイルを掲載しています。この版には Intel Mac と Linux ARM64 向けのビルド済みパッケージはありません。
 
 ## <DocIcon name="folder" /> 展開先の配置場所
 
@@ -75,6 +73,8 @@ Windows 11 には標準搭載されています。Windows 10 で不足エラー�
 
 ```bash
 # 展開後、Applications フォルダへ配置
+tar -xf AP-macOS-arm64.tar.xz
+mv "AzurPilot.app" /Applications/
 xattr -dr com.apple.quarantine /Applications/AzurPilot.app
 open /Applications/AzurPilot.app
 ```
@@ -127,7 +127,6 @@ sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0
 | --- | --- |
 | `--lang <zh-CN|zh-TW|ja|en>` | ランチャーの表示言語を強制指定 |
 | `--skip-update` | リポジトリの更新確認をスキップ（オフライン時や障害調査用） |
-| `--preview-crash` | エラー画面のプレビュー表示 |
 | `--start-minimized` | 起動時にトレイへ最小化（OS 起動時自動実行用） |
 
 ## <DocIcon name="circle-off" /> アンインストール

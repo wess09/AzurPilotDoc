@@ -1,7 +1,7 @@
 ---
 title: ユーティリティタスク
 description: システム設定、退役と強化、コンディション（士気）管理、ログとドロップ記録、スキャン、ベンチマーク、半自動ツール。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # ユーティリティタスク
@@ -99,6 +99,8 @@ updated: 2026-10-20
 - 認識が不確実な艦船が存在する場合は警告を出力し、不完全なデータ保存を防ぎます。
 
 ### <DocIcon name="medal" /> 艦隊技術スキャン（`FleetTechScan`）
+
+デスクトップ版の `master` では、自動ドックスキャンは引き続き CN 版が対象です。[2026-12-03 の Android リリースマニフェスト](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)の Runtime には `MindCalculatorScan` と `FleetTechScan` の [EN 版対応](https://github.com/wess09/AzurPilot/pull/1541)が含まれます。APK 固有の機能ではなく、JP / TW 版への対応も含みません。
 
 全所持艦船のレベルと限界突破状態をスキャンし、「艦隊技術」画面で技術ポイントの集計を行います。
 

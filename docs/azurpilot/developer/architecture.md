@@ -1,7 +1,7 @@
 ---
 title: 系统架构
 description: AzurPilot 的分层结构、进程模型、模块边界与数据流，以及修改代码前必须知道的约束。
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # 系统架构
@@ -42,7 +42,7 @@ gui.py（父进程）
 | `alas.py` | `AzurLaneAutoScript.loop()`、`run(command)` | 唯一调度者 |
 | `gui.py` | `main()` | 参数解析、前端构建检查、启动 uvicorn、监督 worker |
 | `mcp_server_sse.py` | `main()` | SSE 传输的 MCP 服务 |
-| `tui.py` | `main()` | 终端界面，复用同一套配置 |
+| `gui.py --tui` | `module/tui/app.py` | 终端界面，复用同一套配置 |
 
 ### 运行时层
 

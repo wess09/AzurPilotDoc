@@ -1,7 +1,7 @@
 ---
 title: 開發者入口
 description: 搭建 AzurPilot 開發環境、理解倉庫結構、找到第一條要改的程式碼，以及提交 PR 前的檢查清單。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 開發者入口
@@ -30,7 +30,7 @@ npm ci --prefix frontend    # 前端锁定依赖
 | --- | --- |
 | 啟動 WebUI | `uv run python gui.py` |
 | 啟動排程器 | `uv run python alas.py <实例名>` |
-| 終端介面 | `uv run python tui.py` |
+| 終端介面 | `uv run python gui.py --tui` |
 | 獨立 MCP 服務 | `uv run python mcp_server_sse.py` |
 | Python 單測 | `uv run python -m unittest discover -s tests` |
 | 單個測試模組 | `uv run python -m unittest tests.test_api` |
@@ -48,7 +48,7 @@ AzurPilot/
 ├── alas.py                  # 调度器：任务循环、恢复、任务方法
 ├── gui.py                   # WebUI 后端（uvicorn + 进程监督）
 ├── mcp_server_sse.py        # 独立 MCP SSE 服务
-├── tui.py                   # 终端界面
+├── module/tui/                                 # 终端界面
 ├── module/
 │   ├── api/                 # WebSocket 路由与方法
 │   ├── runtime/             # 进程、更新、远程、账号

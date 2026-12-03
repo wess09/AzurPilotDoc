@@ -1,7 +1,7 @@
 ---
 title: コアプログラム概要
 description: AzurPilot コアリポジトリの提供機能、WebUI の画面構成、タスク分類、実行モデル。Android 版およびランチャーがホストする基盤本体。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # コアプログラム概要
@@ -24,7 +24,7 @@ updated: 2026-10-20
 
 | レイヤー | 主要パス | 責務と役割 |
 | --- | --- | --- |
-| エントリ | `alas.py`、`gui.py`、`mcp_server_sse.py`、`tui.py` | スケジューリングループ、WebUI バックエンド、MCP サービス、ターミナルコンソール |
+| エントリ | `alas.py`、`gui.py`、`mcp_server_sse.py`、`gui.py --tui` | スケジューリングループ、WebUI バックエンド、MCP サービス、ターミナルコンソール |
 | ランタイム | `module/api/`、`module/runtime/` | WebSocket ルーティング、プロセス管理、更新、リモートアクセス、アカウントヴォールト |
 | 業務ロジック | `module/<機能>/`、`campaign/` | 各ゲームコンテンツごとの自動化実装（`run()` の実装およびマップ定義） |
 | 基盤機能 | `module/device/`、`ui/`、`ocr/`、`map/`、`combat/` | スクリーンショット、タップ、UI 遷移、画像認識、経路探索、戦闘処理 |

@@ -1,12 +1,12 @@
 ---
 title: 安装启动器
 description: Windows、macOS、Linux 的下载、解压、权限与运行步骤，以及 WebView 依赖、Node.js 便携运行时自举、安装器安全策略和首次启动检查。
-updated: 2026-10-31
+updated: 2026-12-03
 ---
 
 # 安装启动器
 
-Windows 提供安装向导（如 `AzurPilot_Setup_3.0.6.exe`、`AzurPilot-Windows-x64-Setup.exe`）和便携压缩包；macOS 与 Linux 提供带独立运行时环境的平台压缩包（`.tar.xz`）。首次运行或点击「部署」时，启动器会确保运行组件与 Python 环境就绪，并取得核心代码。构建 WebUI 前端时，启动器会自动探测或按需下载 Node.js 24 便携包，用户无需手动预装 Node.js 或 npm。
+Windows 提供安装向导（如 `AzurPilot_Setup_3.1.4_x64.exe`）和便携压缩包；macOS 与 Linux 提供平台压缩包（`.tar.xz`）。首次运行或点击「部署」时，启动器会确保运行组件与 Python 环境就绪，并取得核心代码。构建 WebUI 前端时，启动器会自动探测或按需下载 Node.js 24 便携包，用户无需手动预装 Node.js 或 npm。
 
 ## <DocIcon name="download" /> 下载
 
@@ -18,17 +18,15 @@ Windows 提供安装向导（如 `AzurPilot_Setup_3.0.6.exe`、`AzurPilot-Window
 
 选择**对应系统与 CPU 架构**的包：
 
-| 文件名特征 | 适用平台与说明 |
+| 文件名（3.1.4） | 平台 |
 | --- | --- |
-| `AzurPilot-Windows-x64-Setup.exe` / `Windows-x64-Setup.exe` | 绝大多数 64 位 Windows PC（含兼容运行 x64 的 ARM 设备） |
-| `AzurPilot-Windows-arm64-Setup.exe` / `Windows-arm64-Setup.exe` | 原生 Windows 11 on ARM 设备 |
-| `AzurPilot-macOS-*.tar.xz` / `macOS-*.tar.xz` | macOS（含 Apple Silicon 与 Intel 架构） |
-| `AzurPilot-Linux-x86_64.tar.xz` / `Linux-aarch64.tar.xz` | Linux 对应架构 |
-| 带 `-cn` 标记 | 预置国内镜像源（PyPI / Git / Node.js 镜像）配置 |
+| `AzurPilot_Setup_3.1.4_x64.exe` | Windows x64 安装版 |
+| `AzurPilot_Setup_3.1.4_arm64.exe` | Windows ARM64 安装版 |
+| `AzurPilot-Windows-x86_64.tar.xz` / `AzurPilot-Windows-arm64.tar.xz` | Windows x64 / ARM64 便携版（按架构选择） |
+| `AP-macOS-arm64.tar.xz` | macOS（Apple Silicon） |
+| `AzurPilot-Linux-x86_64.tar.xz` | Linux x86_64 |
 
-::: tip 国际版与 CN 版的区别
-两者的启动器二进制相同，区别在部署配置里的下载源：`-cn` 使用国内代码与依赖镜像。网络环境不同就选不同版本，启动后也可以在「设置」中随时手动切换下载源（包括组件下载源、Python 镜像、Node.js 镜像与 PyPI 源）。
-:::
+上表只列出 3.1.4 正式版的实际附件。没有 Intel macOS 或 Linux ARM64 的预编译包；其他版本请按发布页附件选择。
 
 ## <DocIcon name="folder" /> 解压与安装位置
 
@@ -82,7 +80,7 @@ macOS 发布包为 `.tar.xz` 格式，解压后得到标准的 `.app` 应用程�
 
 ```bash
 # 解压并移动至系统应用程序目录
-tar -xf AzurPilot-macOS-$(uname -m).tar.xz
+tar -xf AP-macOS-arm64.tar.xz
 mv "AzurPilot.app" /Applications/
 
 # 移除隔离标记
@@ -93,12 +91,12 @@ open "/Applications/AzurPilot.app"
 由于社区开源构建未加入 Apple 付费开发者签名，首次打开前需通过 `xattr` 命令移除 macOS Gatekeeper 的 quarantine 隔离标记，即可正常运行。
 
 ::: tip 内部结构与空间优化
-macOS 应用包内部包含了 `Contents/MacOS` 主程序与 `Contents/AzurPilot` 独立工作区，CI 打包时使用 `rdfind` 硬链接去重与 xz 极限压缩，减小了应用体积。
+macOS 应用包的主程序位于 `Contents/MacOS/AzurPilot`，工作区位于 `Contents/AzurPilot`。
 :::
 
 ## <DocIcon name="wrench" /> Linux
 
-Linux 提供包含独立 `.venv` 与二进制的 `.tar.xz` 归档：
+Linux 发行包只包含启动器。Python、核心源码与其他组件在首次部署时下载：
 
 ```bash
 tar -xf AzurPilot-Linux-x86_64.tar.xz
@@ -146,7 +144,6 @@ sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libappindicator3-1
 | --- | --- | --- |
 | `--lang` / `--locale` | `--lang <zh-CN\|zh-TW\|ja\|en>`、`/lang <locale>`、`--lang=zh-CN` | 强制指定界面语言，优先级高于系统自动识别 |
 | `--skip-update` | `--skip-update` | 跳过核心仓库与运行组件的联网更新检查 |
-| `--preview-crash` | `--preview-crash` | 调试用：直接预览崩溃/错误提示界面 |
 | `--start-minimized` | `--start-minimized` | 启动后自动最小化到系统托盘（开机自启动时调用） |
 
 ## <DocIcon name="circle-off" /> 卸载

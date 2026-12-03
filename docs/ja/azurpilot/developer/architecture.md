@@ -1,7 +1,7 @@
 ---
 title: システムアーキテクチャ
 description: AzurPilot のレイヤー構造、プロセスモデル、モジュール境界、データフロー、改修時に遵守すべき設計規約。
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # システムアーキテクチャ
@@ -42,7 +42,7 @@ gui.py（親プロセス）
 | `alas.py` | `AzurLaneAutoScript.loop()`、`run(command)` | 唯一のスケジューラー統括 |
 | `gui.py` | `main()` | 引数パース、フロントエンドビルド確認、uvicorn 起動、worker 監視 |
 | `mcp_server_sse.py` | `main()` | SSE トランスポートによる MCP サービス |
-| `tui.py` | `main()` | ターミナルコンソール（同一設定を共有） |
+| `gui.py --tui` | `module/tui/app.py` | ターミナルコンソール（同一設定を共有） |
 
 ### ランタイムレイヤー
 

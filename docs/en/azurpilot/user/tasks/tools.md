@@ -1,7 +1,7 @@
 ---
 title: Utility Tasks
 description: System configuration, ship retirement, enhancement, mood management, drop logs, fleet scanning, and benchmarks.
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # Utility Tasks
@@ -109,6 +109,8 @@ Scans ship docks at 1280×720 on the CN server to feed the Mind Calculator:
 - Throws `MindCalculatorScanError` if recognition is uncertain, preventing corrupted partial updates.
 
 ### <DocIcon name="medal" /> Fleet Technology Scan (`FleetTechScan`)
+
+On desktop `master`, automatic dock scanning is still documented for CN. The runtime in the [2026-12-03 Android release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json) includes [EN server support](https://github.com/wess09/AzurPilot/pull/1541) for `MindCalculatorScan` and `FleetTechScan`. This is a core-runtime change, not an APK-only feature; it does not add JP or TW support.
 
 Scans ship identities and level milestones to compile tech points for the Fleet Technology view.
 

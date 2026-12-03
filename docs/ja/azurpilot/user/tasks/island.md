@@ -1,7 +1,7 @@
 ---
 title: 島開発計画
 description: 赤石計画（島開発）全 17 種のタスク：シーズン設定、5店舗の自動経営、農園・牧場、製造、デイリー採掘、真珠取引。
-updated: 2026-10-30
+updated: 2026-12-03
 ---
 
 # 島開発計画
@@ -75,6 +75,8 @@ updated: 2026-10-30
 鉱石の採掘と木材の伐採を自動化します。道具の耐久値がゼロになった場合は自動停止するため、ゲーム内で適宜補充してください。
 
 ## <DocIcon name="wrench" /> 製造業（`IslandManufacture`）
+
+[2026-12-03 の Android リリースマニフェスト](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)の Runtime には[残り 9 品目への対応](https://github.com/wess09/AzurPilot/pull/1536)が含まれます。石炭と原木は採鉱・伐採、残り 7 品目は製造で扱います。先に施設とレシピを解放してください。計画機能は目標を設定し、生産は各タスクが行います。デスクトップ版の `master` にはまだ含まれません。
 
 | 項目 | 詳細 |
 | --- | --- |

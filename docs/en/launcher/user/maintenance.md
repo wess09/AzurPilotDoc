@@ -1,7 +1,7 @@
 ---
 title: Update, Repair & Uninstall
 description: Launcher updates, environment repair, log export, uninstall, and the current main-branch tray and in-app context menus.
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # Update, Repair & Uninstall
@@ -10,7 +10,13 @@ updated: 2026-11-12
 
 ## Updates and settings
 
-Select the **Stable** (default) or **Canary** update channel in Settings. Download source priority can be Auto, Official, GitHub or Cloudflare CDN, with fallback and integrity verification. Settings also control component/Python/PyPI mirrors, background music (off by default), reduced motion, sleep prevention and autostart. The background video pauses when the window is hidden; preventing system sleep does not require keeping the screen on.
+Select the **Stable** (default) or **Canary** update channel in Settings. Download source priority can be Auto, Official, GitHub, Cloudflare CDN, CNB or GitCode, with fallback and integrity verification. Settings also control component/Python/PyPI mirrors, background music (off by default), reduced motion, sleep prevention and autostart. The background video pauses when the window is hidden; preventing system sleep does not require keeping the screen on.
+
+## MirrorChyan update sources
+
+On Launcher 3.1.3 or newer, open **Settings → Update download source**, choose **MirrorChyan (stable)** and enter your existing MirrorChyan CDK. This applies to stable launcher self-updates, not Canary. The launcher still checks the version and SHA-256 against its official manifest and tries other sources if the CDK is invalid, the quota is exhausted or the mirror lacks a matching package.
+
+**Core source updates and launcher self-updates are separate settings.** The desktop core can use MirrorChyan Git Pack on `master`. Enable **Use MirrorChyan for source updates** in Launcher Settings, or enable `Deploy.Git.UseMirrorChyan` and fill in `Deploy.Git.MirrorChyanCdk` in the core deployment settings. If the mirror cannot be used, updates fall back to the configured Git path. This does not apply to `dev`. Keep your CDK out of public logs, screenshots and repositories.
 
 ## Repair versus deploy
 
@@ -44,9 +50,9 @@ Launcher **3.0.7 (2026-11-08)** moves backend connection failures to a separate 
 
 Read the reported reason and try **Retry connection** first. Do not delete the workspace or reinstall the environment just because the WebUI is not visible.
 
-## Current `main`: tray and in-app context menus
+## 3.1.4: tray and in-app context menus
 
-These interactions are present in the current `main` source, but their commits landed after stable **3.0.7 (2026-11-08)**. They are not included in the 3.0.7 installer; wait for a later release.
+These controls are available in 3.1.4. Since 3.1.1, the tray can also list backend instances and start or stop their schedulers.
 
 ### System tray
 

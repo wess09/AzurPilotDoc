@@ -1,10 +1,10 @@
 {
   "source": {
     "repository": "https://github.com/wess09/AzurPilot",
-    "commit": "3a607a920f30d43d69454f9403b719d8b660cb76",
-    "audited": "2026-11-08"
+    "commit": "3a4cc30d7233ae9081d565f189fb3e6293f01a2a",
+    "audited": "2026-12-03"
   },
-  "groupCount": 173,
+  "groupCount": 174,
   "groups": [
     {
       "group": "Scheduler",
@@ -104,48 +104,6 @@
       "usedByCount": 80
     },
     {
-      "group": "Campaign",
-      "fields": [
-        "Name",
-        "Event",
-        "Mode",
-        "UseClearMode",
-        "UseFleetLock",
-        "UseAutoSearch",
-        "ContinueAfterRestart",
-        "Use2xBook",
-        "AmbushEvade",
-        "UseRecommendFleet",
-        "DefeatWithdraw"
-      ],
-      "fieldCount": 11,
-      "usedBy": [
-        "Ambush11",
-        "Coalition",
-        "CoalitionScuttle",
-        "CoalitionSp",
-        "Event",
-        "Event2",
-        "Event3",
-        "EventA",
-        "EventB",
-        "EventC",
-        "EventD",
-        "EventSp",
-        "GemsFarming",
-        "Main",
-        "Main2",
-        "Main3",
-        "OperationHandover",
-        "Raid",
-        "RaidDaily",
-        "RaidScuttle",
-        "ThreeOilLowCost",
-        "WarArchives"
-      ],
-      "usedByCount": 22
-    },
-    {
       "group": "Emotion",
       "fields": [
         "Mode",
@@ -186,6 +144,50 @@
         "Main",
         "Main2",
         "Main3",
+        "OperationHandover",
+        "Raid",
+        "RaidDaily",
+        "RaidScuttle",
+        "ThreeOilLowCost",
+        "WarArchives"
+      ],
+      "usedByCount": 23
+    },
+    {
+      "group": "Campaign",
+      "fields": [
+        "Name",
+        "Event",
+        "Mode",
+        "UseClearMode",
+        "UseFleetLock",
+        "UseAutoSearch",
+        "MultipleSortiesCount",
+        "ContinueAfterRestart",
+        "Use2xBook",
+        "AmbushEvade",
+        "UseRecommendFleet",
+        "DefeatWithdraw"
+      ],
+      "fieldCount": 12,
+      "usedBy": [
+        "Ambush11",
+        "Coalition",
+        "CoalitionScuttle",
+        "CoalitionSp",
+        "Event",
+        "Event2",
+        "Event3",
+        "EventA",
+        "EventB",
+        "EventC",
+        "EventD",
+        "EventSp",
+        "GemsFarming",
+        "Main",
+        "Main2",
+        "Main3",
+        "OperationHandover",
         "Raid",
         "RaidDaily",
         "RaidScuttle",
@@ -262,11 +264,12 @@
         "Main",
         "Main2",
         "Main3",
+        "OperationHandover",
         "RaidScuttle",
         "ThreeOilLowCost",
         "WarArchives"
       ],
-      "usedByCount": 16
+      "usedByCount": 17
     },
     {
       "group": "Submarine",
@@ -292,11 +295,12 @@
         "Main",
         "Main2",
         "Main3",
+        "OperationHandover",
         "RaidScuttle",
         "ThreeOilLowCost",
         "WarArchives"
       ],
-      "usedByCount": 16
+      "usedByCount": 17
     },
     {
       "group": "EnemyPriority",
@@ -830,9 +834,7 @@
         "RetentionDays",
         "BackUpMethod",
         "ZipMethod",
-        "AzurStatsID",
         "CloudUpload",
-        "API",
         "ResearchRecord",
         "CommissionRecord",
         "CommissionIncomeScreenshot",
@@ -849,7 +851,7 @@
         "MeowfficerTalent",
         "TelemetryReport"
       ],
-      "fieldCount": 22,
+      "fieldCount": 20,
       "usedBy": [
         "Alas"
       ],
@@ -858,9 +860,10 @@
     {
       "group": "ElectronicProcessing",
       "fields": [
-        "Positions"
+        "Positions",
+        "Products"
       ],
-      "fieldCount": 1,
+      "fieldCount": 2,
       "usedBy": [
         "IslandManufacture"
       ],
@@ -875,10 +878,11 @@
         "ScreenshotMethod",
         "ControlMethod",
         "GameSettings",
+        "DisableChannelFloat",
         "ScreenshotDedithering",
         "AdbRestart"
       ],
-      "fieldCount": 8,
+      "fieldCount": 9,
       "usedBy": [
         "Alas"
       ],
@@ -1050,6 +1054,18 @@
       "usedByCount": 1
     },
     {
+      "group": "FleetDorm",
+      "fields": [
+        "Enabled",
+        "Floor"
+      ],
+      "fieldCount": 2,
+      "usedBy": [
+        "FleetInfo"
+      ],
+      "usedByCount": 1
+    },
+    {
       "group": "FleetEquipment",
       "fields": [
         "Enabled",
@@ -1104,11 +1120,13 @@
     {
       "group": "FleetTraining",
       "fields": [
+        "StopOnComplete",
+        "Notify",
         "FullScanRecord",
         "CheckIntervalHours",
         "State"
       ],
-      "fieldCount": 3,
+      "fieldCount": 5,
       "usedBy": [
         "FleetInfo"
       ],
@@ -1242,9 +1260,10 @@
     {
       "group": "Handmade",
       "fields": [
-        "Positions"
+        "Positions",
+        "Products"
       ],
-      "fieldCount": 1,
+      "fieldCount": 2,
       "usedBy": [
         "IslandManufacture"
       ],
@@ -1291,9 +1310,10 @@
     {
       "group": "Industrial",
       "fields": [
-        "Positions"
+        "Positions",
+        "Products"
       ],
-      "fieldCount": 1,
+      "fieldCount": 2,
       "usedBy": [
         "IslandManufacture"
       ],
@@ -1318,9 +1338,10 @@
         "Batch1Shops",
         "Batch2Shops",
         "SeasonalReplaceEnabled",
-        "SeasonalThreshold"
+        "SeasonalThreshold",
+        "FillEmptySlots"
       ],
-      "fieldCount": 5,
+      "fieldCount": 6,
       "usedBy": [
         "IslandBusiness"
       ],
@@ -1471,9 +1492,10 @@
         "WorkerFilter",
         "MinFarm",
         "CropTargets",
+        "DefaultCrop",
         "PlantPotatoes"
       ],
-      "fieldCount": 5,
+      "fieldCount": 6,
       "usedBy": [
         "IslandFarm"
       ],
@@ -1483,18 +1505,29 @@
       "group": "IslandFishery",
       "fields": [
         "Positions",
-        "MinBass",
-        "MinYellowfinTuna",
         "MinShell",
+        "MinCatfish",
+        "MinKoiCarp",
+        "MinCommonCarp",
         "MinShrimp",
         "MinCrayfish",
+        "MinBass",
         "MinCrab",
         "MinSquid",
+        "MinMackerel",
+        "MinTuna",
+        "MinSalmon",
+        "MinRedSeaBream",
+        "MinBlackPorgy",
+        "MinYellowfinTuna",
         "MinSeaCucumber",
+        "MinFreshwaterFishMeat",
+        "MinSaltwaterFishMeat",
         "PlantYellowfinTuna",
+        "DefaultFish",
         "RancherFilter"
       ],
-      "fieldCount": 11,
+      "fieldCount": 22,
       "usedBy": [
         "IslandRancher"
       ],
@@ -1505,12 +1538,13 @@
       "fields": [
         "Positions",
         "CutElegant",
+        "DefaultWood",
         "WorkerFilter",
         "MinElegant",
         "MinPractical",
         "MinSelected"
       ],
-      "fieldCount": 6,
+      "fieldCount": 7,
       "usedBy": [
         "IslandMineForest"
       ],
@@ -1639,6 +1673,7 @@
       "fields": [
         "Positions",
         "MineSilver",
+        "DefaultOre",
         "WorkerFilter",
         "MinCopper",
         "MinAluminium",
@@ -1646,7 +1681,7 @@
         "MinSulphur",
         "MinSilver"
       ],
-      "fieldCount": 8,
+      "fieldCount": 9,
       "usedBy": [
         "IslandMineForest"
       ],
@@ -1660,9 +1695,10 @@
         "MinNursery",
         "CropTargets",
         "IgnorePineapple",
+        "DefaultCrop",
         "PlantLavender"
       ],
-      "fieldCount": 6,
+      "fieldCount": 7,
       "usedBy": [
         "IslandFarm"
       ],
@@ -1676,10 +1712,11 @@
         "MinOrchard",
         "CropTargets",
         "IgnoreAvocado",
+        "DefaultCrop",
         "PlantRubber",
         "AmagiChanRubber"
       ],
-      "fieldCount": 7,
+      "fieldCount": 8,
       "usedBy": [
         "IslandFarm"
       ],
@@ -1715,9 +1752,17 @@
       "group": "IslandProductionPlanner",
       "fields": [
         "ApplySettings",
+        "Season",
+        "Priority",
+        "FillSparePosts",
+        "AutoPositions",
+        "UnlockedFish",
         "RescanTechnology",
         "ScanSeasonTasks",
         "SeasonTaskTargets",
+        "ScanCargoOrders",
+        "CargoTargets",
+        "CargoTargetDays",
         "ExtraTargets",
         "DailyProfitLowerLimit",
         "DailyBufferSafetyMargin",
@@ -1730,7 +1775,7 @@
         "GrillGrade",
         "JuuCoffeeGrade"
       ],
-      "fieldCount": 15,
+      "fieldCount": 23,
       "usedBy": [
         "IslandProductionPlanner"
       ],
@@ -2093,6 +2138,9 @@
       "group": "OperationHandover",
       "fields": [
         "Count",
+        "DailyRunCount",
+        "DailyRunCountUsed",
+        "DailyRunCountRecord",
         "AutoSupplementTime",
         "UseHandoverBook",
         "ConsumeAllBook",
@@ -2103,7 +2151,7 @@
         "ConsumeAllBookRecord",
         "CommissionEnd"
       ],
-      "fieldCount": 10,
+      "fieldCount": 13,
       "usedBy": [
         "OperationHandover"
       ],
@@ -2112,9 +2160,10 @@
     {
       "group": "OpsiAbyssal",
       "fields": [
-        "ForceRun"
+        "ForceRun",
+        "ContinueAfterRestart"
       ],
-      "fieldCount": 1,
+      "fieldCount": 2,
       "usedBy": [
         "OpsiAbyssal"
       ],
@@ -2318,9 +2367,12 @@
       "group": "OpsiObscure",
       "fields": [
         "SkipHazard2Obscure",
-        "ForceRun"
+        "ForceRun",
+        "FullScan",
+        "RadarScan",
+        "ResumeState"
       ],
-      "fieldCount": 2,
+      "fieldCount": 5,
       "usedBy": [
         "OpsiObscure"
       ],
@@ -2353,13 +2405,14 @@
         "EnableStronghold",
         "TaskPriority",
         "ObscureAbyssalCheckDelayDays",
+        "StrongholdCheckDelayDays",
         "MonthEndActionPointCleanupEnable",
         "MonthEndActionPointCleanupDays",
         "MonthEndActionPointPreserve",
         "MonthEndMeowTargetZone",
         "MonthEndShopPurchase"
       ],
-      "fieldCount": 16,
+      "fieldCount": 17,
       "usedBy": [
         "OpsiScheduling"
       ],
@@ -2791,9 +2844,10 @@
     {
       "group": "WoodProcessing",
       "fields": [
-        "Positions"
+        "Positions",
+        "Products"
       ],
-      "fieldCount": 1,
+      "fieldCount": 2,
       "usedBy": [
         "IslandManufacture"
       ],

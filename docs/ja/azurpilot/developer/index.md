@@ -1,7 +1,7 @@
 ---
 title: 開発者ポータル
 description: AzurPilot 開発環境の構築、リポジトリ構成の理解、最初の改修コードの特定、PR 提出前のチェックリスト。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # 開発者ポータル
@@ -30,7 +30,7 @@ npm ci --prefix frontend    # フロントエンド依存のロック取得
 | --- | --- |
 | WebUI サーバーの起動 | `uv run python gui.py` |
 | 単一インスタンススケジューラーの起動 | `uv run python alas.py <インスタンス名>` |
-| ターミナルコンソール（TUI） | `uv run python tui.py` |
+| ターミナルコンソール（TUI） | `uv run python gui.py --tui` |
 | 独立 MCP SSE サーバーの起動 | `uv run python mcp_server_sse.py` |
 | Python 単体テストの実行 | `uv run python -m unittest discover -s tests` |
 | 特定テストモジュールの実行 | `uv run python -m unittest tests.test_api` |
@@ -48,7 +48,7 @@ AzurPilot/
 ├── alas.py                  # スケジューラー：タスクループ、エラー復旧、タスクディスパッチ
 ├── gui.py                   # WebUI バックエンド（uvicorn ＋ プロセス監視）
 ├── mcp_server_sse.py        # 独立 MCP SSE サービス
-├── tui.py                   # ターミナル操作画面
+├── module/tui/                                 # ターミナル操作画面
 ├── module/
 │   ├── api/                 # WebSocket ルーティングと RPC メソッド
 │   ├── runtime/             # プロセス管理、アップデート、リモートアクセス、認証

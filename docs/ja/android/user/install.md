@@ -1,7 +1,7 @@
 ---
 title: インストールとアーキテクチャ選択
 description: 正しい APK アーキテクチャとパッケージ種別の選定、GitHub/CNB からの取得、署名衝突や容量不足の対処。
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
 # インストールとアーキテクチャ選択
@@ -53,6 +53,8 @@ Runtime は 64 ビット Linux バイナリに依存しています。`armeabi-v
 ::: tip 利用不可なミラーについて
 内蔵リストのうち `gh-proxy.net` は JavaScript 実行機能を持たないダウンローダーに対して CAPTCHA チャレンジ画面を返却するため、**ダウンロードには使用できません**。実測で比較的安定しているのは `gh.ddlc.top`、`ghfast.top` です。ソースを切り替えてもバージョンや検証値は変わりません。
 :::
+
+GitHub のローリングリリースには、同じ版番号でハッシュが異なる APK が残ることがあります。版番号や並び順ではなく、[現在のリリースマニフェスト](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json)で ABI を確認してください。初回は `fullApks`、Runtime を導入済みでアプリのみ更新するときは `updateApks` を使います。`versionName` は APK の版、`azurpilotCommit` は Runtime に同梱されたコアのコミットです。
 
 ## <DocIcon name="smartphone" /> 4. インストール手順
 

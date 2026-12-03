@@ -1,7 +1,7 @@
 ---
 title: Console, Statistics, Floating Window & Screensaver
 description: Android console, native statistics, resource management, floating overlay, screensaver, widgets, keep-alive and log management.
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # Console, Statistics, Floating Window & Screensaver
@@ -53,7 +53,7 @@ Oil control can be enabled independently with a target from 1,000 to 24,999. Cur
 The **Run inventory scan** action in the Inventory category starts the explicit `StorageStatistics` task. Refreshing the report only reads the latest completed snapshot; it does not start another scan.
 
 ::: warning Release status
-The native statistics module entered Android `main` in commit `7b468fb7`. As of 2026-11-12, the latest published rolling APK is still `1.3.196` (2026-11-08), which predates that commit. Do not assume these screens are present in APK `1.3.196`.
+The [2026-12-03 release manifest](https://github.com/wess09/AzurPilot-for-Android/releases/download/azurpilot-android-latest/latest.json) lists Android APK `1.3.292`, whose published app source includes native statistics and resource management. These screens are part of the APK; updating core scripts alone will not add them to older APKs.
 :::
 
 ## <DocIcon name="monitor" /> Global Floating Overlay

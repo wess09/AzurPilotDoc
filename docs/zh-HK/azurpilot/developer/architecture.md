@@ -1,7 +1,7 @@
 ---
 title: 系統架構
 description: AzurPilot 的分層結構、進程模型、模組邊界與數據流，以及修改代碼前必須知道的約束。
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # 系統架構
@@ -42,7 +42,7 @@ gui.py（父进程）
 | `alas.py` | `AzurLaneAutoScript.loop()`、`run(command)` | 唯一調度者 |
 | `gui.py` | `main()` | 參數解析、前端構建檢查、啟動 uvicorn、監督 worker |
 | `mcp_server_sse.py` | `main()` | SSE 傳輸的 MCP 服務 |
-| `tui.py` | `main()` | 終端介面，複用同一套配置 |
+| `gui.py --tui` | `module/tui/app.py` | 終端介面，複用同一套配置 |
 
 ### 運行時層
 

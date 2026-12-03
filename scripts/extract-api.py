@@ -1,7 +1,7 @@
 """从核心仓库的 API 契约生成接口参考数据。
 
 用法:
-    python scripts/extract-api.py <AzurPilot 仓库路径> [commit]
+    python scripts/extract-api.py <AzurPilot 仓库路径> [commit] [audit-date]
 
 输出:
     docs/.vitepress/data/api.json
@@ -71,7 +71,7 @@ def main() -> int:
         'source': {
             'repository': 'https://github.com/wess09/AzurPilot',
             'commit': sys.argv[2] if len(sys.argv) > 2 else '',
-            'audited': '2026-10-20',
+            'audited': sys.argv[3] if len(sys.argv) > 3 else '',
             'contractVersion': contract.get('version'),
         },
         'count': len(methods),
