@@ -1,7 +1,7 @@
 ---
 title: 更新、备份与迁移
 description: 核心程序、启动器与 Android 宿主的更新通道，配置备份位置、恢复方法与换机迁移步骤。
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 更新、备份与迁移
@@ -97,37 +97,15 @@ AzurPilot_Data_Backup/
 
 ## <DocIcon name="laptop" /> 迁移到另一台机器
 
-<Steps>
-<Step title="在旧机器上停止调度">
+先停止全部实例并退出后端。保留旧目录与目标目录的独立副本，不要边运行边复制 SQLite。按原相对路径保留实际配置目录（默认 `config/`），并保持实例名不变。
 
-先停止所有实例，避免迁移过程中配置还在被写入。
+用日期目录下的 `backup_info.json` 看实际自动备份内容。总库 `azurpilot.db` 与迁移标记 `azurpilot.migrated` 来自同一次备份；恢复时一起保留。舰船底账在 `config/fleet/<实例名>.sqlite3`，**当前每日备份不会收集该目录**，须另行保留。WebUI 的配置 JSON 也不含舰船底账。
 
-</Step>
-<Step title="复制 config 目录">
-
-连同 `deploy.yaml` 一起复制。新机器的路径可以不同，配置里不写绝对路径。
-
-</Step>
-<Step title="在新机器上安装">
-
-装启动器或源码环境，先启动一次让 `.venv` 与依赖就绪，然后关闭。
-
-</Step>
-<Step title="覆盖配置并启动">
-
-把 `config/` 覆盖进新项目根目录，启动 WebUI。检查实例列表是否完整、任务开关是否保留。
-
-</Step>
-<Step title="重新处理设备相关项">
-
-模拟器 Serial、ADB 路径、截图方案可能需要按新机器调整。账号保险库绑定设备密钥，换机后需要重新解锁或录入。
-
-</Step>
-</Steps>
+在新机器上用相同部署方式安装，先关闭后端再恢复；核对旧的 ADB、模拟器和 SSH 路径，不要假定能照搬。TPM / 本机自动解锁所需的外部密钥不在每日备份里，不要假定复制配置就能恢复自动解锁。首次启动前检查是否配置了实例自启；打开 WebUI 核对实例、任务开关、统计和舰船底账，再逐个验证设备与任务。
 
 ## <DocIcon name="refresh" /> 回滚
 
 - <DocIcon name="refresh" /> **核心程序**：`git log` 找到上一个可用提交，`git checkout <sha>`，再 `uv sync --frozen`。不要用 `git reset --hard` 清掉本地修改。
-- <DocIcon name="drive" /> **配置**：从 `AzurPilot_Data_Backup/<日期>/` 复制回 `config/`。
+- <DocIcon name="drive" /> **配置**： 按备份清单只恢复需要的文件；恢复数据库前关闭后端，先保留现有数据副本。
 - <DocIcon name="smartphone" /> **Android Runtime**：宿主保留上一版 rootfs 目录，热更新失败会自动回滚；手动回滚见 Android 维护页。
 - <DocIcon name="medal" /> **启动器**：重新下载上一版压缩包，覆盖可执行文件即可；`.venv` 与配置不受影响。

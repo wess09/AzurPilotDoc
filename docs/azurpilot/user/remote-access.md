@@ -16,7 +16,7 @@ updated: 2026-12-03
 ## <DocIcon name="laptop" /> 局域网直连
 
 1. <DocIcon name="file-pen" /> 把 `config/deploy.yaml` 的 `WebuiHost` 改为 `0.0.0.0`（或保留默认值）。
-2. <DocIcon name="lock" /> 设置 `WebuiPassword`，或使用启动参数 `-k`。
+2. <DocIcon name="lock" /> 设置 `Deploy.Webui.Password`，或使用启动参数 `-k`。
 3. <DocIcon name="refresh" /> 重启后端。
 4. <DocIcon name="monitor" /> 在同一局域网的设备访问 `http://<内网IP>:25548`。
 

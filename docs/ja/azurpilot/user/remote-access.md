@@ -16,7 +16,7 @@ updated: 2026-12-03
 ## <DocIcon name="laptop" /> LAN（ローカル直連）
 
 1. <DocIcon name="file-pen" /> `config/deploy.yaml` の `WebuiHost` を `0.0.0.0` に設定します。
-2. <DocIcon name="lock" /> `WebuiPassword` を設定するか、起動引数 `-k` を指定します。
+2. <DocIcon name="lock" /> `Deploy.Webui.Password` を設定するか、起動引数 `-k` を指定します。
 3. <DocIcon name="refresh" /> バックエンドプロセスを再起動します。
 4. <DocIcon name="monitor" /> 同一 Wi-Fi / ルーター内の端末から `http://<ローカルIP>:25548` にアクセスします。
 

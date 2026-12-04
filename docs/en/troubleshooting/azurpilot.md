@@ -99,7 +99,7 @@ uv sync --frozen
 ## <DocIcon name="compass" /> Recommended Validation Flow
 
 ```text
-1. Screenshot Test → Confirms video frame capture
+1. a fresh screenshot in Run monitor → Confirms video frame capture
 2. Manual Test Click → Confirms touch input injection
 3. Single Task Run Now → Confirms task logic execution
 4. Start Scheduler → Confirms queue dispatch

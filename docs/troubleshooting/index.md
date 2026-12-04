@@ -30,7 +30,7 @@ updated: 2026-10-20
 | 错误现场 | `log/error/<实例>/<时间戳>/`（截图 + log.txt） |
 | 启动器日志 | `log/<日期>_launcher.txt` |
 | Android 宿主日志 | `log/app.log`、`log/proot/session.log` |
-| 设备状态 | `adb devices`、截图测试 |
+| 设备状态 | `adb devices`、运行监控里的本轮截图 |
 | 版本 | 核心提交、启动器版本、Runtime 版本 |
 
 ::: danger 分享前先脱敏

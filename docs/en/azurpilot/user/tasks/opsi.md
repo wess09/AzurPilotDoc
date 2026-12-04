@@ -1,7 +1,7 @@
 ---
 title: Operation Siren
 description: Complete guide to 16 schedulable tasks, resources, intelligent scheduling, monthly cycles and task-specific unlock requirements.
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Operation Siren
@@ -105,8 +105,8 @@ For a subtask managed by **OpsiScheduling**, enable it in the intelligent-schedu
 ## Recommended activation order
 
 1. Clear the main story and finish game / fleet setup.
-2. Run **OpsiDaily** alone to verify navigation and mission handling.
-3. At month start, run **OpsiExplore** to 100%; use **OpsiExploreCleanup** if needed.
+2. After the monthly reset, enable **OpsiExplore** first. If the account has used the Campaign Data Logger, follow the alternative prerequisite above.
+3. Once prerequisites are in place, run **OpsiDaily** alone and verify both logs and in-game results. Use **OpsiExploreCleanup** only after normal sectors reach 100% for the current month.
 4. Configure shops, Obscure, Abyssal, Stronghold, month boss and Meowfficer farming.
 5. Verify subtask parameters and fleet filters, then enable **OpsiScheduling**.
 6. Add **OpsiPreventActionPointOverflow** and **OpsiCrossMonth** only when needed.

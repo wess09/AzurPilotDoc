@@ -1,7 +1,7 @@
 ---
 title: Multi-Instance & Config Management
 description: "Manage multiple instances in parallel: directory layout, memory overhead, staggered schedules, and the account vault."
-updated: 2026-10-20
+updated: 2026-12-04
 ---
 
 # Multi-Instance & Config Management
@@ -93,14 +93,11 @@ Account vault keys are tied to the local device: moving to a new computer or rei
 
 ## <DocIcon name="file" /> Importing & Exporting Configurations
 
-| Objective | Procedure |
-| --- | --- |
-| Backup single instance | Export JSON from task configuration view |
-| Migrate all instances | Copy `config/*.json` files |
-| Share templates | Export JSON and remove device serials, SSH keys, and local paths |
-| Restore deleted instances | Restore files from `AzurPilot_Data_Backup/<date>/` |
+**Config manager → Export** downloads task settings and an existing custom scheduler program. It does not include runtime variables, statistics history, the fleet ledger or the account vault. Check for machine-specific settings and secrets before sharing the JSON.
 
-The import process validates and migrates configuration schemas. When importing across major version jumps, missing keys receive defaults while deprecated keys are discarded. Review key toggles after importing.
+Use **Config manager → Import config** to upload the JSON and give the new instance an unused name. Import validates the `Alas` section and any scheduler program. It does not overwrite an existing instance. If you get `ALREADY_EXISTS` even though the list has no such instance, a fleet database may still use that name; choose another name rather than deleting it.
+
+Before starting, check the emulator serial, game package and enabled tasks. Use the [machine migration procedure](/en/guide/update-backup) if you need to preserve history.
 
 ## <DocIcon name="circle-alert" /> Common Multi-Instance Issues
 

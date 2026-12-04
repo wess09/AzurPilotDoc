@@ -1,7 +1,7 @@
 ---
 title: 大型作战
 description: 大世界完整使用手册：16 个独立调度任务、资源机制、智能调度、月度循环和各任务解锁前置。
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 大型作战
@@ -105,8 +105,8 @@ WebUI 大世界分组包含 **16 个独立调度任务**，另有通用设置页
 ## 推荐启用顺序
 
 1. 通关主线，完成游戏设置和舰队配置。
-2. 单独启用 **OpsiDaily**，验证导航、接取和结算流程。
-3. 月初启用 **OpsiExplore** 至 100%；按需执行 **OpsiExploreCleanup**。
+2. 月度重置后先启用 **OpsiExplore** 开荒。已经使用战役信息记录仪的账号，按上文的替代条件确认进度后再测每日。
+3. 满足前置后，单独启用 **OpsiDaily**，核对接取、结算日志和游戏结果。只有本月普通海域开荒至 100% 才按需启用 **OpsiExploreCleanup**。
 4. 配置商店、隐秘、深渊、要塞、月度 Boss 和耄耋相接。
 5. 确认子任务参数与舰队筛选无误，再启用 **OpsiScheduling**。
 6. 需要时再启用 **OpsiPreventActionPointOverflow** 和 **OpsiCrossMonth**。

@@ -16,7 +16,7 @@ updated: 2026-12-03
 ## <DocIcon name="laptop" /> 區域網路直連
 
 1. <DocIcon name="file-pen" /> 把 `config/deploy.yaml` 的 `WebuiHost` 改為 `0.0.0.0`（或保留預設值）。
-2. <DocIcon name="lock" /> 設定 `WebuiPassword`，或使用啟動參數 `-k`。
+2. <DocIcon name="lock" /> 設定 `Deploy.Webui.Password`，或使用啟動參數 `-k`。
 3. <DocIcon name="refresh" /> 重新啟動後端。
 4. <DocIcon name="monitor" /> 在同一區域網路的設備訪問 `http://<内网IP>:25548`。
 

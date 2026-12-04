@@ -1,7 +1,7 @@
 ---
 title: Update, Backup & Migration
 description: Update channels for core, launcher, and Android host; config backup locations, restore flows, and machine migration.
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Update, Backup & Migration
@@ -73,7 +73,7 @@ AzurPilot_Data_Backup/
     └── backup_info.json
 ```
 
-Backups include the global SQLite database and all instance configurations. The database is exported via the SQLite online backup API, flushing uncommitted WAL records.
+Backups include the global SQLite database and all instance configurations. The SQLite backup API includes committed changes, including changes still in the WAL. It does not include uncommitted writes.
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -97,37 +97,15 @@ Files like `config/remote-access.json`, `config/deploy.yaml`, and `password.txt`
 
 ## <DocIcon name="laptop" /> Migrating to Another Machine
 
-<Steps>
-<Step title="Stop scheduler workers on the source machine">
+Stop all instances and exit the backend. Keep separate copies of the source and destination before restoring; do not copy live SQLite files. Preserve the relative layout of the actual config directory (normally `config/`) and use the original instance names.
 
-Terminate all running instances to avoid concurrent configuration writes during file copying.
+Check the dated backup’s `backup_info.json` for its exact contents. Keep `azurpilot.db` and the corresponding `azurpilot.migrated` marker together when restoring. Fleet ledgers live at `config/fleet/<instance>.sqlite3`; **the current daily backup does not collect that directory**. Preserve it separately. WebUI config exports do not contain fleet ledgers either.
 
-</Step>
-<Step title="Copy config directory">
-
-Copy `config/` including `deploy.yaml`. Directory paths can differ on the target machine; configurations contain relative paths only.
-
-</Step>
-<Step title="Install AzurPilot on the target machine">
-
-Install the launcher or clone source, starting once to initialize `.venv` and dependencies before stopping it.
-
-</Step>
-<Step title="Paste configuration and launch">
-
-Overwrite `config/` in the target project root and start the WebUI. Confirm all instances and task states are intact.
-
-</Step>
-<Step title="Reconfigure device-specific parameters">
-
-Update emulator serials, ADB paths, and screenshot backends for the new host. Because the account vault encrypts secrets with hardware-bound keys, credentials must be re-entered.
-
-</Step>
-</Steps>
+Install using the same deployment method and shut down the backend before restoring. Recheck ADB, emulator and SSH paths. Daily backups do not export the external keys for TPM or local auto-unlock. Check the auto-start setting before the first launch. In WebUI, verify instance names, enabled tasks, statistics and fleet ledgers before starting instances one by one.
 
 ## <DocIcon name="refresh" /> Rollback Procedures
 
 - <DocIcon name="refresh" /> **Core Program**: Run `git log` to locate a stable commit, `git checkout <sha>`, and `uv sync --frozen`. Avoid `git reset --hard` to prevent losing uncommitted local tweaks.
-- <DocIcon name="drive" /> **Configuration**: Copy files from `AzurPilot_Data_Backup/<date>/` back into `config/`.
+- <DocIcon name="drive" /> **Configuration**: Restore only the files you need from the backup manifest. Exit the backend and keep a copy of current data before restoring a database.
 - <DocIcon name="smartphone" /> **Android Runtime**: The host retains the previous rootfs directory; hot updates roll back automatically upon build failure.
 - <DocIcon name="medal" /> **Desktop Launcher**: Download the previous release archive and replace the executable; `.venv` and `config/` are untouched.

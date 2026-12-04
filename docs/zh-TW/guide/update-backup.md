@@ -1,7 +1,7 @@
 ---
 title: 更新、備份與遷移
 description: 核心程式、啟動器與 Android 宿主的更新通道，配置備份位置、恢復方法與換機遷移步驟。
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 更新、備份與遷移
@@ -97,37 +97,15 @@ AzurPilot_Data_Backup/
 
 ## <DocIcon name="laptop" /> 遷移到另一臺機器
 
-<Steps>
-<Step title="在舊機器上停止排程">
+先停止所有實例並關閉後端，分別備份來源和目標資料夾。不要在後端執行時複製 SQLite。保留實際設定目錄（預設 `config/`）的相對路徑與原本的實例名稱。
 
-先停止所有實例，避免遷移過程中配置還在被寫入。
+用日期目錄中的 `backup_info.json` 確認備份內容。還原時把同一份備份的 `azurpilot.db` 與 `azurpilot.migrated` 一起保留。艦船底帳在 `config/fleet/<實例名稱>.sqlite3`；**目前的每日備份不會收集該目錄**，請另行備份。WebUI 匯出的設定也沒有艦船底帳。
 
-</Step>
-<Step title="複製 config 目錄">
-
-連同 `deploy.yaml` 一起復制。新機器的路徑可以不同，配置裡不寫絕對路徑。
-
-</Step>
-<Step title="在新機器上安裝">
-
-裝啟動器或原始碼環境，先啟動一次讓 `.venv` 與依賴就緒，然後關閉。
-
-</Step>
-<Step title="覆蓋配置並啟動">
-
-把 `config/` 覆蓋進新專案根目錄，啟動 WebUI。檢查實例列表是否完整、任務開關是否保留。
-
-</Step>
-<Step title="重新處理設備相關項">
-
-模擬器 Serial、ADB 路徑、截圖方案可能需要按新機器調整。帳號保險庫綁定設備密鑰，換機後需要重新解鎖或錄入。
-
-</Step>
-</Steps>
+在新機器上用相同方式安裝，關閉後端再還原，並重新核對 ADB、模擬器與 SSH 路徑。TPM 或本機自動解鎖依賴的外部金鑰不在每日備份內。首次啟動前先核對實例自動啟動設定，進 WebUI 檢查實例、任務開關、統計與艦船底帳，再逐個啟動。
 
 ## <DocIcon name="refresh" /> 回滾
 
 - <DocIcon name="refresh" /> **核心程式**：`git log` 找到上一個可用提交，`git checkout <sha>`，再 `uv sync --frozen`。不要用 `git reset --hard` 清掉本地修改。
-- <DocIcon name="drive" /> **配置**：從 `AzurPilot_Data_Backup/<日期>/` 複製回 `config/`。
+- <DocIcon name="drive" /> **配置**： 按備份清單只還原需要的檔案；還原資料庫前先關閉後端並另存現有資料。
 - <DocIcon name="smartphone" /> **Android Runtime**：宿主保留上一版 rootfs 目錄，熱更新失敗會自動回滾；手動回滾見 Android 維護頁。
 - <DocIcon name="medal" /> **啟動器**：重新下載上一版壓縮包，覆蓋可執行檔案即可；`.venv` 與配置不受影響。

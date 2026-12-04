@@ -16,7 +16,7 @@ Remote access enables managing automation away from your host machine. Two prima
 ## <DocIcon name="laptop" /> LAN Direct Connection
 
 1. <DocIcon name="file-pen" /> Set `WebuiHost` to `0.0.0.0` in `config/deploy.yaml` (or keep default settings).
-2. <DocIcon name="lock" /> Configure a strong password in `WebuiPassword`, or supply `-k` on the command line.
+2. <DocIcon name="lock" /> Configure a strong password in `Deploy.Webui.Password`, or supply `-k` on the command line.
 3. <DocIcon name="refresh" /> Restart the backend server.
 4. <DocIcon name="monitor" /> Open `http://<Local-IP>:25548` from another device on the same subnet.
 

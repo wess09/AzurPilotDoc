@@ -30,7 +30,7 @@ updated: 2026-10-20
 | エラー発生時の現場記録 | `log/error/<インスタンス>/<タイムスタンプ>/`（スクリーンショット ＋ log.txt） |
 | ランチャーのログ | `log/<日付>_launcher.txt` |
 | Android ホストのログ | `log/app.log`、`log/proot/session.log` |
-| デバイスの接続状態 | `adb devices`、WebUI のスクリーンショットテスト |
+| デバイスの接続状態 | `adb devices`、実行モニターでの新しいスクリーンショット |
 | ソフトウェアバージョン | コアのコミットハッシュ、ランチャーのバージョン、Runtime のバージョン |
 
 ::: danger 共有前のマスキング（個人情報の除外）

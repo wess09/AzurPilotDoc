@@ -1,7 +1,7 @@
 ---
 title: 大世界（Operation Siren）
 description: 16 個のスケジュール可能な大世界タスク、資源管理、スマート調度、月次サイクルとタスク別の解放条件。
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 大世界（Operation Siren）
@@ -105,8 +105,8 @@ OpsiScheduling に任せるサブタスクは、スマート調度側で有効�
 ## 推奨手順
 
 1. 主線をクリアし、ゲーム設定と艦隊を準備。
-2. **OpsiDaily** のみでナビゲーションと任務処理を確認。
-3. 月初に **OpsiExplore** を 100% まで実行し、必要なら Cleanup。
+2. 月次リセット後は **OpsiExplore** を先に有効にします。作戦情報記録装置を使用した場合は、上記の代替条件を確認してください。
+3. 条件を満たしてから **OpsiDaily** だけを実行し、ログとゲーム内結果を確認します。**OpsiExploreCleanup** は当月の通常海域が 100% になった場合に限り実行します。
 4. ショップ、隠密、深淵、要塞、月次 Boss、耄耋相接を設定。
 5. サブタスクと艦隊を確認して **OpsiScheduling** を有効化。
 6. 必要な場合のみ **OpsiPreventActionPointOverflow** と **OpsiCrossMonth** を追加。
